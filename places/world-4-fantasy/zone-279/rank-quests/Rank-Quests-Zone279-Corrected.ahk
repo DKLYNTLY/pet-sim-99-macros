@@ -682,11 +682,12 @@ breakSuperiorMiniChests() {
 ; Return: None; modifies game state by consuming fruitArray.
 ; ----------------------------------------------------------------------------------------
 useFruit(amountToUse) {
-    amountPerFruit := Ceil(amountToUse / 6)  ; Calculate how many times each fruit type should be used by dividing the total amount by 6.
-    fruitArray := ["Apple", "Banana", "Orange", "Pineapple", "Rainbow Fruit", "Watermelon"] ; List of fruitArray to be used.
-    ; Loop through each fruit in the list and apply the action.
-    for fruit in fruitArray {
-        useItem(fruit, 2, amountPerFruit)  ; Use the calculated amount of each fruit.
+    ; Use the assigned fruit keyboard key, then re-read quests after a short batch.
+    Loop Min(Max(1, Ceil(amountToUse)), 20) {
+        setCurrentAction("Fruit quest: key " getSetting("FruitKey") " (" A_Index ")")
+        pressGameHotkey(getSetting("FruitKey"))
+        if fruitQueueIsFull(readFruitStatusText())
+            break
     }
 }
 
@@ -1231,9 +1232,16 @@ useUltimate() {
 
 pressGameHotkey(key) {
     activateRoblox()
-    SendEvent "{" key " down}"
-    Sleep 50
-    SendEvent "{" key " up}"
+    if !WinWaitActive("ahk_exe RobloxPlayerBeta.exe", , 2)
+        throw Error("Roblox did not become active for keyboard input")
+    ; Explicit physical top-row scan codes: 1=sc002 ... 9=sc00A, 0=sc00B.
+    keyCode := RegExMatch(key, "^[0-9]$") ? Format("sc{:03X}", key = "0" ? 11 : Integer(key) + 1) : key
+    SendEvent "{" keyCode " down}"
+    try {
+        Sleep 100
+    } finally {
+        SendEvent "{" keyCode " up}"
+    }
     Sleep 500
 }
 

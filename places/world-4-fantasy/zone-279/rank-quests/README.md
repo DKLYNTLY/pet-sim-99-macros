@@ -53,3 +53,5 @@ Customized by Dnydd (formerly known as dklyntly), based on waktool's RankQuests.
 Original copyright notices, GPL license, and third-party library notices remain applicable.
 
 Fruit stall protection: each fill attempt has a 20-second budget, checked between presses, with up to five additional seconds for an in-progress OCR read. Timeout or unreadable status returns to quests and schedules another attempt in one hour. The action column shows the current press count.
+
+Number hotkeys use keyboard key-down/key-up events with explicit top-row scan codes (not numpad keys or UI clicks). The Eat Fruits quest also uses FruitKey, in batches of up to 20, stopping early on a detected full queue. Supercomputer conversion and reward menus still use mouse interaction after opening.
