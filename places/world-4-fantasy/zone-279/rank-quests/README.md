@@ -1,10 +1,10 @@
-# Rank Quests — World 4, Zone 279
+# Rank Quests â€” World 4, Zone 279
 
 ## First run
 
 Run Rank-Quests-Zone279-Corrected.ahk with AutoHotkey v2. A setup form opens before any game interaction.
 Enter the exact normal/golden pet names and conversion amounts shown in-game, then review the other tabs.
-For example, if the machine says **8 Pets → 1 Gold Pet**, set **Normal pets per gold** to **8**.
+For example, if the machine says **8 Pets â†’ 1 Gold Pet**, set **Normal pets per gold** to **8**.
 The existing conversion default is retained until you change it.
 
 Choose **Save and continue** to save locally and start. Cancel exits on first run without saving.
@@ -32,10 +32,10 @@ Modules/Coords.ahk contains screen positions; Modules/Quests.ahk contains quest 
 
 Start in World 4, zone 279, at 1920x1080 fullscreen and 100% display scaling.
 Keep Auto Farm and Auto Tap enabled in-game. No gamepass detection or automatic control scans run.
-The stars column identifies quest rows 1–4; it does not check or apply Double Stars.
+The stars column identifies quest rows 1â€“4; it does not check or apply Double Stars.
 
 Defaults: 1 opens the Supercomputer, 6 uses comets, 5 uses coin jars, and 2 uses fruit.
-Fruit is used twenty times hourly at a safe quest boundary. Quest batches repeat indefinitely.
+Fruit runs immediately on startup: the macro presses the fruit key (default 2) and reads the game after each press until a max-queue/full-queue message appears. It repeats one hour after finishing, at the next safe quest boundary. No-fruit messages, OCR errors, or the editable FruitMaxPresses limit (default 120) also stop the attempt and are logged. Quest batches repeat indefinitely.
 Search fields are cleared and typed slowly to reduce dropped letters.
 Gold/rainbow conversions retain the existing conversion algorithm.
 Travel and automatic egg-start remain disabled.

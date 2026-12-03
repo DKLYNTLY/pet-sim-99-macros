@@ -21,7 +21,7 @@ Rank Quests asks for pet names, conversion counts, item names, keys, and other s
 
 - 1: remote Supercomputer.
 - 6: comets; 5: coin jars, used for their respective quests.
-- 2: twenty fruit presses after each hour, at the next quest boundary.
+- 2: fill fruit until max queue at startup, then repeat an hour later at a safe quest boundary. An editable press cap stops endless input if OCR misses the message.
 - Quest batches repeat indefinitely without reloading. Regular gold/rainbow quests are enabled; passive breaking rechecks every five seconds.
 - Automatic control scans are disabled. Enable Auto Farm, Auto Tap, and Auto Hatch in-game before running.
 - Charged and Golden egg settings are unchanged.

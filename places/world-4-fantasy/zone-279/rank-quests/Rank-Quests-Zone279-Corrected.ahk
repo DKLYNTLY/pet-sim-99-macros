@@ -52,7 +52,7 @@ global ONE_SECOND := 1000  ; Number of milliseconds in one second, used for timi
 
 ; Zone settings defining game areas.
 global BEST_ZONE := 279  ; User farming location: Fantasy World (World 4).
-global NEXT_FRUIT_AT := A_TickCount + 3600000
+global NEXT_FRUIT_AT := 0  ; Fill fruit queue on the first quest-loop iteration.
 global SECOND_BEST_ZONE := 278  ; Identifier for the second-best ZONE
 
 ; Font settings for GUI and other text displays.
@@ -86,6 +86,7 @@ global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for d
 #Include "Delays.ahk"               ; Includes a script that defines various delay times for operations, ensuring timing accuracy.
 #Include "Movement.ahk"             ; Includes a script managing movement or navigation automation within the application.
 #Include "Quests.ahk"               ; Includes a script that handles quest-related data and operations.
+#Include "Fruit.ahk"
 #Include "Zones.ahk"                ; Includes a script that defines different game zones or areas, used in navigation and contextual actions.
 
 
@@ -1224,17 +1225,7 @@ useUltimate() {
 ; Return: None; modifies the game state by consuming fruitArray.
 ; ----------------------------------------------------------------------------------------
 ; Called only between quests, never by an interrupting timer.
-eatFruit() {
-    global NEXT_FRUIT_AT
-    if (getSetting("EatFruit") != "true" || A_TickCount < NEXT_FRUIT_AT)
-        return
-    setCurrentAction("Hourly fruit: 20 presses")
-    Loop 20 {
-        pressGameHotkey(getSetting("FruitKey"))
-    }
-    NEXT_FRUIT_AT := A_TickCount + 3600000
-    writeToLogFile("Hourly fruit: pressed 2 twenty times")
-}
+; Fruit scheduling and message recognition are in Modules/Fruit.ahk.
 
 pressGameHotkey(key) {
     activateRoblox()
