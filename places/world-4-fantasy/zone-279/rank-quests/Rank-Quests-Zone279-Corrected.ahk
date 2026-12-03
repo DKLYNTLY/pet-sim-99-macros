@@ -264,8 +264,7 @@ priortiseAndCompleteQuests(*) {
     changeCameraView()  ; Adjusts the camera view for optimal automation interaction.
     setCurrentZone(BEST_ZONE)
     setCurrentArea("Best Area")
-    ensureAutoControls()
-    applyAutoHatchSettings()
+
 
     ; Main loop to handle all macro actions repeatedly.
     Loop {
@@ -275,7 +274,7 @@ priortiseAndCompleteQuests(*) {
 
         ; Perform defined tasks for each iteration of the loop.
         Loop loopTimes {
-            ensureAutoControls()
+
             eatFruit()  ; Check the hourly deadline at a safe quest boundary.
             checkForClaimRewards()  ; Check and claim any available game rewards.
             refreshQuests()  ; Update the list of quests from the game interface.
@@ -432,7 +431,7 @@ doQuest(questId, questName, questAmount := 1) {
             stopHatching()  ; Stop hatching actions if the area is for hatching eggs.
         else if getCurrentArea() == "Rare Egg" {
             stopHatching() 
-            applyAutoHatchSettings()
+
         }
     }
 
@@ -450,7 +449,7 @@ doQuest(questId, questName, questAmount := 1) {
             upgradeEnchants(questAmount)
         Case "20":  ; Quest for hatching the best egg.
             return
-        Case "21":  ; Quest for breaking breakables in the best area.
+        Case "1", "21":  ; Quest for breaking breakables in the best area.
             breakBreakables()
         Case "33":  ; Quest for using flags.
             useFlags(questAmount)
@@ -458,15 +457,15 @@ doQuest(questId, questName, questAmount := 1) {
             usePotions(questId, questAmount)
         Case "35":  ; Quest for eating fruitArray.
             useFruit(questAmount)
-        Case "37":  ; Quest for breaking coin jars.
+        Case "31", "37":  ; Quest for breaking coin jars.
             breakBasicCoinJars(questId, questAmount)
-        Case "38":  ; Quest for breaking comets.
+        Case "32", "38":  ; Quest for breaking comets.
             breakComets(questId, questAmount)
-        Case "39":  ; Quest for breaking mini-chests.
+        Case "8", "39":  ; Quest for breaking mini-chests.
             breakMiniChests()
-        Case "40":  ; Quest for making golden pets from the best egg.
+        Case "4", "40":  ; Quest for making golden pets from the best egg.
             makeGoldenPets(questAmount)
-        Case "41":  ; Quest for making rainbow pets from the best egg.
+        Case "5", "41":  ; Quest for making rainbow pets from the best egg.
             makeRainbowPets(questAmount)
         Case "42":  ; Quest for hatching rare pets.
             return
@@ -506,7 +505,7 @@ doQuest(questId, questName, questAmount := 1) {
 ; ----------------------------------------------------------------------------------------
 breakComets(questId, questAmount) {
     farmBestZone()  ; Navigate to the optimal ZONE
-    Loop questAmount {
+    Loop Min(questAmount, 1) {
         currentAction := "Breaking Comets (" A_Index "/" questAmount ")"
         setCurrentAction(currentAction)  ; Display breaking status.
         writeToLogFile(currentAction)
@@ -611,7 +610,7 @@ breakLuckyBlocks(questId, questAmount) {
 ; ----------------------------------------------------------------------------------------
 breakBasicCoinJars(questId, questAmount) {
     farmBestZone()  ; Navigate to the optimal zone for breaking.
-    Loop questAmount {  ; Loop through the number of Coin Jars to break.
+    Loop Min(questAmount, 1) {  ; Re-read quests after each jar.
         currentAction := "Breaking Coin Jars (" A_Index "/" questAmount ")"
         setCurrentAction(currentAction)  ; Display the current action in UI.
         writeToLogFile(currentAction)        
@@ -762,11 +761,7 @@ breakBreakables() {
 ; Return: None; modifies game state by performing breakable actions.
 ; ----------------------------------------------------------------------------------------
 breakDiamondBreakables() {
-    if (getSetting("HasGamepassVip") == "true") {  ; Check for VIP gamepass availability.
-        goToVipArea()  ; Navigate to VIP area for exclusive activities.
-    } else {
-        farmBestZone()  ; Navigate to the last zone for general activities.
-    }
+    farmBestZone()  ; Break in the current farming area; no VIP check.
     currentAction := "Breaking Diamond Breakables"
     setCurrentAction(currentAction)  ; Display the current action in UI.
     writeToLogFile(currentAction)
@@ -918,7 +913,8 @@ doSupercomputerStuff(buttonToClick, amountToMake, amountMultiplier, hasMastery :
 
     if (searchText != "") {
         selectSupercomputerSearchBox()  ; Focus on the search box within the supercomputer.
-        SendText searchText  ; Enter the required search terms.
+        SendEvent "^a"
+        SendText searchText  ; Replace any previous search.
         Sleep 500  ; Allow time for the text entry to be processed.
     }
 
@@ -2044,8 +2040,7 @@ claim8Rewards(rewardButton) {
 
 
 hatchBestEgg(amountToHatch) {
-    ensureAutoControls()
-    applyAutoHatchSettings()
+
     if getCurrentArea() != "Best Egg" {
 
         if getCurrentArea() == "Best Area"
@@ -2090,7 +2085,7 @@ hatchRarePetEgg() {
         }
         teleportToZone(SECOND_BEST_ZONE)
         moveToRareEgg()
-        applyAutoHatchSettings(true)
+
         Sleep 100  ; Allow a brief pause for UI updates.
     }
 

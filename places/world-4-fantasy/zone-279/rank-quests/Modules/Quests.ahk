@@ -15,6 +15,11 @@
 
 global QUEST_PRIORITY := Map()
 QUEST_PRIORITY.Default := 0
+QUEST_PRIORITY["1"] := 5
+QUEST_PRIORITY["4"] := 30
+QUEST_PRIORITY["5"] := 25
+QUEST_PRIORITY["8"] := 1
+QUEST_PRIORITY["32"] := 20
 
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
@@ -56,9 +61,7 @@ QUEST_PRIORITY["66"] := 1  ; "Break Superior Mini-Chests in Best Area"
 ; user.
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-; Update the priority if the player does not have VIP.
-if (GetSetting("HasGamepassVip") == "false")
-    QUEST_PRIORITY["9"] := 0  ; "Break Diamond Breakables"
+; Diamond breaking runs in the current farming area, without a VIP check.
 
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
@@ -71,14 +74,14 @@ if (GetSetting("HasGamepassVip") == "false")
 global QUEST_DATA := Map()  ; Initialize a Map object to hold various quest properties.
 QUEST_DATA.Default := Map("Name", "?", "Regex", "", "Status", "Manual", "Zone", "-") ; Set default values for a quest, used when no specific quest is defined.
 
-QUEST_DATA["1"] := Map("Name", "Break Breakables", "Regex", "i)break(?!.*diamond).*breakable(?!.*best)", "Status", "Manual", "Zone", "-")
+QUEST_DATA["1"] := Map("Name", "Break Breakables", "Regex", "i)break(?!.*diamond).*breakable(?!.*best)", "Status", "Auto", "Zone", "-")
 QUEST_DATA["2"] := Map("Name", "Hatch Pets", "Regex", "i)hatch(?!.*rare)(?!.*rainb)(?!.*gold)(?!.*ind)(?!.*fuse).*pet", "Status", "Manual", "Zone", "-")
 QUEST_DATA["3"] := Map("Name", "Hatch Eggs", "Regex", "i)hatch(?!.*best).*egg", "Status", "Manual", "Zone", "Best")
-QUEST_DATA["4"] := Map("Name", "Make Golden Pets", "Regex", "i)golden(?!.*best)", "Status", "Manual", "Zone", "Void")
-QUEST_DATA["5"] := Map("Name", "Make Rainbow Pets", "Regex", "i)rainbow(?!.*best)", "Status", "Manual", "Zone", "Void")
+QUEST_DATA["4"] := Map("Name", "Make Golden Pets", "Regex", "i)golden(?!.*best)", "Status", "Auto", "Zone", "279")
+QUEST_DATA["5"] := Map("Name", "Make Rainbow Pets", "Regex", "i)rainbow(?!.*best)", "Status", "Auto", "Zone", "279")
 QUEST_DATA["6"] := Map("Name", "Unlock Zones", "Regex", "i)unlock", "Status", "Manual", "Zone", "-")
 QUEST_DATA["7"] := Map("Name", "Earn Diamonds", "Regex", "i)diamonds", "Status", "Auto", "Zone", "-")
-QUEST_DATA["8"] := Map("Name", "Break Mini-Chests", "Regex", "i)mini.*chest(?!.*best)", "Status", "Manual", "Zone", "-")
+QUEST_DATA["8"] := Map("Name", "Break Mini-Chests", "Regex", "i)mini.*chest(?!.*best)", "Status", "Auto", "Zone", "-")
 QUEST_DATA["9"] := Map("Name", "Break Diamond Breakables", "Regex", "i)break.*diamond(?!.*best)", "Status", "Auto", "Zone", "VIP")
 QUEST_DATA["10"] := Map("Name", "Buy Potions", "Regex", "i)buy.*pot", "Status", "Manual", "Zone", "-")
 QUEST_DATA["11"] := Map("Name", "Buy Enchants", "Regex", "i)buy.*ench", "Status", "Manual", "Zone", "-")
@@ -99,7 +102,7 @@ QUEST_DATA["28"] := Map("Name", "Complete the Pyramid Obby", "Regex", "i)pyr.*ob
 QUEST_DATA["29"] := Map("Name", "Complete the Jungle Obby", "Regex", "i)jun.*ob", "Status", "Manual", "Zone", "18")
 QUEST_DATA["30"] := Map("Name", "Complete the Chest Rush", "Regex", "i)ches.*rus", "Status", "Manual", "Zone", "45")
 QUEST_DATA["31"] := Map("Name", "Break Coin Jars", "Regex", "i)coin.*jar(?!.*best)", "Status", "Auto", "Zone", "-")
-QUEST_DATA["32"] := Map("Name", "Break Comets", "Regex", "i)comet(?!.*best)", "Status", "Manual", "Zone", "-")
+QUEST_DATA["32"] := Map("Name", "Break Comets", "Regex", "i)comet(?!.*best)", "Status", "Auto", "Zone", "-")
 QUEST_DATA["33"] := Map("Name", "Use Flags", "Regex", "i)use.*flag", "Status", "Auto", "Zone", "-")
 QUEST_DATA["34-1"] := Map("Name", "Use Tier 3 Potions", "Regex", "i)use.*iii.*pot", "Status", "Auto", "Zone", "-")
 QUEST_DATA["34-3"] := Map("Name", "Use Tier 5 Potions", "Regex", "i)use.*v.*pot", "Status", "Auto", "Zone", "-")
@@ -109,8 +112,8 @@ QUEST_DATA["36"] := Map("Name", "Complete the Sled Race", "Regex", "i)sled", "St
 QUEST_DATA["37"] := Map("Name", "Break Coin Jars in Best Area", "Regex", "i)coin.*jar.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["38"] := Map("Name", "Break Comets in Best Area", "Regex", "i)comet.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["39"] := Map("Name", "Break Mini-Chests in Best Area", "Regex", "^(?i)(?!.*sup).*mini-chest.*best area", "Status", "Auto", "Zone", "Best")
-QUEST_DATA["40"] := Map("Name", "Make Golden Pets from Best Egg", "Regex", "i)golden.*best", "Status", "Auto", "Zone", "Void")
-QUEST_DATA["41"] := Map("Name", "Make Rainbow Pets from Best Egg", "Regex", "i)rainbow.*best", "Status", "Auto", "Zone", "Void")
+QUEST_DATA["40"] := Map("Name", "Make Golden Pets from Best Egg", "Regex", "i)golden.*best", "Status", "Auto", "Zone", "279")
+QUEST_DATA["41"] := Map("Name", "Make Rainbow Pets from Best Egg", "Regex", "i)rainbow.*best", "Status", "Auto", "Zone", "279")
 QUEST_DATA["42"] := Map("Name", "Hatch Rare Pets", "Regex", "rare.*pet", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["43"] := Map("Name", "Break Pinatas in the Best Area", "Regex", "i)pinata.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["44"] := Map("Name", "Break Lucky Blocks in the Best Area", "Regex", "i)lucky.*event", "Status", "Auto", "Zone", "Best")
@@ -141,6 +144,4 @@ QUEST_DATA["66"] := Map("Name", "Break Superior Mini-Chests in Best Area", "Rege
 ; altered by the user.
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-; Update the zone if the player does not have VIP.
-if (GetSetting("HasGamepassVip") == "false")
-    QUEST_DATA["9"]["Zone"] := "-"
+QUEST_DATA["9"]["Zone"] := "279"
