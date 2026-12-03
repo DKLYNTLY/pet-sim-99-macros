@@ -2,3 +2,5 @@
 *.log
 *.bak
 Thumbs.db
+**/Settings.local.ini
+**/Settings.local.ini.tmp

@@ -1,143 +1,49 @@
-# Rank Quests
-A Pet Simulator 99 macro for Windows.
+# Rank Quests — World 4, Zone 279
 
-## Functionality
-This macro automates the completion of various quests, covering tasks such as resource collection, potion usage, item usage, breaking various objects, and making and hatching pets.
+## First run
 
-## 🛠️ Installation
+Run Rank-Quests-Zone279-Corrected.ahk with AutoHotkey v2. A setup form opens before any game interaction.
+Enter the exact normal/golden pet names and conversion amounts shown in-game, then review the other tabs.
+For example, if the machine says **8 Pets → 1 Gold Pet**, set **Normal pets per gold** to **8**.
+The existing conversion default is retained until you change it.
 
-### AutoHotKey
-1. Get AutoHotKey 2.0 from https://www.autohotkey.com/ and install it.
+Choose **Save and continue** to save locally and start. Cancel exits on first run without saving.
+Use the **Settings** button later to edit your answers; saving restarts the macro so cached settings refresh.
+Cancelling that form resumes the running macro without changes.
 
-### Macro
-1. Download the macro's zip file.
-2. Unzip the downloaded file.
-3. Remove the zip file after extraction.
+## Settings layout
 
-## 🖥️ System Requirements
+- **Pets**: gold/rainbow pet names and required pet counts.
+- **Items**: potion, enchant, and flag names; upgrade counts and mastery options.
+- **Keys**: pause/exit and the four game hotkeys. Use distinct single keys.
+- **Quests**: quest rows, hourly fruit, batch size, and item options.
+- **Timing**: breaking waits in seconds, delay multiplier, and search typing speed in milliseconds.
+- **General**: appearance, OCR outline, camera, and farming items.
+- **Legacy**: compatibility settings for disabled routines; changing these does not enable travel or egg-start.
 
-### 1. Computer Configuration
-| Setting | Requirement | How To Change |
-| --- | --- | --- |
-| Display Resolution | 1920x1080 | <kbd>Windows</kbd>+<kbd>I</kbd> > `Home` > `Display` |
-| Scale | 100% | <kbd>Windows</kbd>+<kbd>I</kbd> > `Home` > `Display` |
-| Keyboard | QWERTY | <kbd>Windows</kbd>+<kbd>I</kbd> > `Time & language` > `Language & region` |
-| Language | English | <kbd>Windows</kbd>+<kbd>I</kbd> > `Time & language` > `Language & region` |
+Settings/Settings.ini contains grouped defaults with the original key names.
+Your form answers override them in **Settings/Settings.local.ini**, which is excluded from Git.
+Changing defaults does not override an existing personal answer; use the form to change saved answers.
+Modules/SettingsCatalog.ahk defines the fields, types, and fallback defaults.
+Modules/SettingsUI.ahk handles validation, local saving, and slow literal search entry.
+Modules/Coords.ahk contains screen positions; Modules/Quests.ahk contains quest matching and priorities.
 
-### 2. Roblox Configuration
-| Setting | Requirement | How To Change |
-| --- | --- | --- |
-| Camera Mode | Classic | <kbd>Escape Key</kbd> > `Settings` |
-| Movement Mode | Default | <kbd>Escape Key</kbd> > `Settings` |
-| Action Mode | Priority | `Settings icon` > `Action Menu` |
-| Vibrations | Off | `Settings icon` > `Action Menu` |
+## Current behavior
 
-## 🐱 Pet Simulator 99 Requirements
-Ensure all zones are unlocked.
+Start in World 4, zone 279, at 1920x1080 fullscreen and 100% display scaling.
+Keep Auto Farm and Auto Tap enabled in-game. No gamepass detection or automatic control scans run.
+The stars column identifies quest rows 1–4; it does not check or apply Double Stars.
 
-## 🍎 Item Requirements
+Defaults: 1 opens the Supercomputer, 6 uses comets, 5 uses coin jars, and 2 uses fruit.
+Fruit is used twenty times hourly at a safe quest boundary. Quest batches repeat indefinitely.
+Search fields are cleared and typed slowly to reduce dropped letters.
+Gold/rainbow conversions retain the existing conversion algorithm.
+Travel and automatic egg-start remain disabled.
 
-### 1. Items Required
-The following items are essential for the macro to rank up your character.
-| Item | Quest |
-| --- | --- |
-| Basic Coin Jars | Break Basic Coin Jars in the Best Area |
-| Comets | Break Comets in the Best Area |
-| Lucky Blocks | Break Lucky Blocks in the Best Area |
-| Pinatas | Break Pinatas in the Best Area |
-| Fruit | Use Fruits |
-| Standard Best Pets | Make Golden Pets from the Best Egg |
-| Golden Best Pets | Make Rainbow Pets from the Best Egg |
-| Flags[^1] | Use Flags |
-| Tier 3 Potions[^1] | Use Tier 3 Potions |
-| Tier 4 Potions[^1] | Use Tier 4 Potions |
-| Tier 5 Potions[^1] | Use Tier 5 Potions |
-| Potions[^1] | Collect Potions |
-| Enchants[^1] | Collect Enchants |
+F8 pauses and F5 exits by default.
+UI setup and persistence were smoke-tested in an isolated process; current game coordinates and conversion results still require live verification.
 
-[^1]: This is a user choice defined in the `Settings.ini` file.
+## Credits and license
 
-> [!IMPORTANT]
-> If you run out of resources, quests may become stuck (e.g., transforming all pets into golden pets).
-
-> [!WARNING]
-> Due to latency or poor OCR performance, there is a risk of unintentionally upgrading all pets, potions, or enchants at once when crafting. It's advised to store any excess pets or items in a box as a precaution.
-
-> [!TIP]
-> If you have pets in your inventory that are stronger than the pets hatched from the best egg, put them in a box.
-
-### 2. Items Recommended
-The following items are recommended for the macro to rank up your character more efficiently.
-| Item | Quest |
-| --- | --- |
-| Chest Mimic | Break Mini-Chests in the Best Area |
-| Diamond Chest Mimic | Break Mini-Chests in the Best Area |
-| Chest Spell Ultimate | Break Mini-Chests in the Best Area |
-| Superior Chest Mimic | Break Superior Mini-Chests in Best Area |
-| Fruity Enchant | Use Fruits |
-| VIP Gamepass | Break Diamond Breakables |
-
-## ▶️ Running the Macro
-
-### Loading the Macro
-1. Navigate to the folder where you extracted the zip file.
-2. Double-click the `Rank Quest.ahk` file. This will initiate the macro and display the user interface.
-
-## 🕹️ Using the Macro
-
-### 1. First-time Use
-1. Load Pet Simulator 99.
-2. Run the macro (this will alter your fonts, which will only take effect after restarting Roblox).
-3. Close the macro (<kbd>F5</kbd> by default).
-4. Close Pet Simulator 99.
-5. Load Pet Simulator 99.
-6. Run the macro again.
-
-> [!NOTE]  
-> This macro changes your Roblox font to Times New Roman to improve OCR results. The new font will remain in your Roblox client until you click the `Default Font` button and restart Roblox.
-
-### 2. Regular Use
-1. Load Pet Simulator 99.
-2. Navigate to the last world.
-3. Run the macro.
-
-> [!NOTE]  
-> Do not rotate the camera. It can be zoomed in and out but any rotation will cause any movement to certain areas to fail.
-
-## ⌨️ Hot Keys
-| Key | Function |
-| --- | --- |
-| <kbd>F5</kbd> | Exit the macro. |
-| <kbd>F8</kbd> | Pause the macro. |
-
-> [!NOTE]  
->  These shortcuts are configurable in the `Settings.ini` file.
-
-## 🗔 User Interface
-| Control | Type | Description |
-| --- | --- | --- |
-| Pause | Button | Pauses the macro |
-| Help | Button | Displays the README.txt file |
-| Refresh | Button | Manually refreshes the quest list |
-| Reconnect | Button | Initiates a reconnection |
-| Default Font | Button | Reinstates the default Roblox font (requires changing worlds or restarting Roblox to take effect) |
-
-## ⚙️ User Configuration
-
-### 1. Basic Configuration
-Basic configuration is completed in the `Settings\Settings.ini` file. Any changes made to this file take effect immediately.
-
-### 2. Advanced Configuration
-Advanced configuration is completed using the following `ahk` files. The macro must be restarted for any of these changes to take effect.
-| File | Description |
-| --- | --- |
-| `Lib\Quests.ahk` | Contains individual quest priorities (a priority of 0 disables a quest). |
-| `Lib\Movement.ahk` | Contains paths to different areas (e.g., VIP, best egg). |
-| `Lib\Coords.ahk` | Contains coordinate locations for PS99 controls. |
-| `Lib\Delays.ahk` | Contains delay times between different in-game actions (e.g., after closing the Inventory menu). |
-
-## ⚠️ Known Issues
-
-### Supercomputer!
-> [!IMPORTANT]
-> When performing automated conversions with calculated angles under 10°, the macro initiates at a 2.5° angle and increments as needed. However, there is an issue where 2.5° selections are occasionally misinterpreted as approximately 90°, resulting in significantly more pets being converted than required.
+Customized by Dnydd (formerly known as dklyntly), based on waktool's RankQuests.
+Original copyright notices, GPL license, and third-party library notices remain applicable.

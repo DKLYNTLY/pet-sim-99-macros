@@ -41,7 +41,7 @@ SetMouseDelay 10  ; Sets the delay between mouse events to 10 milliseconds, bala
 ; Titles and versioning for GUI elements.
 global MACRO_TITLE := "Rank Quests"  ; The title displayed in main GUI elements.
 global MACRO_VERSION := "0.14"  ; Script version, helpful for user support and debugging.
-global READ_ME := A_ScriptDir "\README.txt"  ; Path to the README file, provides additional information to users.
+global READ_ME := A_ScriptDir "\README.md"  ; Path to the README file, provides additional information to users.
 global LOG_FOLDER := A_ScriptDir "\Logs\"  ; Path to the README file, provides additional information to users.
 global DATE_TODAY := FormatTime(A_Now, "yyyyMMdd")
 
@@ -63,6 +63,9 @@ global SOURCE_SANS_PRO_BOLD := A_ScriptDir "\Assets\SourceSansPro-Bold.ttf"  ; P
 
 ; User settings loaded from an INI file.
 global SETTINGS_INI := A_ScriptDir "\Settings\Settings.ini"  ; Path to settings INI file.
+#Include "%A_ScriptDir%\Modules\SettingsCatalog.ahk"
+#Include "%A_ScriptDir%\Modules\SettingsUI.ahk"
+initializeSettings()  ; Finish setup before cached settings and game interaction.
 global DARK_MODE := getSetting("DarkMode")  ; User preference for dark mode, loaded from settings.
 global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for displaying OCR outlines.
 
@@ -161,6 +164,8 @@ displayQuestsGui() {
     lvCurrent.ModifyCol(6, 40)
 
     ; Add control buttons to the GUI for various functions.
+    btnSettings := guiMain.AddButton("xs", "Settings")
+    btnSettings.OnEvent("Click", editSettings)
     btnPause := guiMain.AddButton("xs", "⏸ &Pause")
     btnHelp := guiMain.AddButton("yp", "❓&Help")
     btnRefresh := guiMain.AddButton("yp", "🔄 &Refresh")
@@ -360,8 +365,7 @@ refreshQuests(*) {
                 questPriority := 0
             questZone := QUEST_DATA[questId]["Zone"]  ; Get the associated quest ZONE
             questAmount := fixAmount(ocrTextResult, questId)  ; Correct the OCR-extracted amount if necessary.
-            starsMultiplier := (getSetting("HasGamepassDoubleStars") == "true") ? 2 : 1  ; Determine star multiplier based on gamepass.
-            questStars := starsMultiplier * A_Index  ; Calculate the total stars earned for this quest.
+            questStars := A_Index  ; Quest row only; no Double Stars pass check.
             lvQuests.Add(, questStars, questId, questName, questAmount, questPriority, questStatus, questZone, ocrTextResult)  ; Add quest data to the list view.
             writeToLogFile("  OCR Result: " ocrTextResult "   Id: " questId "   Quest: " questName "   Amount: " Round(questAmount, 0) "   Priority: " questPriority)
             waitTime("QuestAfterOcrCompleted")  ; Pause until OCR processing is confirmed complete.
@@ -509,7 +513,7 @@ breakComets(questId, questAmount) {
         currentAction := "Breaking Comets (" A_Index "/" questAmount ")"
         setCurrentAction(currentAction)  ; Display breaking status.
         writeToLogFile(currentAction)
-        pressGameHotkey("6")
+        pressGameHotkey(getSetting("CometKey"))
         loopAmountOfSeconds(getSetting("TimeToBreakComet"))
     }
 }
@@ -614,7 +618,7 @@ breakBasicCoinJars(questId, questAmount) {
         currentAction := "Breaking Coin Jars (" A_Index "/" questAmount ")"
         setCurrentAction(currentAction)  ; Display the current action in UI.
         writeToLogFile(currentAction)        
-        pressGameHotkey("5")
+        pressGameHotkey(getSetting("CoinJarKey"))
         loopAmountOfSeconds(getSetting("TimeToBreakBasicCoinJar"))
     }
 }
@@ -913,8 +917,7 @@ doSupercomputerStuff(buttonToClick, amountToMake, amountMultiplier, hasMastery :
 
     if (searchText != "") {
         selectSupercomputerSearchBox()  ; Focus on the search box within the supercomputer.
-        SendEvent "^a"
-        SendText searchText  ; Replace any previous search.
+        enterSearchText(searchText)
         Sleep 500  ; Allow time for the text entry to be processed.
     }
 
@@ -1227,7 +1230,7 @@ eatFruit() {
         return
     setCurrentAction("Hourly fruit: 20 presses")
     Loop 20 {
-        pressGameHotkey("2")
+        pressGameHotkey(getSetting("FruitKey"))
     }
     NEXT_FRUIT_AT := A_TickCount + 3600000
     writeToLogFile("Hourly fruit: pressed 2 twenty times")
@@ -1447,7 +1450,7 @@ closeRewardsMenu() {
 ; ----------------------------------------------------------------------------------------
 goToSupercomputer() {
     ; Open the remote Supercomputer menu without leaving Fantasy World.
-    pressGameHotkey("1")
+    pressGameHotkey(getSetting("SupercomputerKey"))
     waitTime("SupercomputerAfterMenuButtonClicked")
 }
 
@@ -1607,7 +1610,7 @@ clickInventorySearchBox() {
 ; ----------------------------------------------------------------------------------------
 searchInventoryForItem(tabToUse, itemToUse) {
     Send "^a"
-    SendText(itemToUse)  ; Input the item name.
+    enterSearchText(itemToUse)
     waitTime("InventoryAfterSearchCompleted")  ; Wait for search results.
     Switch tabToUse {
         Case 2:  ; Locate first item slot under "Items".
@@ -2749,9 +2752,7 @@ setCurrentTime(currentTime) {
 ;   - SETTINGS_INI: Global variable specifying the path to the INI file.
 ; Return: The value of the specified setting key, returned as a string.
 ; ----------------------------------------------------------------------------------------
-getSetting(keyName) {
-    return IniRead(SETTINGS_INI, "Settings", keyName)  ; Read and return the setting value from the INI file.
-}
+
 
 ; ----------------------------------------------------------------------------------------
 ; putSetting Function
@@ -2766,9 +2767,7 @@ getSetting(keyName) {
 ;   - SETTINGS_INI: Global variable specifying the path to the INI file.
 ; Return: None; modifies the INI file by updating the setting.
 ; ----------------------------------------------------------------------------------------
-putSetting(keyValue, keyName) {
-    IniWrite keyValue, SETTINGS_INI, "Settings", keyName  ; Write the specified value under the given key in the INI file.
-}
+
 
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
