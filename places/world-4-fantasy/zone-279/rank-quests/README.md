@@ -28,6 +28,10 @@ Modules/SettingsCatalog.ahk defines the fields, types, and fallback defaults.
 Modules/SettingsUI.ahk handles validation, local saving, and slow literal search entry.
 Modules/Coords.ahk contains screen positions; Modules/Quests.ahk contains quest matching and priorities.
 
+## Reward claiming
+
+Every quest scan, including startup and manual Refresh, checks the open rank panel for Claim All and clicks it before reading updated quests. A missing button or a zero counter is skipped. Attempts are limited to three per scan. This uses the existing 1920x1080 layout and requires live verification.
+
 ## Current behavior
 
 Start in World 4, zone 279, at 1920x1080 fullscreen and 100% display scaling.

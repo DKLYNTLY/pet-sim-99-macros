@@ -204,3 +204,6 @@ COORDS["Pixel"]["SupercomputerPetMastery"] := [500, 377] ; Star/s location  abov
 
 COORDS["Other"] := Map()
 COORDS["Other"]["HatchSpamClick"] := [778, 923]
+; Rank-panel region for locating Claim All without fixed button coordinates.
+COORDS["OCR"]["ClaimAllStart"] := [500, 240]
+COORDS["OCR"]["ClaimAllSize"] := [1020, 750]

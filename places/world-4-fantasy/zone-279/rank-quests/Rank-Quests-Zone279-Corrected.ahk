@@ -87,6 +87,7 @@ global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for d
 #Include "Movement.ahk"             ; Includes a script managing movement or navigation automation within the application.
 #Include "Quests.ahk"               ; Includes a script that handles quest-related data and operations.
 #Include "Fruit.ahk"
+#Include "RewardsScan.ahk"
 #Include "Zones.ahk"                ; Includes a script that defines different game zones or areas, used in navigation and contextual actions.
 
 
@@ -351,6 +352,7 @@ refreshQuests(*) {
     lvQuests.Delete()  ; Clear existing quest data from the list view.
     closeRewardsMenu()  ; Ensure the rewards menu is closed before opening.
     clickRewardsButton()  ; Open the rewards menu to access quest data.
+    claimAvailableScanRewards()  ; Every scan, before reading updated quest progress.
 
     writeToLogFile("*** REFRESH QUESTS ***")
 
