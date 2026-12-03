@@ -18,8 +18,8 @@ Rank Quests uses 1920x1080 fullscreen coordinates at 100% display scaling.
 - 1: remote Supercomputer.
 - 6: comets; 5: coin jars, used for their respective quests.
 - 2: twenty fruit presses after each hour, at the next quest boundary.
-- Quest batches repeat indefinitely without reloading.
-- Auto Farm, Auto Tap, and Auto Hatch have color checks. Unknown indicators are logged.
+- Quest batches repeat indefinitely without reloading. Regular gold/rainbow quests are enabled; passive breaking rechecks every five seconds.
+- Automatic control scans are disabled. Enable Auto Farm, Auto Tap, and Auto Hatch in-game before running.
 - Charged and Golden egg settings are unchanged.
 - Automatic egg-start and travel routines remain disabled. Enabling Auto Hatch does not start an egg purchase.
 - Syntax checked locally; live gameplay and indicator coordinates remain unverified.
@@ -29,3 +29,4 @@ Each activity keeps its own dependencies and settings. Logs and backups are excl
 ## Credits and licenses
 
 Based on waktool's RankQuests and TreeHouse projects. Original READMEs, copyright notices, and LICENSE files are retained in each activity folder.
+
