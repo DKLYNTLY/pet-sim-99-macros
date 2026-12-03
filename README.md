@@ -4,14 +4,18 @@ AutoHotkey v2 macros organized by world, zone, and activity.
 
 | Place | Activity |
 | --- | --- |
-| World 1, Zone 15 — Enchanted Forest | [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) |
-| World 4 — Fantasy World, Zone 279 (user configuration) | [Rank Quests](places/world-4-fantasy/zone-279/rank-quests/) |
+| World 1, Zone 15 â€” Enchanted Forest | [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) |
+| World 4 â€” Fantasy World, Zone 279 (user configuration) | [Rank Quests](places/world-4-fantasy/zone-279/rank-quests/) |
 
 ## Run
 
 Install AutoHotkey v2 on Windows. Download and extract the whole repository. Open Roblox at the relevant location, then open the activity folder and run its .ahk file. Keep Modules, Lib, Assets, and settings beside the script. F8 pauses; F5 exits.
 
 Rank Quests uses 1920x1080 fullscreen coordinates at 100% display scaling.
+
+## Local setup
+
+Rank Quests asks for pet names, conversion counts, item names, keys, and other settings on first run. Answers are saved locally and excluded from Git. Use its Settings button to change them. See the [Rank Quests guide](places/world-4-fantasy/zone-279/rank-quests/README.md).
 
 ## Zone 279 controls and status
 
