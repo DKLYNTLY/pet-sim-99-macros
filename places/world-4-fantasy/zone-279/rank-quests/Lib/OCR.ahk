@@ -79,6 +79,8 @@
  * Powershell (run as admin) with the following command: Get-WindowsCapability -Online | Where-Object { $_.Name -Like 'Language.OCR*' } 
  */
 class OCR {
+    ; Optional per-operation deadline. Zero preserves the original behavior.
+    static AsyncDeadline := 0
     static IID_IRandomAccessStream := "{905A0FE1-BC53-11DF-8C49-001E4FC686DA}"
          , IID_IPicture            := "{7BF80980-BF32-101A-8BBB-00AA00300CAB}"
          , IID_IAsyncInfo          := "{00000036-0000-0000-C000-000000000046}"
@@ -1057,6 +1059,10 @@ class OCR {
                     throw Error("AsyncInfo failed with status error " ErrorCode, -1)
                 }
              break
+          }
+          if (this.AsyncDeadline && A_TickCount >= this.AsyncDeadline) {
+              try ComCall(9, AsyncInfo)  ; Cancel the pending Windows OCR operation.
+              throw Error("OCR timed out", -1)
           }
           Sleep 10
         }

@@ -4,7 +4,7 @@ global NEXT_FRUIT_AT := 0
 global count := 0
 global lastLog := ""
 try {
-    for text in ["Max queue!", "Maximum fruit queue reached", "Your queue is full", "Maximum amount of fruits queued"] {
+    for text in ["Max queue!", "Maximum fruit queue reached", "Your queue is full", "Maximum amount of fruits queued", "Your fruit queue is at max!", "You reached the maximum amount in your fruit queue"] {
         if !fruitQueueIsFull(text)
             throw Error("Missed message: " text)
     }
@@ -28,7 +28,18 @@ try {
     eatFruit((*) => "You have no fruit", pressTest)
     if count != 1 || !InStr(lastLog, "no fruit available")
         throw Error("Empty inventory was not handled")
-    FileAppend "PASS: queue recognition, immediate run, full stop, hourly deadline, press cap, empty inventory.", "*"
+    NEXT_FRUIT_AT := 0
+    count := 0
+    global fakeNow := 0
+    eatFruit(slowStatus, pressTest, (*) => fakeNow)
+    if count != 1 || !InStr(lastLog, "20-second limit")
+        throw Error("Time limit was not enforced")
+    NEXT_FRUIT_AT := 0
+    count := 0
+    eatFruit(failedStatus, pressTest)
+    if !InStr(lastLog, "status could not be read")
+        throw Error("OCR failure did not return")
+    FileAppend "PASS: time limit, OCR failure,  queue recognition, immediate run, full stop, hourly deadline, press cap, empty inventory.", "*"
     ExitApp
 } catch as err {
     FileAppend err.Message, "*"
@@ -54,4 +65,12 @@ class OCR {
     static FromRect(*) {
         throw Error("Live OCR must not run during tests")
     }
+}
+
+slowStatus(*) {
+    global fakeNow := 21000
+    return ""
+}
+failedStatus(*) {
+    throw Error("Simulated OCR timeout")
 }

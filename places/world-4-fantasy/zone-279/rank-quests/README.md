@@ -51,3 +51,5 @@ UI setup and persistence were smoke-tested in an isolated process; current game 
 
 Customized by Dnydd (formerly known as dklyntly), based on waktool's RankQuests.
 Original copyright notices, GPL license, and third-party library notices remain applicable.
+
+Fruit stall protection: each fill attempt has a 20-second budget, checked between presses, with up to five additional seconds for an in-progress OCR read. Timeout or unreadable status returns to quests and schedules another attempt in one hour. The action column shows the current press count.
