@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; Local persistence and setup UI. No gamepass detection or game input here.
 localSettingsPath() {
     return A_ScriptDir "\Settings\Settings.local.ini"
@@ -6,7 +6,8 @@ localSettingsPath() {
 
 getSetting(keyName) {
     for field in settingsCatalog() {
-        if (field[2] == keyName) {
+        if (StrLower(field[2]) = StrLower(keyName)) {
+            keyName := field[2]  ; Use the catalog spelling for INI reads.
             defaultValue := IniRead(SETTINGS_INI, "Settings", keyName, field[5])
             return IniRead(localSettingsPath(), "Settings", keyName, defaultValue)
         }
