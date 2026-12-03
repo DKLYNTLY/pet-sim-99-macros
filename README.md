@@ -28,5 +28,4 @@ Each activity keeps its own dependencies and settings. Logs and backups are excl
 
 ## Credits and licenses
 
-Based on waktool's RankQuests and TreeHouse projects. Original READMEs, copyright notices, and LICENSE files are retained in each activity folder.
-
+Customized and maintained by **Dnydd (formerly known as dklyntly)**, based on **waktool's RankQuests and TreeHouse**. See [credits and licensing](CREDITS.md). Original copyright notices and licenses remain in each activity folder.
