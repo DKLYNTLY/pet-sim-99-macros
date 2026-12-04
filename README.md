@@ -1,37 +1,112 @@
-# Pet Simulator 99 Macros
+<h1 align="center">PET SIMULATOR 99 MACROS</h1>
 
-AutoHotkey v2 macros organized by world, zone, and activity.
+<p align="center"><strong>Pick your activity. Set up once. Get started.</strong><br>
+<em>Rank quests and Tree House helpers for Pet Simulator 99 on Windows.</em></p>
 
-| Place | Activity |
+<p align="center">
+  <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip"><strong>DOWNLOAD</strong></a>
+  &middot; <a href="#getting-started"><strong>GETTING STARTED</strong></a>
+  &middot; <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/issues"><strong>REPORT A PROBLEM</strong></a>
+</p>
+
+## Choose your macro
+
+| Macro | Location | What it does |
+| --- | --- | --- |
+| [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) | World 1, Zone 15: Enchanted Forest | Uses Secret Keys and chooses rewards. |
+| [Rank Quests](places/world-4-fantasy/zone-279/rank-quests/) | World 4: Fantasy World, Zone 279 | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
+
+## Getting started
+
+1. Install [AutoHotkey v2](https://www.autohotkey.com/).
+2. **[Download the macros](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip)**, right-click the ZIP, and choose **Extract All**.
+3. Open Pet Simulator 99 and go to the location listed above.
+4. Open the extracted **places** folder, then your world, zone, and activity folder.
+5. Double-click **TreeHouse.ahk** or **Rank-Quests-Zone279-OCR-Fixed.ahk**.
+
+Keep the whole activity folder together. Do not move just the .ahk file.
+
+**For Rank Quests:** use **1920 x 1080**, **100% display scaling**, and fullscreen Roblox. Turn on **Auto Farm** and **Auto Tap** in-game.
+
+---
+
+<details>
+<summary><strong>First-time Rank Quests setup</strong></summary>
+
+A settings window opens before the macro starts.
+
+- Enter your pet names exactly as they appear in-game.
+- Enter the number of pets needed for each conversion.
+- Choose your potions, enchants, and keyboard shortcuts.
+- Open **Fallbacks** to choose backup items and items you never want used.
+- Select **Save and continue**.
+
+Your answers are saved on your computer. Use the **Settings** button whenever you want to change them.
+
+If the machine says **8 Pets to 1 Gold Pet**, enter **8** for that conversion.
+
+</details>
+
+---
+
+<details>
+<summary><strong>Keyboard controls</strong></summary>
+
+| Key | Action |
 | --- | --- |
-| World 1, Zone 15 â€” Enchanted Forest | [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) |
-| World 4 â€” Fantasy World, Zone 279 (user configuration) | [Rank Quests](places/world-4-fantasy/zone-279/rank-quests/) |
+| **F8** | Pause or resume |
+| **F5** | Stop the macro |
+| **1** | Open the Supercomputer |
+| **2** | Use fruit |
+| **5** | Use a coin jar |
+| **6** | Use a comet |
 
-## Run
+Number keys apply to Rank Quests. Assign those items to the same numbered slots in-game, or change the keys in **Settings** to match your slots.
 
-Install AutoHotkey v2 on Windows. Download and extract the whole repository. Open Roblox at the relevant location, then open the activity folder and run its .ahk file. Keep Modules, Lib, Assets, and settings beside the script. F8 pauses; F5 exits.
+</details>
 
-Rank Quests uses 1920x1080 fullscreen coordinates at 100% display scaling.
+---
 
-## Local setup
+<details>
+<summary><strong>How Rank Quests works</strong></summary>
 
-Rank Quests asks for pet names, conversion counts, item names, keys, and other settings on first run. Answers are saved locally and excluded from Git. Use its Settings button to change them. See the [Rank Quests guide](places/world-4-fantasy/zone-279/rank-quests/README.md).
+- Does pet conversions and potion/enchant upgrades first.
+- Handles comets next, then coin jars.
+- Skips waiting on regular breakables, diamond breakables, and mini-chests.
+- Uses fruit at startup, stops when the fruit limit is reached, and tries again an hour later.
+- Claims rank rewards when the rank's star progress is full.
+- Keeps repeating until you pause or stop it.
 
-## Zone 279 controls and status
+Keep Roblox open and visible while it runs.
 
-- 1: remote Supercomputer.
-- 6: comets; 5: coin jars, used for their respective quests.
-- 2: fill fruit until max queue at startup, then repeat an hour later at a safe quest boundary. An editable press cap stops endless input if OCR misses the message.
-- Quest batches repeat indefinitely without reloading. Regular gold/rainbow quests are enabled; passive breaking rechecks every five seconds.
-- Automatic control scans are disabled. Enable Auto Farm, Auto Tap, and Auto Hatch in-game before running.
-- Charged and Golden egg settings are unchanged.
-- Automatic egg-start and travel routines remain disabled. Enabling Auto Hatch does not start an egg purchase.
-- Syntax checked locally; live gameplay and indicator coordinates remain unverified.
+**It does not travel between zones or start egg hatching for you.** Turning on Auto Hatch alone does not start hatching.
 
-Each activity keeps its own dependencies and settings. Logs and backups are excluded. Do not commit private server codes.
+</details>
 
-## Credits and licenses
+---
 
-Customized and maintained by **Dnydd (formerly known as dklyntly)**, based on **waktool's RankQuests and TreeHouse**. See [credits and licensing](CREDITS.md). Original copyright notices and licenses remain in each activity folder.
+<details>
+<summary><strong>Need help?</strong></summary>
 
-Latest behavior: conversions/upgrades first, then comets, then jars; passive breakables skipped. Claim All waits for full rank-star progress. Potion/enchant fallbacks and exclusions are editable in local setup. See the Rank Quests guide for verification limits.
+**The file will not open:** install AutoHotkey **v2**, and extract the ZIP before running it.
+
+**Clicks miss the buttons:** check your resolution, display scaling, and Roblox fullscreen setting.
+
+**A pet or item is not found:** check its exact name in **Settings** and make sure you have enough. Choose backup potions and enchants under **Fallbacks**.
+
+**Something is not working:** press **F5** to stop, then [report the problem](https://github.com/DKLYNTLY/pet-sim-99-macros/issues). Include the macro name, what happened, and a screenshot.
+
+</details>
+
+---
+
+<details>
+<summary><strong>Credits and license</strong></summary>
+
+Customized and maintained by **Dnydd (formerly known as dklyntly)**.
+
+Based on **[waktool's RankQuests](https://github.com/waktool/RankQuests)** and **[TreeHouse](https://github.com/waktool/TreeHouse)**.
+
+The original licenses remain included with each macro. See [credits and licensing](CREDITS.md).
+
+</details>
