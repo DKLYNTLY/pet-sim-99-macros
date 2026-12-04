@@ -332,14 +332,6 @@ consumePotionWithFallback(primary, tier, amount) {
     }
 }
 
-upgradeInputTier(name) {
-    for tier, suffix in ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"] {
-        if RegExMatch(Trim(name), "i)\s" suffix "$")
-            return tier
-    }
-    return 0
-}
-
 upgradeWithFallback(kind, amount) {
     potion := kind == "Potion"
     primary := getSetting(potion ? "PotionToUpgrade" : "EnchantToUpgrade")
@@ -348,18 +340,12 @@ upgradeWithFallback(kind, amount) {
     mastery := getSetting(potion ? "PotionMasteryLevel99" : "EnchantMasteryLevel99") == "true"
     multiplier := getSetting(potion ? "PotionsRequiredForUpgrade" : "EnchantsRequiredForUpgrade")
     candidates := itemCandidates(primary, backups, exclusions)
-    minimumTier := Integer(getSetting(potion ? "MinPotionUpgradeTier" : "MinEnchantUpgradeTier"))
-    eligible := []
-    for name in candidates {
-        if upgradeInputTier(name) >= minimumTier
-            eligible.Push(name)
-    }
-    if !eligible.Length
+    if !candidates.Length
         return false
     goToSupercomputer()
     clickMachineButton(COORDS["Supercomputer"][potion ? "UpgradePotions" : "UpgradeEnchants"])
     try {
-        for name in eligible {
+        for name in candidates {
             selectSupercomputerSearchBox()
             enterSearchText(name)
             Sleep 500

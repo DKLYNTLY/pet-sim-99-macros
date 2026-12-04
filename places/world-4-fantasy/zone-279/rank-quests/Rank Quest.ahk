@@ -1533,28 +1533,6 @@ goToSupercomputer() {
     waitTime("SupercomputerAfterMenuButtonClicked")
 }
 
-; ---------------------------------------------------------------------------------
-; goToVoid Function
-; Description: Ensures safe teleportation to the "Void" area in the game, handling 
-;              specific conditions to avoid bugs related to hoverboard equipment.
-; Operation:
-;   - Checks the current zone to determine the necessary teleportation steps.
-;   - Ensures the hoverboard is effectively "disabled" by first teleporting to another
-;     zone if needed before heading to the Void.
-;   - Executes the teleport command to the Void and updates the UI and internal states.
-; Dependencies:
-;   - getCurrentZone, teleportToZone, openTeleportMenu, setCurrentZone, 
-;     setCurrentAction, leftClickMouseAndWait: Functions for managing game states,
-;     UI interactions, and teleportation.
-; Parameters:
-;   - None; relies on global variables and settings to manage game navigation.
-; Return: None; primarily modifies game state and UI indicators.
-; ---------------------------------------------------------------------------------
-goToVoid() {
-    ; Disabled in final-zone mode.
-    return
-}
-
 ; ----------------------------------------------------------------------------------------
 ; goToVipArea Function
 ; Description: Navigates to the VIP area and performs actions associated with VIP access.
@@ -1565,7 +1543,7 @@ goToVoid() {
 ;   - Closes any open menus by toggling the auto-farm button.
 ;   - Uses items like flags or sprinklers in the VIP area based on user settings.
 ; Dependencies:
-;   - getCurrentArea, getSetting, farmBestZone, goToVoid, clickAutoFarmButton, 
+;   - getCurrentArea, getSetting, farmBestZone, clickAutoFarmButton,
 ;     moveToVipArea, useItem: Functions that assist in checking settings, navigating, and using items.
 ; Return: None; modifies game state by navigating and utilizing game features.
 ; ----------------------------------------------------------------------------------------

@@ -79,10 +79,10 @@ Original copyright notices, GPL license, and third-party notices remain applicab
 
 ## Mastery and conversion settings
 
-In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. In **Items**, set the lowest input tier the macro may use for potion and enchant upgrades. The exact item names and exclusions in **Fallbacks** still apply. Keep the inputs-per-upgrade settings matched to what your machine displays.
+In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. In **Items**, enter the number of potions or enchants the machine requires to make one next-tier item. For example, if the recipe takes 3 books, set **Enchants needed for one upgrade** to **3**. The exact item names and exclusions in **Fallbacks** determine which stacks the macro uses.
 
 Fruit mastery increases the queue from 20 to 30 at level 40, 50 at level 60, and 100 at level 90. Level 99 unlocks automatic fruit use in-game and raises the buff cap to 30. The macro stops on the game's queue-full popup.
 
-Potion mastery unlocks multi-consume at level 50. Crafting tiers IX, X, and XI unlock at levels 70, 80, and 90. Enchant crafting tiers VIII, IX, and X unlock at the same levels. Both masteries unlock upgrading multiple item types at level 99. The macro uses verified named stacks one at a time to honor your tier limits and exclusions.
+Potion mastery unlocks multi-consume at level 50. Crafting tiers IX, X, and XI unlock at levels 70, 80, and 90. Enchant crafting tiers VIII, IX, and X unlock at the same levels. Both masteries unlock upgrading multiple item types at level 99. The macro uses verified named stacks one at a time to honor your configured item names and exclusions.
 
 [Pet Simulator 99 mastery reference](https://pet-simulator.fandom.com/wiki/Mastery_%28Pet_Simulator_99%29)
