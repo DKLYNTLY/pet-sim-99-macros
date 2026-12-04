@@ -1538,7 +1538,7 @@ farmBestZone() {
         useItem(flagToUse, 2)  ; Use the designated flag.
     }
     if (getSetting("UseSprinklerInBestZone") == "true")  ; Check for sprinkler usage setting.
-        useItem("Sprinkler", 2)  ; Use a sprinkler.
+        pressGameHotkey(getSetting("SprinklerKey"))
 
     useUltimate()  ; Employ the ultimate ability.
 

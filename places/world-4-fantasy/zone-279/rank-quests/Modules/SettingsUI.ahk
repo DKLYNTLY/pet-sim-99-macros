@@ -101,7 +101,7 @@ saveSetup(form, controls, state) {
         pending[key] := value
     }
     usedKeys := Map()
-    for key in ["PauseMacroKey", "ExitMacroKey", "SupercomputerKey", "CometKey", "CoinJarKey", "FruitKey"] {
+    for key in ["PauseMacroKey", "ExitMacroKey", "SupercomputerKey", "CometKey", "CoinJarKey", "FruitKey", "SprinklerKey"] {
         vk := GetKeyVK(pending[key])
         if usedKeys.Has(vk) {
             MsgBox "Each macro/game key must be different: " key, "Check settings"

@@ -25,6 +25,7 @@ settingsCatalog() {
         ["Keys", "ExitMacroKey", "Exit Macro Key", "key", "F5"],
         ["Keys", "SupercomputerKey", "Supercomputer Key", "key", "1"],
         ["Keys", "CometKey", "Comet Key", "key", "6"],
+        ["Keys", "SprinklerKey", "Sprinkler Key", "key", "4"],
         ["Keys", "CoinJarKey", "Coin Jar Key", "key", "5"],
         ["Keys", "FruitKey", "Fruit Key", "key", "2"],
         ["Quests", "Do1StarQuests", "Do1 Star Quests", "bool", "true"],
