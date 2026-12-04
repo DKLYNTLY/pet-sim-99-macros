@@ -145,8 +145,12 @@ QUEST_DATA["66"] := Map("Name", "Break Superior Mini-Chests in Best Area", "Rege
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 QUEST_DATA["9"]["Zone"] := "279"
-; Requested scheduling: conversions/upgrades, comets, jars, other active quests.
-for id in ["4", "5", "12", "13", "14", "15", "40", "41"]
+; Use potions first, then upgrades/rainbow, then gold.
+for id in ["34-1", "34-2", "34-3"]
+    QUEST_PRIORITY[id] := 120
+for id in ["5", "12", "13", "14", "15", "41"]
+    QUEST_PRIORITY[id] := 110
+for id in ["4", "40"]
     QUEST_PRIORITY[id] := 100
 for id in ["32", "38"]
     QUEST_PRIORITY[id] := 80

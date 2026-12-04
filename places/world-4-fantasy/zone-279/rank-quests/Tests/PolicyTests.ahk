@@ -74,7 +74,7 @@ runRegressionTests() {
             throw Error("Fallback/exclusion expansion failed")
         if !itemIsExcluded("The Cocktail II", "Huge|Cocktail")
             throw Error("Excluded item allowed")
-        if !(QUEST_PRIORITY["40"] > QUEST_PRIORITY["38"] && QUEST_PRIORITY["38"] > QUEST_PRIORITY["37"] && QUEST_PRIORITY["9"] == 0)
+        if !(QUEST_PRIORITY["34-2"] > QUEST_PRIORITY["14"] && QUEST_PRIORITY["14"] > QUEST_PRIORITY["40"] && QUEST_PRIORITY["41"] > QUEST_PRIORITY["40"] && QUEST_PRIORITY["40"] > QUEST_PRIORITY["38"] && QUEST_PRIORITY["38"] > QUEST_PRIORITY["37"] && QUEST_PRIORITY["9"] == 0)
             throw Error("Priority ordering incorrect")
         before := [], after := []
         Loop 100 {

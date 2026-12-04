@@ -36,7 +36,7 @@ Unavailable potion/enchant quests are deferred for two minutes so other quests c
 
 ## Scheduling and rewards
 
-Conversions and upgrades run first, then comets, then coin jars, then other active quests.
+Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
 Passive breakables, diamond breakables, mini-chests, and superior mini-chests are skipped.
 Quest batches continue indefinitely. Automatic travel and egg-start remain disabled.
 
