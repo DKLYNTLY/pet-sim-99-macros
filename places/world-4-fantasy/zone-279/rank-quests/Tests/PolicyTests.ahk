@@ -10,6 +10,7 @@ runRegressionTests()
 getSetting(*) => ""
 pressGameHotkey(*) => 0
 leftClickMouseAndWait(*) => 0
+rightClickMouseAndWait(*) => 0
 clientPointToWindow(*) => [0, 0]
 screenPointToWindow(*) => [0, 0]
 readClientRegion(*) => 0
@@ -38,6 +39,14 @@ class OCR {
 }
 runRegressionTests() {
     try {
+        if potionQuestRemaining("Use 6 Tier IV Potions", "IV", 9) != 6
+            throw Error("Live remaining count was ignored")
+        for count in [5, 10, 25, 50] {
+            if potionMenuAmount("Consume " count) != count
+                throw Error("Batch choice was not recognized")
+        }
+        if potionMenuAmount("Consume Max") || potionMenuAmount("Consume 500")
+            throw Error("Unapproved batch was accepted")
         if !fruitQueueIsFull("You can only have 20 of this fruit active at once!")
             throw Error("Screenshot fruit message missed")
         if rankIsReadyToClaim("Rank 11 - Champion 320/330")

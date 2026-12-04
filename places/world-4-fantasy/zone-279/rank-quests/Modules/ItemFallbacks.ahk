@@ -142,9 +142,64 @@ quantityBadgeChanged(before, after) {
     return changed >= 4 && changed < before.Length * 0.75
 }
 
+potionQuestRemaining(text, tier, scannedAmount) {
+    remaining := Max(0, Floor(scannedAmount))
+    pattern := "i)\bUse\s+(\d+)\s+Tier\s+" StrReplace(tier, "I", "[I1l]") "\s+Potions?\b"
+    offset := 1
+    while RegExMatch(text, pattern, &match, offset) {
+        remaining := Min(remaining, Integer(match[1]))
+        offset := match.Pos + match.Len
+    }
+    return remaining
+}
+
+potionMenuAmount(label) {
+    if RegExMatch(Trim(label), "i)^[>›❯ ]*Consume(?:\s+(5|10|25|50))?$", &match)
+        return match[1] == "" ? 1 : Integer(match[1])
+    return 0
+}
+
+clickPotionAmount(point, remaining) {
+    if remaining < 5 {
+        leftClickMouseAndWait(point, 700)
+        return 1
+    }
+
+    rightClickMouseAndWait(point, 350)
+    WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
+    WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
+    x := Max(cx, wx + point[1] - 310)
+    y := Max(cy, wy + point[2] - 370)
+    right := Min(cx + width, wx + point[1] + 330)
+    bottom := Min(cy + height, wy + point[2] + 420)
+    oldDeadline := OCR.AsyncDeadline
+    OCR.AsyncDeadline := A_TickCount + 4000
+    try result := OCR.FromRect(x, y, right - x, bottom - y, , 2)
+    finally OCR.AsyncDeadline := oldDeadline
+
+    best := 0
+    for line in result.Lines {
+        count := potionMenuAmount(line.Text)
+        if count <= best || count > remaining
+            continue
+        best := count
+        word := line.Words[1]
+        target := screenPointToWindow(x + word.X + word.W / 2, y + word.Y + word.H / 2)
+    }
+    if best {
+        leftClickMouseAndWait(target, 700)
+        return best
+    }
+    return 0
+}
+
 consumePotionWithFallback(primary, tier, amount) {
     exclusions := getSetting("PotionExclusions")
     candidates := itemCandidates(primary, getSetting("PotionFallbacks"), exclusions, tier)
+    remaining := Max(0, Floor(amount))
+    try remaining := potionQuestRemaining(readClientRegion([1530, 380, 388, 317]).ocr.Text, tier, remaining)
+    if !remaining
+        return true
     openInventoryMenu()
     clickInventoryTab(3)
     try {
@@ -157,14 +212,20 @@ consumePotionWithFallback(primary, tier, amount) {
                 writeToLogFile("Potion result could not be matched: " name)
                 continue
             }
-            Loop Min(Max(1, Ceil(amount)), 10) {
+            Loop 12 {
+                if remaining <= 0
+                    break
                 ; Recheck name each time because an exhausted stack may be replaced.
                 if A_Index > 1 && !findVerifiedItem([point], name, exclusions, true)
                     return true
                 moveMouseToCentreOfScreen()
                 Sleep 200
                 before := capturePotionQuantityBadge(point)
-                leftClickMouseAndWait(point, 700)
+                used := clickPotionAmount(point, remaining)
+                if !used {
+                    writeToLogFile("No recognized potion quantity at or below " remaining)
+                    return false
+                }
                 moveMouseToCentreOfScreen()
                 Sleep 200
                 after := capturePotionQuantityBadge(point)
@@ -172,7 +233,8 @@ consumePotionWithFallback(primary, tier, amount) {
                     writeToLogFile("Potion click unconfirmed; quantity badge unchanged: " name)
                     return false
                 }
-                writeToLogFile("Potion quantity badge changed after use: " name)
+                remaining -= used
+                writeToLogFile("Used potion batch " used "; quest estimate remaining: " remaining " (" name ")")
             }
             return true
         }
