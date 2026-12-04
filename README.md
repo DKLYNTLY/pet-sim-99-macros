@@ -14,7 +14,7 @@
 | Macro | Location | What it does |
 | --- | --- | --- |
 | [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) | World 1, Zone 15: Enchanted Forest | Uses Secret Keys and chooses rewards. |
-| [Rank Quests](places/world-4-fantasy/zone-279/rank-quests/) | World 4: Fantasy World, Zone 279 | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
+| [Rank Rewards Macro](places/world-4-fantasy/zone-279/rank-quests/) | World 4: Fantasy World, Zone 279 | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
 
 ## Getting started
 
@@ -22,16 +22,16 @@
 2. **[Download the macros](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip)**, right-click the ZIP, and choose **Extract All**.
 3. Open Pet Simulator 99 and go to the location listed above.
 4. Open the extracted **places** folder, then your world, zone, and activity folder.
-5. Double-click **TreeHouse.ahk** or **Rank-Quests-Zone279-OCR-Fixed.ahk**.
+5. Double-click **TreeHouse.ahk** or **Rank Rewards Macro.ahk**.
 
 Keep the whole activity folder together. Do not move just the .ahk file.
 
-**For Rank Quests:** use **1920 x 1080**, **100% display scaling**, and fullscreen Roblox. Turn on **Auto Farm** and **Auto Tap** in-game.
+**For Rank Rewards Macro:** use **1920 x 1080**, **100% display scaling**, and fullscreen Roblox. Turn on **Auto Farm** and **Auto Tap** in-game.
 
 ---
 
 <details>
-<summary><strong>First-time Rank Quests setup</strong></summary>
+<summary><strong>First-time Rank Rewards Macro setup</strong></summary>
 
 A settings window opens before the macro starts.
 
@@ -61,14 +61,14 @@ If the machine says **8 Pets to 1 Gold Pet**, enter **8** for that conversion.
 | **5** | Use a coin jar |
 | **6** | Use a comet |
 
-Number keys apply to Rank Quests. Assign those items to the same numbered slots in-game, or change the keys in **Settings** to match your slots.
+Number keys apply to Rank Rewards Macro. Assign those items to the same numbered slots in-game, or change the keys in **Settings** to match your slots.
 
 </details>
 
 ---
 
 <details>
-<summary><strong>How Rank Quests works</strong></summary>
+<summary><strong>How Rank Rewards Macro works</strong></summary>
 
 - Uses potions first, then upgrades and rainbow conversions, then gold conversions.
 - Handles comets next, then coin jars.
