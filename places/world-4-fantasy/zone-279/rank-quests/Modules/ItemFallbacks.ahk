@@ -68,7 +68,18 @@ findVerifiedItem(points, name, exclusions, inventory := false) {
                 break
             MouseMove point[1], point[2]
             activateMouseHover()
-            Sleep 250
+            Sleep 400
+            ; The tooltip starts just beside the cursor. Read it before the noisy inventory.
+            cardX := wx + point[1] + 8
+            cardY := wy + point[2] + 8
+            if cardX + 350 <= cx + width && cardY + 115 <= cy + height {
+                card := OCR.FromRect(cardX, cardY, 350, 115, , 2)
+                details := ""
+                for line in card.Lines
+                    details .= line.Text Chr(10)
+                if tooltipMatchesItem(details, name) && !itemIsExcluded(details, exclusions)
+                    return point
+            }
             x := Max(cx, wx + point[1] - 380)
             y := Max(cy, wy + point[2] - 230)
             right := Min(cx + width, wx + point[1] + 500)
@@ -154,9 +165,14 @@ potionQuestRemaining(text, tier, scannedAmount) {
 }
 
 potionMenuAmount(label) {
-    if RegExMatch(Trim(label), "i)^[>›❯ ]*Consume(?:\s+(5|10|25|50))?$", &match)
-        return match[1] == "" ? 1 : Integer(match[1])
-    return 0
+    ; Normalize only observed OCR substitutions in the quantity suffix.
+    if !RegExMatch(Trim(label), "i)^(?:[>›❯Y3 ]+)?Consume[ .-]*([0-9IOS]*)$", &match)
+        return 0
+    digits := StrUpper(match[1])
+    digits := StrReplace(StrReplace(StrReplace(digits, "I", "1"), "O", "0"), "S", "5")
+    if digits == ""
+        return 1
+    return RegExMatch(digits, "^(5|10|25|50)$") ? Integer(digits) : 0
 }
 
 clickPotionAmount(point, remaining) {
@@ -165,7 +181,10 @@ clickPotionAmount(point, remaining) {
         return 1
     }
 
-    rightClickMouseAndWait(point, 350)
+    setCurrentAction("Reading potion batch menu")
+    MouseMove point[1], point[2], 0
+    Click "Right"
+    Sleep 450
     WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
     WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
     x := Max(cx, wx + point[1] - 310)
@@ -178,18 +197,40 @@ clickPotionAmount(point, remaining) {
     finally OCR.AsyncDeadline := oldDeadline
 
     best := 0
+    rows := Map()
     for line in result.Lines {
         count := potionMenuAmount(line.Text)
-        if count <= best || count > remaining
+        if !count
             continue
-        best := count
-        word := line.Words[1]
-        target := screenPointToWindow(x + word.X + word.W / 2, y + word.Y + word.H / 2)
+        for menuWord in line.Words {
+            if InStr(menuWord.Text, "Consume") {
+                rows[count] := [x + menuWord.X + menuWord.W / 2, y + menuWord.Y + menuWord.H / 2]
+                break
+            }
+        }
+    }
+    ; If the 5 is smudged, locate it between three verified rows of the same menu.
+    if !rows.Has(5) && rows.Has(1) && rows.Has(10) && rows.Has(25) {
+        spacing := rows[25][2] - rows[10][2]
+        if spacing >= 25 && spacing <= 75
+            && Abs(rows[10][2] - rows[1][2] - 2 * spacing) <= 8
+            && Abs(rows[1][1] - rows[10][1]) <= 12
+            && Abs(rows[25][1] - rows[10][1]) <= 12
+            rows[5] := [rows[10][1], rows[10][2] - spacing]
+    }
+    for count in [50, 25, 10, 5, 1] {
+        if count <= remaining && rows.Has(count) {
+            best := count
+            target := screenPointToWindow(rows[count][1], rows[count][2])
+            break
+        }
     }
     if best {
         leftClickMouseAndWait(target, 700)
         return best
     }
+    ; The inventory title is outside the context menu and dismisses it.
+    leftClickMouseAndWait(clientPointToWindow(460, 240), 250)
     return 0
 }
 

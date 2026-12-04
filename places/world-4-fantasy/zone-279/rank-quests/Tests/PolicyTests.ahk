@@ -45,6 +45,10 @@ runRegressionTests() {
             if potionMenuAmount("Consume " count) != count
                 throw Error("Batch choice was not recognized")
         }
+        if potionMenuAmount("3 > Consume-IO") != 10 || potionMenuAmount("> Consume.25") != 25 || potionMenuAmount("> ConsumeS0") != 50
+            throw Error("Screenshot menu OCR was rejected")
+        if potionMenuAmount("> ConsumeJMaS")
+            throw Error("Misread Max was accepted")
         if potionMenuAmount("Consume Max") || potionMenuAmount("Consume 500")
             throw Error("Unapproved batch was accepted")
         if !fruitQueueIsFull("You can only have 20 of this fruit active at once!")
