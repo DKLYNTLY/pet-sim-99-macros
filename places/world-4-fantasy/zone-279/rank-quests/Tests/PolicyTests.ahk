@@ -1,5 +1,6 @@
 ﻿#Requires AutoHotkey v2.0
 #Warn All, StdOut
+global POTION_IN_PROGRESS := false
 global NEXT_FRUIT_AT := 0, FRUIT_QUEST_BLOCKED_UNTIL := 0, COORDS := Map(), QUEST_RETRY_AFTER := Map()
 #Include "%A_ScriptDir%\..\Modules\Fruit.ahk"
 #Include "%A_ScriptDir%\..\Modules\ItemFallbacks.ahk"

@@ -52,6 +52,7 @@ global ONE_SECOND := 1000  ; Number of milliseconds in one second, used for timi
 
 ; Zone settings defining game areas.
 global BEST_ZONE := 279  ; User farming location: Fantasy World (World 4).
+global POTION_IN_PROGRESS := false
 global QUEST_RETRY_AFTER := Map()
 QUEST_RETRY_AFTER.Default := 0
 global FRUIT_QUEST_BLOCKED_UNTIL := 0
@@ -350,6 +351,8 @@ priortiseAndCompleteQuests(*) {
 ; Return: None; updates internal data structures and UI components to reflect the latest quest information.
 ; ----------------------------------------------------------------------------------------
 refreshQuests(*) {
+    if POTION_IN_PROGRESS
+        return  ; A manual Refresh must not interrupt the open potion menu.
     setCurrentAction("Reading Quests")  ; Signal beginning of quest processing.
     activateRoblox()  ; Focus the game window for interaction.
 

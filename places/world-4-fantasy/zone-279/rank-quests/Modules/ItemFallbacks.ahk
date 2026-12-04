@@ -182,8 +182,9 @@ clickPotionAmount(point, remaining) {
     }
 
     setCurrentAction("Reading potion batch menu")
-    MouseMove point[1], point[2], 0
-    rightClickMouseAndWait(point, 450)
+    ; The verifier leaves the cursor on this slot. Open the menu in place.
+    SendEvent "{Click Right}"
+    Sleep 450
     WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
     WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
     x := Max(cx, wx + point[1] - 310)
@@ -262,9 +263,10 @@ consumePotionWithFallback(primary, tier, amount) {
     try remaining := potionQuestRemaining(readClientRegion([1530, 380, 388, 317]).ocr.Text, tier, remaining)
     if !remaining
         return true
-    openInventoryMenu()
-    clickInventoryTab(3)
+    global POTION_IN_PROGRESS := true
     try {
+        openInventoryMenu()
+        clickInventoryTab(3)
         for name in candidates {
             clickInventorySearchBox()
             enterSearchText(name)
@@ -282,8 +284,7 @@ consumePotionWithFallback(primary, tier, amount) {
                 ; Recheck name each time because an exhausted stack may be replaced.
                 if A_Index > 1 && !findVerifiedItem([point], name, exclusions, true)
                     return true
-                moveMouseToCentreOfScreen()
-                Sleep 200
+                ; The badge sits above the slot and the tooltip opens below it.
                 before := capturePotionQuantityBadge(point)
                 setCurrentAction("Using " name " | " remaining " left")
                 if tryBatch {
@@ -300,8 +301,6 @@ consumePotionWithFallback(primary, tier, amount) {
                     leftClickMouseAndWait(point, 700)
                     used := 1
                 }
-                moveMouseToCentreOfScreen()
-                Sleep 200
                 after := capturePotionQuantityBadge(point)
                 if !quantityBadgeChanged(before, after) {
                     writeToLogFile("Potion click unconfirmed; quantity badge unchanged: " name)
@@ -318,8 +317,8 @@ consumePotionWithFallback(primary, tier, amount) {
         writeToLogFile("Potion use stopped: " err.Message)
         return false
     } finally {
-        closeInventoryMenu()
-        moveMouseToCentreOfScreen()
+        try closeInventoryMenu()
+        finally POTION_IN_PROGRESS := false
     }
 }
 
