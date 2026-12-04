@@ -183,8 +183,7 @@ clickPotionAmount(point, remaining) {
 
     setCurrentAction("Reading potion batch menu")
     MouseMove point[1], point[2], 0
-    Click "Right"
-    Sleep 450
+    rightClickMouseAndWait(point, 450)
     WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
     WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
     x := Max(cx, wx + point[1] - 310)
@@ -193,22 +192,27 @@ clickPotionAmount(point, remaining) {
     bottom := Min(cy + height, wy + point[2] + 420)
     oldDeadline := OCR.AsyncDeadline
     OCR.AsyncDeadline := A_TickCount + 4000
-    try result := OCR.FromRect(x, y, right - x, bottom - y, , 2)
-    finally OCR.AsyncDeadline := oldDeadline
+    try {
+        ; The menu opens beside the icon. Read that side first to avoid mixing
+        ; inventory labels and the right-side quest tracker into menu rows.
+        menuX := wx + point[1] + 15
+        menuY := Max(cy, wy + point[2] - 100)
+        menuRight := Min(cx + width, menuX + 310)
+        menuBottom := Min(cy + height, menuY + 430)
+        if menuRight - menuX >= 100
+            rows := readPotionMenuRows(menuX, menuY, menuRight, menuBottom)
+        else
+            rows := Map()
+        if !rows.Has(5) && !rows.Has(10) && !rows.Has(25) && !rows.Has(50)
+            rows := readPotionMenuRows(x, y, right, bottom)
+    } catch as err {
+        writeToLogFile("Potion menu scan failed: " err.Message)
+        rows := Map()
+    } finally {
+        OCR.AsyncDeadline := oldDeadline
+    }
 
     best := 0
-    rows := Map()
-    for line in result.Lines {
-        count := potionMenuAmount(line.Text)
-        if !count
-            continue
-        for menuWord in line.Words {
-            if InStr(menuWord.Text, "Consume") {
-                rows[count] := [x + menuWord.X + menuWord.W / 2, y + menuWord.Y + menuWord.H / 2]
-                break
-            }
-        }
-    }
     ; If the 5 is smudged, locate it between three verified rows of the same menu.
     if !rows.Has(5) && rows.Has(1) && rows.Has(10) && rows.Has(25) {
         spacing := rows[25][2] - rows[10][2]
@@ -234,6 +238,23 @@ clickPotionAmount(point, remaining) {
     return 0
 }
 
+readPotionMenuRows(x, y, right, bottom) {
+    result := OCR.FromRect(x, y, right - x, bottom - y, , 2)
+    rows := Map()
+    for line in result.Lines {
+        count := potionMenuAmount(line.Text)
+        if !count
+            continue
+        for menuWord in line.Words {
+            if InStr(menuWord.Text, "Consume") {
+                rows[count] := [x + menuWord.X + menuWord.W / 2, y + menuWord.Y + menuWord.H / 2]
+                break
+            }
+        }
+    }
+    return rows
+}
+
 consumePotionWithFallback(primary, tier, amount) {
     exclusions := getSetting("PotionExclusions")
     candidates := itemCandidates(primary, getSetting("PotionFallbacks"), exclusions, tier)
@@ -253,6 +274,8 @@ consumePotionWithFallback(primary, tier, amount) {
                 writeToLogFile("Potion result could not be matched: " name)
                 continue
             }
+            writeToLogFile("Potion stack verified: " name " at " point[1] "," point[2])
+            tryBatch := true
             Loop 12 {
                 if remaining <= 0
                     break
@@ -262,8 +285,15 @@ consumePotionWithFallback(primary, tier, amount) {
                 moveMouseToCentreOfScreen()
                 Sleep 200
                 before := capturePotionQuantityBadge(point)
-                used := clickPotionAmount(point, remaining)
+                setCurrentAction("Using " name " | " remaining " left")
+                if tryBatch {
+                    used := clickPotionAmount(point, remaining)
+                } else {
+                    leftClickMouseAndWait(point, 700)
+                    used := 1
+                }
                 if !used {
+                    tryBatch := false
                     writeToLogFile("Potion batch unreadable: rechecking stack for single use")
                     if !findVerifiedItem([point], name, exclusions, true)
                         return false
