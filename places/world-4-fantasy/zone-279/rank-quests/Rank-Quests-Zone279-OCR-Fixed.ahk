@@ -1103,13 +1103,21 @@ findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore, selectedItem
     ocrTextResult := (areStackAmountsCorrect) ? "PASS" : "FAIL"
     writeToLogFile("  Full Stack: " fullStackAmount "   Half Stack: " halfStackAmount "   Stack Correct: " areStackAmountsCorrect "   OCR Result: " ocrTextResult)
 
+    ; Upgrade candidates must have enough verified inputs for one recipe.
+    ; Reject depleted or unreadable stacks before the caller clicks OK.
+    if selectedItem && (!areStackAmountsCorrect || fullStackAmount < Integer(amountMultiplier)) {
+        writeToLogFile("Upgrade stack rejected: read " fullStackAmount
+            ", need at least " amountMultiplier " verified inputs")
+        return false
+    }
+
     if (areStackAmountsCorrect) {
         if (amountNeeded >= fullStackAmount) {
             setCurrentAction("OCR PASSED: Using Full Stack")  ; Notify action taken.
             writeToLogFile("  Full Stack Used")
             MouseMove machineItem[1], machineItem[2]
             shiftLeftClickMouse(machineItem)  ; Select the full stack.
-            return
+            return true
         } else {
             angleFor1Pet := 360 / fullStackAmount  ; Calculate the angle for one unit.
             angleModifier := 1.1
@@ -1132,6 +1140,7 @@ findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore, selectedItem
         setCurrentAction("OCR FAILED: Minimum Conversion")  ; Notify OCR failure and fallback action.
         PerformMinimumConversion(machineItem, pixelCheckLocation, 5)  ; Perform minimum conversion on OCR failure.
     }
+    return true
 }
 
 ; ----------------------------------------------------------------------------------------

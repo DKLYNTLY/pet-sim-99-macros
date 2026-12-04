@@ -371,7 +371,10 @@ upgradeWithFallback(kind, amount) {
                 continue
             }
             writeToLogFile(kind " upgrade selected: " name)
-            findAngle(amount, multiplier, mastery, "", selected)
+            if !findAngle(amount, multiplier, mastery, "", selected) {
+                writeToLogFile(kind " stack insufficient or unreadable: " name " | trying next fallback")
+                continue
+            }
             clickMachineOkButton()
             clickMachineSuccessButton()
             return true
