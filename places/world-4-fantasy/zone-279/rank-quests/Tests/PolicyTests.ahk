@@ -1,11 +1,13 @@
 ﻿#Requires AutoHotkey v2.0
 #Warn All, StdOut
+global lvQuests := 0
 global POTION_IN_PROGRESS := false
 global NEXT_FRUIT_AT := 0, FRUIT_QUEST_BLOCKED_UNTIL := 0, COORDS := Map(), QUEST_RETRY_AFTER := Map()
 #Include "%A_ScriptDir%\..\Modules\Fruit.ahk"
 #Include "%A_ScriptDir%\..\Modules\ItemFallbacks.ahk"
 #Include "%A_ScriptDir%\..\Modules\RewardsScan.ahk"
 #Include "%A_ScriptDir%\..\Modules\Quests.ahk"
+#Include "%A_ScriptDir%\..\Modules\QuestTracker.ahk"
 runRegressionTests()
 ; Stubs make accidental game interaction fail in this policy-only test.
 getSetting(*) => ""
@@ -40,6 +42,16 @@ class OCR {
 }
 runRegressionTests() {
     try {
+        counts := trackerQuestCounts(["Break 70 breakables in best area", "1.28k/1.35k",
+            "Break 6 comets in best area", "2/8", "Break 2 coin jars", "4/6"])
+        if counts.Count != 2 || counts["38"] != 6 || counts["31"] != 2
+            throw Error("Tracker counts attached to the wrong quest")
+        counts := trackerQuestCounts(["Break 1 comet", "3/3", "Break 2 coin jars", "Break 7 diamond breakables", "3/10"])
+        if counts.Count != 1 || counts["32"] != 0
+            throw Error("Tracker misread a completed or unrelated quest")
+        counts := trackerQuestCounts(["Break 1 comet", "1/2", "Break 2 comets", "2/4"])
+        if counts.Count
+            throw Error("Duplicate tracker quests produced an ambiguous count")
         if potionQuestRemaining("Use 120 Tier IV Potions 8/128", "IV", 0, false) != 120
             throw Error("Potion OCR merged quest and progress counts")
         if potionQuestRemaining("Use 1ZO Tier IV Potions", "IV", 0, false) != 0
