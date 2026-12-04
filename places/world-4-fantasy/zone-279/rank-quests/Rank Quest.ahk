@@ -4,7 +4,8 @@
 ; RANK QUEST - AutoHotKey 2.0 Macro for Pet Simulator 99
 ; ----------------------------------------------------------------------------------------
 ; Copyright © waktool
-; Version: 0.14
+; Version: v2
+; This edition is maintained by Dnydd (formerly dklyntly).
 ; Date: 2024-06-02
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
@@ -40,7 +41,7 @@ SetMouseDelay 10  ; Sets the delay between mouse events to 10 milliseconds, bala
 
 ; Titles and versioning for GUI elements.
 global MACRO_TITLE := "Rank Quest"  ; The title displayed in main GUI elements.
-global MACRO_VERSION := "0.14"  ; Script version, helpful for user support and debugging.
+global MACRO_VERSION := "2"  ; Script version, helpful for user support and debugging.
 global READ_ME := A_ScriptDir "\README.md"  ; Path to the README file, provides additional information to users.
 global LOG_FOLDER := A_ScriptDir "\Logs\"  ; Path to the README file, provides additional information to users.
 global DATE_TODAY := FormatTime(A_Now, "yyyyMMdd")

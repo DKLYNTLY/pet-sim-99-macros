@@ -3,6 +3,8 @@
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 ; TREE HOUSE - AutoHotKey 2.0 Macro for Pet Simulator 99
 ; Written by waktool
+; Version: v2
+; This edition is maintained by Dnydd (formerly dklyntly).
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
@@ -36,7 +38,7 @@ SetMouseDelay 10  ; Sets the delay between mouse events to 10 milliseconds, bala
 
 ; Macro details.
 MACRO_TITLE := "Tree House"  ; The title displayed in main GUI elements.
-MACRO_VERSION := "0.1.0"  ; Script version, helpful for user support and debugging.
+MACRO_VERSION := "2"  ; Script version, helpful for user support and debugging.
 
 ; API settings.
 URL_RAP_API := "https://biggamesapi.io/api/rap"

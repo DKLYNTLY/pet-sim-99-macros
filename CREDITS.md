@@ -1,6 +1,6 @@
 # Credits and licensing
 
-## Remake maintainer
+## v2 maintainer
 
 Dnydd (formerly known as dklyntly) maintains this customized Pet Simulator 99 macro collection, including the World 4 / Zone 279 configuration, hotkey changes, and repository organization.
 

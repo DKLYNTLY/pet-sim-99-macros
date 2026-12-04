@@ -9,6 +9,8 @@
   &middot; <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/issues"><strong>REPORT A PROBLEM</strong></a>
 </p>
 
+<p align="center"><strong>Current edition: v2</strong></p>
+
 ## Choose your macro
 
 | Macro | Location | What it does |
