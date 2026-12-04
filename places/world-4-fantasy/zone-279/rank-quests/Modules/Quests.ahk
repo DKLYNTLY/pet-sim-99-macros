@@ -77,8 +77,8 @@ QUEST_DATA.Default := Map("Name", "?", "Regex", "", "Status", "Manual", "Zone", 
 QUEST_DATA["1"] := Map("Name", "Break Breakables", "Regex", "i)break(?!.*diamond).*breakable(?!.*best)", "Status", "Auto", "Zone", "-")
 QUEST_DATA["2"] := Map("Name", "Hatch Pets", "Regex", "i)hatch(?!.*rare)(?!.*rainb)(?!.*gold)(?!.*ind)(?!.*fuse).*pet", "Status", "Manual", "Zone", "-")
 QUEST_DATA["3"] := Map("Name", "Hatch Eggs", "Regex", "i)hatch(?!.*best)(?!.*your strongest).*egg", "Status", "Manual", "Zone", "Best")
-QUEST_DATA["4"] := Map("Name", "Make Golden Pets", "Regex", "i)golden(?!.*best)", "Status", "Auto", "Zone", "279")
-QUEST_DATA["5"] := Map("Name", "Make Rainbow Pets", "Regex", "i)rainbow(?!.*best)", "Status", "Auto", "Zone", "279")
+QUEST_DATA["4"] := Map("Name", "Make Golden Pets", "Regex", "i)golden(?!.*best)", "Status", "Auto", "Zone", "Best")
+QUEST_DATA["5"] := Map("Name", "Make Rainbow Pets", "Regex", "i)rainbow(?!.*best)", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["6"] := Map("Name", "Unlock Zones", "Regex", "i)unlock", "Status", "Manual", "Zone", "-")
 QUEST_DATA["7"] := Map("Name", "Earn Diamonds", "Regex", "i)diamonds", "Status", "Auto", "Zone", "-")
 QUEST_DATA["8"] := Map("Name", "Break Mini-Chests", "Regex", "i)mini.*chest(?!.*best)", "Status", "Auto", "Zone", "-")
@@ -112,8 +112,8 @@ QUEST_DATA["36"] := Map("Name", "Complete the Sled Race", "Regex", "i)sled", "St
 QUEST_DATA["37"] := Map("Name", "Break Coin Jars in Best Area", "Regex", "i)coin.*jar.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["38"] := Map("Name", "Break Comets in Best Area", "Regex", "i)comet.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["39"] := Map("Name", "Break Mini-Chests in Best Area", "Regex", "^(?i)(?!.*sup).*mini-chest.*best area", "Status", "Auto", "Zone", "Best")
-QUEST_DATA["40"] := Map("Name", "Make Golden Pets from Best Egg", "Regex", "i)golden.*best", "Status", "Auto", "Zone", "279")
-QUEST_DATA["41"] := Map("Name", "Make Rainbow Pets from Best Egg", "Regex", "i)rainbow.*best", "Status", "Auto", "Zone", "279")
+QUEST_DATA["40"] := Map("Name", "Make Golden Pets from Best Egg", "Regex", "i)golden.*best", "Status", "Auto", "Zone", "Best")
+QUEST_DATA["41"] := Map("Name", "Make Rainbow Pets from Best Egg", "Regex", "i)rainbow.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["42"] := Map("Name", "Hatch Rare Pets", "Regex", "rare.*pet", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["43"] := Map("Name", "Break Pinatas in the Best Area", "Regex", "i)pinata.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["44"] := Map("Name", "Break Lucky Blocks in the Best Area", "Regex", "i)lucky.*event", "Status", "Auto", "Zone", "Best")
@@ -144,7 +144,7 @@ QUEST_DATA["66"] := Map("Name", "Break Superior Mini-Chests in Best Area", "Rege
 ; altered by the user.
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-QUEST_DATA["9"]["Zone"] := "279"
+QUEST_DATA["9"]["Zone"] := "Best"
 ; Use potions first, then upgrades/rainbow, then gold.
 for id in ["34-1", "34-2", "34-3"]
     QUEST_PRIORITY[id] := 120

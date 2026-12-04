@@ -20,7 +20,7 @@ putSetting(keyValue, keyName) {
 }
 
 initializeSettings() {
-    if (IniRead(localSettingsPath(), "Setup", "Complete", "false") != "true" || IniRead(localSettingsPath(), "Setup", "Version", "1") != "2") {
+    if (IniRead(localSettingsPath(), "Setup", "Complete", "false") != "true" || IniRead(localSettingsPath(), "Setup", "Version", "1") != "3") {
         if !showSettingsForm()
             ExitApp
     }
@@ -38,8 +38,8 @@ showSettingsForm() {
     form := Gui("+AlwaysOnTop", "Rank Quest - Local Setup")
     form.SetFont("s10", "Segoe UI")
     form.AddText("x20 y15 w700", "Enter exact item names from your inventory. Answers stay on this PC.")
-    form.AddText("x20 y40 w700", "Enable Auto Farm / Auto Tap in-game. No passes are scanned. Zone stays 279.")
-    tabs := form.AddTab3("x20 y70 w720 h480", ["Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "General", "Legacy"])
+    form.AddText("x20 y40 w700", "Enter the world and zone where you plan to run the macro.")
+    tabs := form.AddTab3("x20 y70 w720 h480", ["Location", "Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "General", "Legacy"])
     controls := Map()
     rows := Map()
     for field in settingsCatalog() {
@@ -121,7 +121,7 @@ saveSetup(form, controls, state) {
         for key, value in pending
             IniWrite value, temp, "Settings", key
         IniWrite "true", temp, "Setup", "Complete"
-        IniWrite "2", temp, "Setup", "Version"
+        IniWrite "3", temp, "Setup", "Version"
         FileMove temp, target, 1
     } catch as err {
         MsgBox "Could not save settings: " err.Message, "Save failed"

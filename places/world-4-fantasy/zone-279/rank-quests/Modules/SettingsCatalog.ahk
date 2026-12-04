@@ -2,6 +2,8 @@
 ; Single catalog for the form, defaults, validation, and INI grouping.
 settingsCatalog() {
     return [
+        ["Location", "FarmingWorld", "World name", "text", "Fantasy World"],
+        ["Location", "FarmingZone", "Zone number", "number", "279"],
         ["Fallbacks", "PotionFallbacks", "Use-potion backups ({tier} matches quest)", "list", "Coins Potion {tier}|Damage Potion {tier}|Diamonds Potion {tier}|Treasure Hunter Potion {tier}"],
         ["Fallbacks", "PotionUpgradeFallbacks", "Potion upgrade backups (exact name + tier)", "list", "Coins Potion II|Damage Potion II|Diamonds Potion II|Treasure Hunter Potion II"],
         ["Fallbacks", "EnchantUpgradeFallbacks", "Enchant upgrade backups (exact name + tier)", "list", "Strong Pets II|Coins II|Diamonds II|Criticals II|Tap Power II"],

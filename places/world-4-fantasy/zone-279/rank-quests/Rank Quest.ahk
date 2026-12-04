@@ -51,13 +51,11 @@ global PI := 3.14159265358979323846264338327950288419716939937510582097494459230
 global ONE_SECOND := 1000  ; Number of milliseconds in one second, used for timing operations.
 
 ; Zone settings defining game areas.
-global BEST_ZONE := 279  ; User farming location: Fantasy World (World 4).
 global POTION_IN_PROGRESS := false
 global QUEST_RETRY_AFTER := Map()
 QUEST_RETRY_AFTER.Default := 0
 global FRUIT_QUEST_BLOCKED_UNTIL := 0
 global NEXT_FRUIT_AT := 0  ; Fill fruit queue on the first quest-loop iteration.
-global SECOND_BEST_ZONE := 278  ; Identifier for the second-best ZONE
 
 ; Font settings for GUI and other text displays.
 global TIMES_NEW_ROMAN := A_ScriptDir "\Assets\TimesNewRoman.ttf"  ; Path to Times New Roman font.
@@ -70,6 +68,9 @@ global SETTINGS_INI := A_ScriptDir "\Settings\Settings.ini"  ; Path to settings 
 #Include "%A_ScriptDir%\Modules\SettingsCatalog.ahk"
 #Include "%A_ScriptDir%\Modules\SettingsUI.ahk"
 initializeSettings()  ; Finish setup before cached settings and game interaction.
+global FARMING_WORLD := getSetting("FarmingWorld")
+global BEST_ZONE := Integer(getSetting("FarmingZone"))
+global SECOND_BEST_ZONE := Max(1, BEST_ZONE - 1)
 global DARK_MODE := getSetting("DarkMode")  ; User preference for dark mode, loaded from settings.
 global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for displaying OCR outlines.
 
@@ -149,7 +150,7 @@ runMacro() {
 displayQuestsGui() {
     ; Initialize the main GUI with "AlwaysOnTop" property.
     global guiMain := Gui("+AlwaysOnTop")
-    guiMain.Title := MACRO_TITLE " v" MACRO_VERSION  ; Set the title incorporating global variables for title and version.
+    guiMain.Title := MACRO_TITLE " v" MACRO_VERSION " | " FARMING_WORLD " " BEST_ZONE  ; Set the title incorporating global variables for title and version.
     guiMain.SetFont(, "Segoe UI")  ; Use "Segoe UI" font for a modern look.
 
     ; Create a list view for quests with various columns.
@@ -387,7 +388,9 @@ refreshQuests(*) {
                 questPriority := getSetting("AutoHatchEggQuests") == "true" && A_TickCount >= QUEST_RETRY_AFTER[questId] ? 20 : 0
             if (questId == "42")
                 questPriority := 0
-            questZone := QUEST_DATA[questId]["Zone"]  ; Get the associated quest ZONE
+            questZone := QUEST_DATA[questId]["Zone"]
+            if (questZone == "Best")
+                questZone := BEST_ZONE
             questAmount := fixAmount(ocrTextResult, questId)  ; Correct the OCR-extracted amount if necessary.
             if ((questId == "4" || questId == "40") && questAmount < Integer(getSetting("MinGoldenQuestAmount")))
                 questPriority := 0
@@ -405,7 +408,7 @@ refreshQuests(*) {
     writeToLogFile("  Rank Details: " ocrTextResult)
 
     ; Update the main GUI title with the rank, reward progress, and current time.
-    guiMain.Title := MACRO_TITLE " v" MACRO_VERSION "  (" ocrTextResult ")  (" FormatTime(A_Now, "h:mm tt") ")"
+    guiMain.Title := MACRO_TITLE " v" MACRO_VERSION " | " FARMING_WORLD " " BEST_ZONE "  (" ocrTextResult ")  (" FormatTime(A_Now, "h:mm tt") ")"
 
     closeRewardsMenu()  ; Close the rewards menu after completing the quest updates.
     updateCountsFromQuestTracker()
@@ -1228,7 +1231,7 @@ checkForDisconnection() {
 
     isDisconnected := checkForDisconnect()  ; Check for any disconnection.
     if (isDisconnected == true) {
-        MsgBox "Disconnected. Rejoin and return to zone 279 manually before restarting."
+        MsgBox "Disconnected. Return to " FARMING_WORLD ", zone " BEST_ZONE ", before restarting."
         ExitApp
     }
 
@@ -1526,7 +1529,7 @@ closeRewardsMenu() {
 ; Return: None; alters the player's location within the game environment.
 ; ----------------------------------------------------------------------------------------
 goToSupercomputer() {
-    ; Open the remote Supercomputer menu without leaving Fantasy World.
+    ; Open the remote Supercomputer menu without leaving the current world.
     pressGameHotkey(getSetting("SupercomputerKey"))
     waitTime("SupercomputerAfterMenuButtonClicked")
 }
