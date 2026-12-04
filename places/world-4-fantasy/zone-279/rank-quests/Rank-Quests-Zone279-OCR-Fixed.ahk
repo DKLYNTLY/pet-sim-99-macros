@@ -1390,12 +1390,10 @@ claimFreeGifts() {
         return
     nextCheck := A_TickCount + 15000
     try {
-        claimed := readFreeGiftCount()
-        if claimed < 0 {
-            if !areFreeGiftsReady()
-                return
+        if !areFreeGiftsReady()
+            return
+        if readFreeGiftCount() < 0
             leftClickMouseAndWait(clientPointToWindow(62, 305), "FreeGiftsAfterOpened")
-        }
         try {
             claimed := readFreeGiftCount()
             if claimed < 0 || claimed == 12
@@ -2490,7 +2488,9 @@ checkForDisconnect() {
 ; Return: Boolean indicating whether free gifts are ready to be claimed.
 ; ----------------------------------------------------------------------------------------
 areFreeGiftsReady() {
-    return !!RegExMatch(readClientRegion([18, 331, 90, 37]).ocr.Text, "i)\bready\b")
+    ; Read the number on the red gift badge, not the claimed-count footer.
+    text := readClientRegion([78, 251, 48, 49]).ocr.Text
+    return Trim(text, " `t`r`n") == "12"
 }
 
 ; ----------------------------------------------------------------------------------------
