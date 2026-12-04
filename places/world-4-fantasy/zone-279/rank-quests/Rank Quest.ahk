@@ -584,7 +584,7 @@ breakPinatas(questId, questAmount) {
         writeToLogFile(currentAction)
         itemFound := useItem(itemToUse, 2,,, true)  ; Attempt to use the item.
         if (itemFound == false) {  ; Check if the item was successfully used.
-            QUEST_PRIORITY[questId] := 0  ; Downgrade quest priority if item not found.
+            deferQuestIds([questId])
             return
         }
         loopAmountOfSeconds(getSetting("TimeToBreakPinata"))
@@ -614,7 +614,7 @@ breakLuckyBlocks(questId, questAmount) {
         writeToLogFile(currentAction)        
         itemFound := useItem("Lucky Block", 2,,, true)  ; Attempt to use the Lucky Block item.
         if (itemFound == false) {  ; Check if the item was successfully used.
-            QUEST_PRIORITY[questId] := 0  ; Downgrade quest priority if item not found.
+            deferQuestIds([questId])
             return
         }
 
@@ -758,10 +758,8 @@ useFlags(amountToUse) {
 usePotions(questId, amountToUse) {
     tier := questId == "34-1" ? "III" : questId == "34-2" ? "IV" : "V"
     primary := getSetting(tier == "III" ? "Tier3Potion" : tier == "IV" ? "Tier4Potion" : "Tier5Potion")
-    if !consumePotionWithFallback(primary, tier, amountToUse) {
-        setCurrentAction("Potion quest unfinished. Retrying shortly.")
-        Sleep 2500
-    }
+    if !consumePotionWithFallback(primary, tier, amountToUse)
+        deferQuestIds([questId])
 }
 
 ; ----------------------------------------------------------------------------------------

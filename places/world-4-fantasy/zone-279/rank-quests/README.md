@@ -32,7 +32,7 @@ Potion use verifies the hovered name/tier, clicks the item, and compares its qua
 This replaces the old single-white-pixel check. Badge changes indicate an inventory change, not an OCR count or proof of quest completion.
 The next quest scan checks progress. Unreadable names or unchanged badges are logged and deferred.
 Upgrade backups retain the original conversion selection routine after verifying the selected name.
-Unavailable potion/enchant quests are deferred for two minutes so other quests can run.
+When an item or egg quest attempt fails, the macro waits 30 seconds before retrying it and can do other quests in the meantime.
 
 ## Scheduling and rewards
 

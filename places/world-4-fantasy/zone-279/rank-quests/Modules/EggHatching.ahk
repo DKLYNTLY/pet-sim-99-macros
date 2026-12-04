@@ -8,18 +8,18 @@ hatchNearbyEgg(questId, remaining) {
     ; A stale rewards panel must not trigger a purchase after the HUD quest changes.
     try tracker := readEggTracker(questId)
     catch {
-        QUEST_RETRY_AFTER[questId] := A_TickCount + 15000
+        deferQuestIds([questId])
         return
     }
     if tracker.remaining <= 0 {
-        QUEST_RETRY_AFTER[questId] := A_TickCount + 15000
+        deferQuestIds([questId])
         return
     }
     remaining := Min(remaining, tracker.remaining)
     ; Require quest progress after the previous purchase before spending again.
     if EGG_LAST_PURCHASE.Has(questId) && remaining >= EGG_LAST_PURCHASE[questId] {
         writeToLogFile("Egg hatch deferred: quest has not advanced since last purchase")
-        QUEST_RETRY_AFTER[questId] := A_TickCount + 30000
+        deferQuestIds([questId])
         return
     }
 
@@ -51,7 +51,7 @@ hatchNearbyEgg(questId, remaining) {
     } catch as err {
         writeToLogFile("Egg hatch deferred: " err.Message)
     }
-    QUEST_RETRY_AFTER[questId] := A_TickCount + 30000
+    deferQuestIds([questId])
 }
 
 findEggMaxButton() {

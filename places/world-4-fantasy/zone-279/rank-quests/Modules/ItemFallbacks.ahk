@@ -394,6 +394,6 @@ upgradeWithFallback(kind, amount) {
 deferQuestIds(ids) {
     global QUEST_RETRY_AFTER
     for deferredId in ids
-        QUEST_RETRY_AFTER[deferredId] := A_TickCount + 120000
-    writeToLogFile("Unavailable item quest deferred for two minutes so other quests can run")
+        QUEST_RETRY_AFTER[deferredId] := A_TickCount + 30000
+    writeToLogFile("Unsuccessful quest deferred for 30 seconds")
 }
