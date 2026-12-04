@@ -14,7 +14,7 @@
 | Macro | Location | What it does |
 | --- | --- | --- |
 | [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) | World 1, Zone 15: Enchanted Forest | Uses Secret Keys and chooses rewards. |
-| [Rank Quest](places/world-4-fantasy/zone-279/rank-quests/) | World 4: Fantasy World, Zone 279 | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
+| [Rank Quest](places/world-4-fantasy/zone-279/rank-quests/) | Choose your location (default: Fantasy World, Zone 279) | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
 
 ## Getting started
 
@@ -33,7 +33,7 @@ Keep the whole activity folder together. Do not move just the .ahk file.
 <details>
 <summary><strong>First-time Rank Quest setup</strong></summary>
 
-A settings window opens before the macro starts.
+A settings window opens before the macro starts. Enter your world and zone under **Location**, then go there in Roblox.
 
 - Enter your pet names exactly as they appear in-game.
 - Enter the number of pets needed for each conversion.
