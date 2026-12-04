@@ -70,7 +70,7 @@ Number keys apply to Rank Quests. Assign those items to the same numbered slots 
 <details>
 <summary><strong>How Rank Quests works</strong></summary>
 
-- Does pet conversions and potion/enchant upgrades first.
+- Uses potions first, then upgrades and rainbow conversions, then gold conversions.
 - Handles comets next, then coin jars.
 - Skips waiting on regular breakables, diamond breakables, and mini-chests.
 - Uses fruit at startup, stops when the fruit limit is reached, and tries again an hour later.
