@@ -24,7 +24,12 @@ normalizeItemName(text) {
 
 tooltipMatchesItem(itemDetails, name) {
     ; Whole name + tier boundary: Potion V must never match Potion VI/VII/VIII.
-    return InStr(" " normalizeItemName(itemDetails) " ", " " normalizeItemName(name) " ") > 0
+    for line in StrSplit(itemDetails, Chr(10)) {
+        normalized := normalizeItemName(line)
+        if RegExMatch(normalized, "^" normalizeItemName(name) "(?:$| (?:basic|rare|epic|legendary|mythical|exotic|divine|superior|celestial)\b)")
+            return true
+    }
+    return false
 }
 
 itemCandidates(primary, backups, exclusions, tier := "") {
@@ -47,19 +52,47 @@ itemCandidates(primary, backups, exclusions, tier := "") {
     return values
 }
 
-readTooltipAt(point, expectedName := "") {
-    MouseMove point[1], point[2]
-    Sleep 500
+findVerifiedItem(points, name, exclusions, inventory := false) {
     WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
+    WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
+    deadline := A_TickCount + 4500
     oldDeadline := OCR.AsyncDeadline
-    OCR.AsyncDeadline := A_TickCount + 5000
-    try result := OCR.FromRect(wx + point[1] + 10, wy + point[2] + 10, 420, 230, , 2).Text
-    finally OCR.AsyncDeadline := oldDeadline
-    if (expectedName != "" && !tooltipMatchesItem(result, expectedName)) {
-        bitmap := OCR.CreateBitmap(wx + point[1] + 10, wy + point[2] + 10, 420, 230, , 2)
-        result .= " " readOutlinedBitmap(bitmap)
+    OCR.AsyncDeadline := deadline
+    try {
+        for point in points {
+            if A_TickCount >= deadline
+                break
+            MouseMove point[1], point[2]
+            activateMouseHover()
+            Sleep 250
+            x := Max(cx, wx + point[1] - 380)
+            y := Max(cy, wy + point[2] - 230)
+            right := Min(cx + width, wx + point[1] + 500)
+            bottom := Min(cy + height, wy + point[2] + 300)
+            result := OCR.FromRect(x, y, right - x, bottom - y, , 2)
+            details := ""
+            searchY := wy + (inventory ? COORDS["Inventory"]["Search"][2] : COORDS["Supercomputer"]["Search"][2])
+            for line in result.Lines {
+                if line.Words.Length && Abs(y + line.Words[1].Y - searchY) > 40
+                    details .= line.Text Chr(10)
+            }
+            ; Require the full name on a tooltip line, not in the search box.
+            if tooltipMatchesItem(details, name) && !itemIsExcluded(details, exclusions)
+                return point
+        }
+    } catch as err {
+        writeToLogFile("Item hover scan ended: " err.Message)
+    } finally {
+        OCR.AsyncDeadline := oldDeadline
     }
-    return result
+    return false
+}
+
+potionResultPoints() {
+    points := []
+    Loop 6
+        points.Push(clientPointToWindow(480 + (A_Index - 1) * 95, 330))
+    return points
 }
 
 capturePotionQuantityBadge(point) {
@@ -107,16 +140,14 @@ consumePotionWithFallback(primary, tier, amount) {
             clickInventorySearchBox()
             enterSearchText(name)
             Sleep 500
-            point := COORDS["Inventory"]["Potion1"]
-            itemDetails := readTooltipAt(point, name)
-            if (!tooltipMatchesItem(itemDetails, name) || itemIsExcluded(itemDetails, exclusions)) {
-                writeToLogFile("Potion skipped: exact name/tier not verified for " name)
+            point := findVerifiedItem(potionResultPoints(), name, exclusions, true)
+            if !point {
+                writeToLogFile("Potion result could not be matched: " name)
                 continue
             }
             Loop Min(Max(1, Ceil(amount)), 10) {
                 ; Recheck name each time because an exhausted stack may be replaced.
-                itemDetails := readTooltipAt(point, name)
-                if !tooltipMatchesItem(itemDetails, name)
+                if A_Index > 1 && !findVerifiedItem([point], name, exclusions, true)
                     return true
                 moveMouseToCentreOfScreen()
                 Sleep 200
@@ -160,13 +191,16 @@ upgradeWithFallback(kind, amount) {
             enterSearchText(name)
             Sleep 500
             point := COORDS["Supercomputer"][mastery ? "Item1Mastery" : "Item1"]
-            itemDetails := readTooltipAt(point, name)
-            if (!tooltipMatchesItem(itemDetails, name) || itemIsExcluded(itemDetails, exclusions)) {
+            points := [point]
+            Loop 3
+                points.Push([point[1] + A_Index * COORDS["Supercomputer"]["ItemOffset"][1], point[2]])
+            selected := findVerifiedItem(points, name, exclusions)
+            if !selected {
                 writeToLogFile(kind " upgrade fallback unavailable/unverified: " name)
                 continue
             }
             writeToLogFile(kind " upgrade selected: " name)
-            findAngle(amount, multiplier, mastery, "")
+            findAngle(amount, multiplier, mastery, "", selected)
             clickMachineOkButton()
             clickMachineSuccessButton()
             return true

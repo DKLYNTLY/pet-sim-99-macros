@@ -18,6 +18,7 @@ readOutlinedBitmap(*) => ""
 setCurrentAction(*) => 0
 writeToLogFile(*) => 0
 activateRoblox(*) => 0
+activateMouseHover(*) => 0
 openInventoryMenu(*) => 0
 closeInventoryMenu(*) => 0
 clickInventoryTab(*) => 0

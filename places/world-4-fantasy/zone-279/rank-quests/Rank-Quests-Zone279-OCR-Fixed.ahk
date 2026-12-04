@@ -886,10 +886,8 @@ makeGoldenPets(amountToMake) {
 ; Return: None; simulates an activity to keep the game engaging during idle times.
 ; ----------------------------------------------------------------------------------------
 waitForQuest() {
-    farmBestZone()  ; Navigate to the optimal zone for breaking activities.
-    setCurrentAction("Breaking Breakables")  ; Indicate the current default activity to the user.
-    loopAmountOfSeconds(getSetting("TimeToBreakBreakables"))    
-    setCurrentAction("-")  ; Reset the UI display to indicate the completion of the default activity.
+    setCurrentAction("No supported quest. Rescanning.")
+    setCurrentTime("-")
 }
 
 loopAmountOfSeconds(amountOfSeconds) {
@@ -1036,7 +1034,7 @@ closeSuperComputerMenu() {
 ;   - Ignore: Regular expression pattern to match items that should be ignored during the process.
 ; Return: None; selects items within the game based on calculated or minimal required angles.
 ; ----------------------------------------------------------------------------------------
-findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore) {
+findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore, selectedItem := false) {
     activateRoblox()  ; Make sure the Roblox window is active for interaction.
     amountNeeded := amountToMake * amountMultiplier  ; Calculate total amount needed.
 
@@ -1048,6 +1046,14 @@ findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore) {
     pixelCheckLocation := hasMastery ? COORDS["Pixel"]["SupercomputerPetMastery"] : COORDS["Pixel"]["SupercomputerPet"]
     ocrStart := hasMastery ? COORDS["OCR"]["SupercomputerAmountStartMastery"] : COORDS["OCR"]["SupercomputerAmountStart"]
     Size := COORDS["OCR"]["SupercomputerAmountSize"]
+
+    if selectedItem {
+        dx := selectedItem[1] - machineItem[1]
+        dy := selectedItem[2] - machineItem[2]
+        ocrStart := [ocrStart[1] + dx, ocrStart[2] + dy]
+        pixelCheckLocation := [pixelCheckLocation[1] + dx, pixelCheckLocation[2] + dy]
+        machineItem := selectedItem
+    }
 
     ; Additional handling for ignored items based on OCR results.
     if (itemToIgnore != "") {  ; Check if there is a specific pattern or keyword to ignore.
