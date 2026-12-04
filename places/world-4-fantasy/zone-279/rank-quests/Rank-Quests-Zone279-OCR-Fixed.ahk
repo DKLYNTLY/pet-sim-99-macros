@@ -287,6 +287,7 @@ priortiseAndCompleteQuests(*) {
         ; Perform defined tasks for each iteration of the loop.
         Loop loopTimes {
 
+            claimFreeGifts()
             eatFruit()  ; Check the hourly deadline at a safe quest boundary.
             ; Claims are gated by the rank HUD inside refreshQuests().
             refreshQuests()  ; Update the list of quests from the game interface.
@@ -327,7 +328,6 @@ priortiseAndCompleteQuests(*) {
 
         }
 
-        claimFreeGifts()  ; Claim any free gifts available in the game.
 
         if (getSetting("ReconnectAfterLoopsCompleted") == "true") {
             reconnectClient()
@@ -1385,26 +1385,41 @@ closeAutoHatchMenu() {
 ; Return: None; directly interacts with the game's UI to claim gifts.
 ; ----------------------------------------------------------------------------------------
 claimFreeGifts() {
-    if (areFreeGiftsReady() == true) {  ; Check if the free gifts are ready to be claimed.
-        leftClickMouseAndWait(COORDS["Controls"]["FreeGifts"], "FreeGiftsAfterOpened")  ; Open the free gifts menu.
-        firstGiftLocation := COORDS["FreeRewards"]["Reward1"]  ; Get coordinates for the first gift.
-        giftOffset := COORDS["FreeRewards"]["Offset"]  ; Get offset for positioning between gifts.
-
-        ; Iterate over three rows of gifts.
-        Loop 3 {
-            giftToClickY := firstGiftLocation[2] + ((A_Index - 1) * giftOffset[2])  ; Calculate y-coordinate for the current row.
-
-            ; Iterate over four gifts in the current row.
-            Loop 4 {
-                giftToClickX := firstGiftLocation[1] + ((A_Index - 1) * giftOffset[1])  ; Calculate x-coordinate for the current gift.
-                giftToClick := [giftToClickX, giftToClickY]  ; Form the coordinate array for the gift.
-
-                leftClickMouseAndWait(giftToClick, "FreeGiftAfterClicked")  ; Click on the gift to claim it.
-            }
+    static nextCheck := 0
+    if A_TickCount < nextCheck
+        return
+    nextCheck := A_TickCount + 15000
+    try {
+        claimed := readFreeGiftCount()
+        if claimed < 0 {
+            if !areFreeGiftsReady()
+                return
+            leftClickMouseAndWait(clientPointToWindow(62, 305), "FreeGiftsAfterOpened")
         }
-
-        leftClickMouseAndWait(COORDS["FreeRewards"]["X"], "FreeGiftsAfterClosed")  ; Close the gifts menu after all gifts are claimed.
+        try {
+            claimed := readFreeGiftCount()
+            if claimed < 0 || claimed == 12
+                return
+            setCurrentAction("Claiming free gifts")
+            for rowY in [328, 471, 615] {
+                for columnX in [704, 875, 1046, 1217]
+                    leftClickMouseAndWait(clientPointToWindow(columnX, rowY), "FreeGiftAfterClicked")
+                if readFreeGiftCount() == 12
+                    break
+            }
+        } finally {
+            leftClickMouseAndWait(clientPointToWindow(1302, 250), "FreeGiftsAfterClosed")
+        }
+    } catch as err {
+        writeToLogFile("Free Rewards check stopped: " err.Message)
     }
+}
+
+readFreeGiftCount() {
+    text := readClientRegion([810, 754, 300, 38]).ocr.Text
+    if RegExMatch(text, "i)\b(1[0-2]|[0-9])\s*/\s*12\s+Gifts Claimed", &count)
+        return Integer(count[1])
+    return -1
 }
 
 
@@ -2475,8 +2490,7 @@ checkForDisconnect() {
 ; Return: Boolean indicating whether free gifts are ready to be claimed.
 ; ----------------------------------------------------------------------------------------
 areFreeGiftsReady() {
-    ocrTextResult := getOcrResult(COORDS["OCR"]["FreeRewardsReadyStart"], COORDS["OCR"]["FreeRewardsReadySize"], 20)
-    return (regexMatch(ocrTextResult, "i)ready")) ; Returns true if 'ready' is found in the OCR results.
+    return !!RegExMatch(readClientRegion([18, 331, 90, 37]).ocr.Text, "i)\bready\b")
 }
 
 ; ----------------------------------------------------------------------------------------
