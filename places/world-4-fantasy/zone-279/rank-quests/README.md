@@ -1,6 +1,6 @@
-# Rank Quests — World 4, Zone 279
+# Rank Rewards Macro
 
-Run **Rank-Quests-Zone279-OCR-Fixed.ahk** with AutoHotkey v2.
+Run **Rank Rewards Macro.ahk** with AutoHotkey v2.
 The existing quest-crop fixes are retained. Start in zone 279 at 1920x1080, 100% scaling, with Auto Farm and Auto Tap enabled in-game.
 
 ## Local setup
