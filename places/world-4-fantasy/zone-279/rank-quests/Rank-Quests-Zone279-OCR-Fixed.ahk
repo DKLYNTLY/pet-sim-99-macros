@@ -52,6 +52,9 @@ global ONE_SECOND := 1000  ; Number of milliseconds in one second, used for timi
 
 ; Zone settings defining game areas.
 global BEST_ZONE := 279  ; User farming location: Fantasy World (World 4).
+global QUEST_RETRY_AFTER := Map()
+QUEST_RETRY_AFTER.Default := 0
+global FRUIT_QUEST_BLOCKED_UNTIL := 0
 global NEXT_FRUIT_AT := 0  ; Fill fruit queue on the first quest-loop iteration.
 global SECOND_BEST_ZONE := 278  ; Identifier for the second-best ZONE
 
@@ -87,6 +90,8 @@ global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for d
 #Include "Movement.ahk"             ; Includes a script managing movement or navigation automation within the application.
 #Include "Quests.ahk"               ; Includes a script that handles quest-related data and operations.
 #Include "Fruit.ahk"
+#Include "ScreenRegions.ahk"
+#Include "ItemFallbacks.ahk"
 #Include "RewardsScan.ahk"
 #Include "Zones.ahk"                ; Includes a script that defines different game zones or areas, used in navigation and contextual actions.
 
@@ -283,7 +288,7 @@ priortiseAndCompleteQuests(*) {
         Loop loopTimes {
 
             eatFruit()  ; Check the hourly deadline at a safe quest boundary.
-            checkForClaimRewards()  ; Check and claim any available game rewards.
+            ; Claims are gated by the rank HUD inside refreshQuests().
             refreshQuests()  ; Update the list of quests from the game interface.
             currentLoop := A_Index "/" loopTimes  ; Update the current loop count.
             setCurrentLoop(currentLoop)  ; Display the current loop count in the UI.
@@ -356,14 +361,24 @@ refreshQuests(*) {
 
     writeToLogFile("*** REFRESH QUESTS ***")
 
+    ; Quest text bounds measured inside the Rank Rewards panel.
+    WinGetClientPos &questX, &questY, &questWidth, &questHeight, "ahk_exe RobloxPlayerBeta.exe"
+    questLeft := questX + Round(552 * questWidth / 1919)
+    questCropWidth := Round(213 * questWidth / 1919)
+    questRowEdges := [473, 513, 556, 598, 641]
+
     ; Process each of the four quests.
     Loop 4 {
         if (getSetting("Do" A_Index "StarQuests") == "true") {  ; Check settings if the quest level should be processed.
-            ocrTextResult := getOcrResult(COORDS["OCR"]["Quest" A_Index "Start"], COORDS["OCR"]["QuestSize"], 20)  ; Perform OCR to get quest text.
+            rowTop := Round(questRowEdges[A_Index] * questHeight / 1056)
+            rowBottom := Round(questRowEdges[A_Index + 1] * questHeight / 1056)
+            ocrTextResult := getOcrResult([questLeft, questY + rowTop], [questCropWidth, rowBottom - rowTop], 20)
             questId := getquestId(ocrTextResult)  ; Identify the quest type from OCR results.
             questName := QUEST_DATA[questId]["Name"]  ; Retrieve the name of the quest from a map based on questId.
             questStatus := QUEST_DATA[questId]["Status"]  ; Get the status of the quest.
-            questPriority := QUEST_PRIORITY[questId] ; Determine the priority of the quest.
+            questPriority := (questId == "35" && A_TickCount < FRUIT_QUEST_BLOCKED_UNTIL) ? 0 : QUEST_PRIORITY[questId] ; Determine the priority of the quest.
+            if (A_TickCount < QUEST_RETRY_AFTER[questId])
+                questPriority := 0
             if (questId == "20" || questId == "42")
                 questPriority := 0
             questZone := QUEST_DATA[questId]["Zone"]  ; Get the associated quest ZONE
@@ -376,7 +391,7 @@ refreshQuests(*) {
     }
 
     activateRoblox()  ; Re-focus the game window if it lost focus.
-    ocrTextResult := getOcrResult(COORDS["OCR"]["RankProgressStart"], COORDS["OCR"]["RankProgressSize"], 20)  ; Read the rank progress using OCR.
+    ocrTextResult := readRankProgressText()  ; Read the rank progress using OCR.
     writeToLogFile("  Rank Details: " ocrTextResult)
 
     ; Update the main GUI title with the rank, reward progress, and current time.
@@ -450,9 +465,9 @@ doQuest(questId, questName, questAmount := 1) {
             earnDiamonds()
         Case "9":  ; Quest for breaking diamond breakables.
             breakDiamondBreakables()
-        Case "14":  ; Quest for collecting potions.
+        Case "12", "14":  ; Quest for collecting potions.
             upgradePotions(questAmount)
-        Case "15":  ; Quest for collecting enchants.
+        Case "13", "15":  ; Quest for collecting enchants.
             upgradeEnchants(questAmount)
         Case "20":  ; Quest for hatching the best egg.
             return
@@ -686,8 +701,12 @@ useFruit(amountToUse) {
     Loop Min(Max(1, Ceil(amountToUse)), 20) {
         setCurrentAction("Fruit quest: key " getSetting("FruitKey") " (" A_Index ")")
         pressGameHotkey(getSetting("FruitKey"))
-        if fruitQueueIsFull(readFruitStatusText())
+        if fruitQueueIsFull(readFruitStatusText()) {
+            dismissFruitLimit()
+            global NEXT_FRUIT_AT := A_TickCount + 3600000
+            global FRUIT_QUEST_BLOCKED_UNTIL := NEXT_FRUIT_AT
             break
+        }
     }
 }
 
@@ -722,16 +741,10 @@ useFlags(amountToUse) {
 ; Return: None; modifies game state by consuming potions.
 ; ----------------------------------------------------------------------------------------
 usePotions(questId, amountToUse) {
-    Switch questId {  ; Determine the potion type based on the quest ID.
-        Case "34-1":
-            useItem(getSetting("Tier3Potion"), 3, amountToUse, false, true)  ; Use the Tier 3 potion.
-        Case "34-2":
-            useItem(getSetting("Tier4Potion"), 3, amountToUse, false, true)  ; Use the Tier 4 potion.
-        Case "34-3":
-            useItem(getSetting("Tier5Potion"), 3, amountToUse, false, true)  ; Use the Tier 5 potion.
-        Default:
-            ; No action for undefined questId.
-    }
+    tier := questId == "34-1" ? "III" : questId == "34-2" ? "IV" : "V"
+    primary := getSetting(tier == "III" ? "Tier3Potion" : tier == "IV" ? "Tier4Potion" : "Tier5Potion")
+    if !consumePotionWithFallback(primary, tier, amountToUse)
+        deferQuestIds([questId])
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -811,8 +824,8 @@ earnDiamonds() {
 ; Return: None; modifies game elements via the supercomputer interface.
 ; ----------------------------------------------------------------------------------------
 upgradePotions(amountToMake) {
-    potionsMastery := (getSetting("PotionMasteryLevel99") == "true") ? true : false
-    doSupercomputerStuff(COORDS["Supercomputer"]["UpgradePotions"], amountToMake, getSetting("PotionsRequiredForUpgrade"), potionsMastery, getSetting("PotionToUpgrade"))
+    if !upgradeWithFallback("Potion", amountToMake)
+        deferQuestIds(["12", "14"])
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -826,8 +839,8 @@ upgradePotions(amountToMake) {
 ; Return: None; modifies game elements via the supercomputer interface.
 ; ----------------------------------------------------------------------------------------
 upgradeEnchants(amountToMake) {
-    enchantsMastery := (getSetting("EnchantMasteryLevel99") == "true") ? true : false
-    doSupercomputerStuff(COORDS["Supercomputer"]["UpgradeEnchants"], amountToMake, getSetting("EnchantsRequiredForUpgrade"), enchantsMastery, getSetting("EnchantToUpgrade"))
+    if !upgradeWithFallback("Enchant", amountToMake)
+        deferQuestIds(["13", "15"])
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -1971,40 +1984,7 @@ clickClaimRewardsButton() {
 ; Return: None; orchestrates UI interactions to manage reward claiming processes.
 ; ----------------------------------------------------------------------------------------
 checkForClaimRewards() {
-    setCurrentAction("Checking For Rank Up")
-    rewardsText := getRewardsText()  ; Retrieve rewards text.
-    if (regexMatch(rewardsText, "CLAIM|REW|ARD|MAX")) {  ; Check for claimable rewards.
-        setCurrentAction("Claiming Rewards")
-        closeRewardsMenu()  ; Close any rewards menu.
-        clickClaimRewardsButton()  ; Initiate the claim process.
-        leftClickMouseAndWait(COORDS["RankRewards"]["Heading"], 50)  ; Focus on the heading.
-        ; Sequentially claim rewards from each row, scrolling as needed.
-        claim8Rewards(COORDS["RankRewards"]["Button1"])
-        scrollMouseWheel("{WheelDown}", 3)
-        claim8Rewards(COORDS["RankRewards"]["Button9"])
-        scrollMouseWheel("{WheelDown}", 3)
-        claim8Rewards(COORDS["RankRewards"]["Button17"])
-        scrollMouseWheel("{WheelDown}", 2)
-        claim8Rewards(COORDS["RankRewards"]["Button25"])
-        scrollMouseWheel("{WheelDown}", 3)
-        claim8Rewards(COORDS["RankRewards"]["Button33"])
-        scrollMouseWheel("{WheelDown}", 3)
-        claim8Rewards(COORDS["RankRewards"]["Button41"])
-        scrollMouseWheel("{WheelDown}", 3)
-        claim8Rewards(COORDS["RankRewards"]["Button49"])
-        scrollMouseWheel("{WheelDown}", 5)  ; Scroll to the last row.
-        claim8Rewards(COORDS["RankRewards"]["ButtonLast"])
-        ; Click for more rewards if applicable.
-        Loop 4 {
-            leftClickMouseAndWait(COORDS["RankRewards"]["ClickForMore"], 500)
-        }
-        closeRewardsMenu()  ; Close the rewards menu after claiming.
-
-        writeToLogFile("**************************************************")        
-        writeToLogFile("*** RANK UP ***")        
-        writeToLogFile("**************************************************")        
-    }
-    setCurrentAction("-")  ; Reset the current action.
+    ; Legacy grid-click routine disabled. Rank-aware claiming runs in refreshQuests.
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -2460,7 +2440,7 @@ readStackAmount(ocrStart, ocrSize) {
 ; ----------------------------------------------------------------------------------------
 getRewardsText() {
     activateRoblox()  ; Focus on Roblox window for accurate text capture.
-    return getOcrResult(COORDS["OCR"]["RankUpStart"], COORDS["OCR"]["RankUpSize"], 20)  ; Retrieve text via OCR from the specified area.
+    return readRankProgressText()  ; Retrieve text via OCR from the specified area.
 }
 
 ; ----------------------------------------------------------------------------------------

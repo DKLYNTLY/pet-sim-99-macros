@@ -4,3 +4,5 @@
 Thumbs.db
 **/Settings.local.ini
 **/Settings.local.ini.tmp
+*.validation.ahk
+*test-path.txt

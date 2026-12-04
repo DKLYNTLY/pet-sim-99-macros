@@ -145,3 +145,15 @@ QUEST_DATA["66"] := Map("Name", "Break Superior Mini-Chests in Best Area", "Rege
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 QUEST_DATA["9"]["Zone"] := "279"
+; Requested scheduling: conversions/upgrades, comets, jars, other active quests.
+for id in ["4", "5", "12", "13", "14", "15", "40", "41"]
+    QUEST_PRIORITY[id] := 100
+for id in ["32", "38"]
+    QUEST_PRIORITY[id] := 80
+for id in ["31", "37"]
+    QUEST_PRIORITY[id] := 70
+; Passive breaking continues in-game but never blocks active quest work.
+for id in ["1", "8", "9", "21", "39", "66"]
+    QUEST_PRIORITY[id] := 0
+for id in ["12", "13"]
+    QUEST_DATA[id]["Status"] := "Auto"

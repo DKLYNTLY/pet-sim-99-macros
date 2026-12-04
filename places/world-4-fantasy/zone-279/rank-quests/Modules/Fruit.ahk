@@ -1,6 +1,6 @@
 ﻿#Requires AutoHotkey v2.0
 ; Runs at startup and safe quest boundaries. Never interrupts a search/menu operation.
-eatFruit(statusReader := readFruitStatusText, keyPresser := pressGameHotkey, clock := fruitClock) {
+eatFruit(statusReader := readFruitStatusText, keyPresser := pressGameHotkey, clock := fruitClock, dismiss := dismissFruitLimit) {
     global NEXT_FRUIT_AT
     if (getSetting("EatFruit") != "true" || clock.Call() < NEXT_FRUIT_AT)
         return
@@ -20,6 +20,7 @@ eatFruit(statusReader := readFruitStatusText, keyPresser := pressGameHotkey, clo
             presses++
             statusText := statusReader.Call()
             if fruitQueueIsFull(statusText) {
+                dismiss.Call()
                 reason := "queue-full message detected"
                 break
             }
@@ -40,6 +41,8 @@ eatFruit(statusReader := readFruitStatusText, keyPresser := pressGameHotkey, clo
 fruitQueueIsFull(text) {
     ; Require queue/fruit context, not an unrelated MAX rank/upgrade label.
     text := RegExReplace(StrLower(text), "\s+", " ")
+    if RegExMatch(text, "can only have \d+ of (?:this |the )?fruit active at once")
+        return true
     if RegExMatch(text, "(?:max(?:imum|ed)?(?:ed)?(?: out)?|limit).{0,45}que(?:ue)?|que(?:ue)?.{0,30}(?:full|max(?:imum|ed)?|limit reached)")
         return true
     return !!RegExMatch(text,
@@ -63,3 +66,9 @@ readFruitStatusText() {
 }
 
 fruitClock() => A_TickCount
+
+dismissFruitLimit() {
+    global FRUIT_QUEST_BLOCKED_UNTIL := A_TickCount + 3600000
+    ; Only called after a fruit-limit message was positively recognized.
+    leftClickMouseAndWait(clientPointToWindow(958, 717), 400)
+}

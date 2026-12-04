@@ -1,57 +1,77 @@
-# Rank Quests â€” World 4, Zone 279
+# Rank Quests — World 4, Zone 279
 
-## First run
+Run **Rank-Quests-Zone279-OCR-Fixed.ahk** with AutoHotkey v2.
+The existing quest-crop fixes are retained. Start in zone 279 at 1920x1080, 100% scaling, with Auto Farm and Auto Tap enabled in-game.
 
-Run Rank-Quests-Zone279-Corrected.ahk with AutoHotkey v2. A setup form opens before any game interaction.
-Enter the exact normal/golden pet names and conversion amounts shown in-game, then review the other tabs.
-For example, if the machine says **8 Pets â†’ 1 Gold Pet**, set **Normal pets per gold** to **8**.
-The existing conversion default is retained until you change it.
+## Local setup
 
-Choose **Save and continue** to save locally and start. Cancel exits on first run without saving.
-Use the **Settings** button later to edit your answers; saving restarts the macro so cached settings refresh.
-Cancelling that form resumes the running macro without changes.
+The form opens before game input and once again after this update to review new settings.
+Existing saved answers remain populated. Use Settings later to edit; saving restarts the macro.
+Personal answers are in Settings/Settings.local.ini and excluded from Git. Settings/Settings.ini holds grouped defaults.
+F8 pauses and F5 exits by default. Number actions use top-row keyboard events:
+1 Supercomputer, 2 fruit, 5 coin jars, 6 comets.
 
-## Settings layout
+## Fallbacks
 
-- **Pets**: gold/rainbow pet names and required pet counts.
-- **Items**: potion, enchant, and flag names; upgrade counts and mastery options.
-- **Keys**: pause/exit and the four game hotkeys. Use distinct single keys.
-- **Quests**: quest rows, hourly fruit, batch size, and item options.
-- **Timing**: breaking waits in seconds, delay multiplier, and search typing speed in milliseconds.
-- **General**: appearance, OCR outline, camera, and farming items.
-- **Legacy**: compatibility settings for disabled routines; changing these does not enable travel or egg-start.
+The Fallbacks tab accepts exact names separated by pipes (|) or newlines.
+Primary items are tried first, followed by backups. Generic legacy values like Potion IV expand to explicit backups.
+For potion quests, {tier} expands to III, IV, or V. Exact boundaries prevent V from matching VI/VII/VIII.
 
-Settings/Settings.ini contains grouped defaults with the original key names.
-Your form answers override them in **Settings/Settings.local.ini**, which is excluded from Git.
-Changing defaults does not override an existing personal answer; use the form to change saved answers.
-Modules/SettingsCatalog.ahk defines the fields, types, and fallback defaults.
-Modules/SettingsUI.ahk handles validation, local saving, and slow literal search entry.
-Modules/Coords.ahk contains screen positions; Modules/Quests.ahk contains quest matching and priorities.
+Defaults:
+- Potion use: Coins, Damage, Diamonds, Treasure Hunter at the required quest tier.
+- Potion upgrades: Coins Potion II, Damage Potion II, Diamonds Potion II, Treasure Hunter Potion II.
+- Enchant upgrades: Strong Pets II, Coins II, Diamonds II, Criticals II, Tap Power II.
+- Excluded potions: Huge, Cocktail, Mastery, Instant.
+- Excluded enchants: Huge Hunter, Shiny Hunter, Chest Mimic.
 
-## Reward claiming
+Exclusions match part of a name, case-insensitively, and apply to primary items and backups.
+Empty exclusions disable those exclusions. Custom names are supported without a fixed catalog; non-upgradeable special items remain non-upgradeable.
+Set input-per-upgrade amounts and mastery options for your account. The macro does not scan gamepasses.
 
-Every quest scan, including startup and manual Refresh, checks the open rank panel for Claim All and clicks it before reading updated quests. A missing button or a zero counter is skipped. Attempts are limited to three per scan. This uses the existing 1920x1080 layout and requires live verification.
+Potion use verifies the hovered name/tier, clicks the item, and compares its quantity badge before/after.
+This replaces the old single-white-pixel check. Badge changes indicate an inventory change, not an OCR count or proof of quest completion.
+The next quest scan checks progress. Unreadable names or unchanged badges are logged and deferred.
+Upgrade backups retain the original conversion selection routine after verifying the selected name.
+Unavailable potion/enchant quests are deferred for two minutes so other quests can run.
 
-## Current behavior
+## Scheduling and rewards
 
-Start in World 4, zone 279, at 1920x1080 fullscreen and 100% display scaling.
-Keep Auto Farm and Auto Tap enabled in-game. No gamepass detection or automatic control scans run.
-The stars column identifies quest rows 1â€“4; it does not check or apply Double Stars.
+Conversions and upgrades run first, then comets, then coin jars, then other active quests.
+Passive breakables, diamond breakables, mini-chests, and superior mini-chests are skipped.
+Quest batches continue indefinitely. Automatic travel and egg-start remain disabled.
 
-Defaults: 1 opens the Supercomputer, 6 uses comets, 5 uses coin jars, and 2 uses fruit.
-Fruit runs immediately on startup: the macro presses the fruit key (default 2) and reads the game after each press until a max-queue/full-queue message appears. It repeats one hour after finishing, at the next safe quest boundary. No-fruit messages, OCR errors, or the editable FruitMaxPresses limit (default 120) also stop the attempt and are logged. Quest batches repeat indefinitely.
-Search fields are cleared and typed slowly to reduce dropped letters.
-Gold/rainbow conversions retain the existing conversion algorithm.
-Travel and automatic egg-start remain disabled.
+Every scan reads the current rank level and earned/required stars.
+Claim All is clicked only when stars reach the full requirement: 320/330 waits; 330/330 can claim.
+Unreadable progress means no claim. Attempts for the same full rank are limited to once per minute.
+The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars banner.
+No hardcoded wiki rank threshold is used; the requirement is read from the current game.
 
-F8 pauses and F5 exits by default.
-UI setup and persistence were smoke-tested in an isolated process; current game coordinates and conversion results still require live verification.
+## Fruit
 
-## Credits and license
+At startup and an hour after each attempt, press the configured fruit key until full.
+The exact message "You can only have 20 of this fruit active at once!" stops pressing, dismisses the popup, and defers fruit quests for an hour.
+The 20-second attempt budget, five-second OCR timeout, and configurable press cap remain.
+Hourly work runs between quests so it does not type into search fields.
+
+## Editing and verification
+
+- Modules/SettingsCatalog.ahk: form fields, types, fallback defaults.
+- Modules/SettingsUI.ahk: local setup, validation, slow literal text entry.
+- Modules/ItemFallbacks.ahk: name lists, exclusions, potion-use checks, upgrade backups.
+- Modules/RewardsScan.ahk and ScreenRegions.ahk: rank gating and scoped OCR.
+- Modules/Quests.ahk: quest matching and priorities.
+- Modules/Coords.ahk: fixed screen positions.
+
+Policy tests cover rank gating, exact tiers, fallback exclusions, priorities, badge comparisons, and fruit timeouts.
+Offline OCR checks used the supplied fruit-popup and rank screenshots; setup saving was smoke-tested.
+Potion clicks, tooltip locations, badge comparisons, and upgrade outcomes still require live game verification.
+
+## References and credits
+
+Default families and progression were checked against:
+- [Potions — Pet Simulator Wiki](https://pet-simulator.fandom.com/wiki/Potions_%28Pet_Simulator_99%29)
+- [Enchants — Pet Simulator Wiki](https://pet-simulator.fandom.com/wiki/Enchants_%28Pet_Simulator_99%29)
+- [Ranks — Pet Simulator Wiki](https://pet-simulator.fandom.com/wiki/Ranks_%28Pet_Simulator_99%29)
 
 Customized by Dnydd (formerly known as dklyntly), based on waktool's RankQuests.
-Original copyright notices, GPL license, and third-party library notices remain applicable.
-
-Fruit stall protection: each fill attempt has a 20-second budget, checked between presses, with up to five additional seconds for an in-progress OCR read. Timeout or unreadable status returns to quests and schedules another attempt in one hour. The action column shows the current press count.
-
-Number hotkeys use keyboard key-down/key-up events with explicit top-row scan codes (not numpad keys or UI clicks). The Eat Fruits quest also uses FruitKey, in batches of up to 20, stopping early on a detected full queue. Supercomputer conversion and reward menus still use mouse interaction after opening.
+Original copyright notices, GPL license, and third-party notices remain applicable.

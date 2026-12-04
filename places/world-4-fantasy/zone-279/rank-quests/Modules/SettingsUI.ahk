@@ -20,7 +20,7 @@ putSetting(keyValue, keyName) {
 }
 
 initializeSettings() {
-    if (IniRead(localSettingsPath(), "Setup", "Complete", "false") != "true") {
+    if (IniRead(localSettingsPath(), "Setup", "Complete", "false") != "true" || IniRead(localSettingsPath(), "Setup", "Version", "1") != "2") {
         if !showSettingsForm()
             ExitApp
     }
@@ -37,7 +37,7 @@ showSettingsForm() {
     form.SetFont("s10", "Segoe UI")
     form.AddText("x20 y15 w700", "Enter exact item names from your inventory. Answers stay on this PC.")
     form.AddText("x20 y40 w700", "Enable Auto Farm / Auto Tap in-game. No passes are scanned. Zone stays 279.")
-    tabs := form.AddTab3("x20 y70 w720 h480", ["Pets", "Items", "Keys", "Quests", "Timing", "General", "Legacy"])
+    tabs := form.AddTab3("x20 y70 w720 h480", ["Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "General", "Legacy"])
     controls := Map()
     rows := Map()
     for field in settingsCatalog() {
@@ -45,13 +45,13 @@ showSettingsForm() {
         tabs.UseTab(group)
         row := rows.Has(group) ? rows[group] : 0
         rows[group] := row + 1
-        y := 112 + row * 33
+        y := 112 + row * (group == "Fallbacks" ? 75 : 33)
         form.AddText("x35 y" y " w365 h25", label)
         if (kind == "bool") {
             ctrl := form.AddCheckbox("x410 y" y " w300", "Enabled")
             ctrl.Value := getSetting(key) == "true"
         } else {
-            ctrl := form.AddEdit("x410 y" y " w310 h25", getSetting(key))
+            ctrl := form.AddEdit("x410 y" y " w310 " (kind == "list" ? "h65 Multi" : "h25"), getSetting(key))
         }
         controls[key] := ctrl
     }
@@ -96,6 +96,8 @@ saveSetup(form, controls, state) {
             MsgBox field[3] " cannot be blank.", "Check settings"
             return
         }
+        if (kind == "list")
+            value := StrReplace(StrReplace(value, Chr(13), ""), Chr(10), "|")
         pending[key] := value
     }
     usedKeys := Map()
@@ -117,6 +119,7 @@ saveSetup(form, controls, state) {
         for key, value in pending
             IniWrite value, temp, "Settings", key
         IniWrite "true", temp, "Setup", "Complete"
+        IniWrite "2", temp, "Setup", "Version"
         FileMove temp, target, 1
     } catch as err {
         MsgBox "Could not save settings: " err.Message, "Save failed"

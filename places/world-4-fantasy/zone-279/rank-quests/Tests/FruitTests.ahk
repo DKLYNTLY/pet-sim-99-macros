@@ -12,31 +12,31 @@ try {
         if fruitQueueIsFull(text)
             throw Error("False match: " text)
     }
-    eatFruit((*) => count >= 3 ? "Max queue!" : "", pressTest)
+    eatFruit((*) => count >= 3 ? "Max queue!" : "", pressTest, fruitClock, (*) => 0)
     if count != 3 || NEXT_FRUIT_AT <= A_TickCount
         throw Error("Queue full did not stop/schedule correctly")
-    eatFruit((*) => "", pressTest)
+    eatFruit((*) => "", pressTest, fruitClock, (*) => 0)
     if count != 3
         throw Error("Hourly deadline not respected")
     NEXT_FRUIT_AT := 0
     count := 0
-    eatFruit((*) => "", pressTest)
+    eatFruit((*) => "", pressTest, fruitClock, (*) => 0)
     if count != 5 || !InStr(lastLog, "press limit reached")
         throw Error("Press cap was not enforced")
     NEXT_FRUIT_AT := 0
     count := 0
-    eatFruit((*) => "You have no fruit", pressTest)
+    eatFruit((*) => "You have no fruit", pressTest, fruitClock, (*) => 0)
     if count != 1 || !InStr(lastLog, "no fruit available")
         throw Error("Empty inventory was not handled")
     NEXT_FRUIT_AT := 0
     count := 0
     global fakeNow := 0
-    eatFruit(slowStatus, pressTest, (*) => fakeNow)
+    eatFruit(slowStatus, pressTest, (*) => fakeNow, (*) => 0)
     if count != 1 || !InStr(lastLog, "20-second limit")
         throw Error("Time limit was not enforced")
     NEXT_FRUIT_AT := 0
     count := 0
-    eatFruit(failedStatus, pressTest)
+    eatFruit(failedStatus, pressTest, fruitClock, (*) => 0)
     if !InStr(lastLog, "status could not be read")
         throw Error("OCR failure did not return")
     FileAppend "PASS: time limit, OCR failure,  queue recognition, immediate run, full stop, hourly deadline, press cap, empty inventory.", "*"
@@ -74,3 +74,6 @@ slowStatus(*) {
 failedStatus(*) {
     throw Error("Simulated OCR timeout")
 }
+
+clientPointToWindow(*) => [0, 0]
+leftClickMouseAndWait(*) => 0

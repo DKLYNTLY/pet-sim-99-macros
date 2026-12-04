@@ -1,0 +1,75 @@
+﻿#Requires AutoHotkey v2.0
+#Warn All, StdOut
+global NEXT_FRUIT_AT := 0, FRUIT_QUEST_BLOCKED_UNTIL := 0, COORDS := Map(), QUEST_RETRY_AFTER := Map()
+#Include "%A_ScriptDir%\..\Modules\Fruit.ahk"
+#Include "%A_ScriptDir%\..\Modules\ItemFallbacks.ahk"
+#Include "%A_ScriptDir%\..\Modules\RewardsScan.ahk"
+#Include "%A_ScriptDir%\..\Modules\Quests.ahk"
+runRegressionTests()
+; Stubs make accidental game interaction fail in this policy-only test.
+getSetting(*) => ""
+pressGameHotkey(*) => 0
+leftClickMouseAndWait(*) => 0
+clientPointToWindow(*) => [0, 0]
+screenPointToWindow(*) => [0, 0]
+readClientRegion(*) => 0
+readRankLevelText(*) => ""
+readOutlinedBitmap(*) => ""
+setCurrentAction(*) => 0
+writeToLogFile(*) => 0
+activateRoblox(*) => 0
+openInventoryMenu(*) => 0
+closeInventoryMenu(*) => 0
+clickInventoryTab(*) => 0
+clickInventorySearchBox(*) => 0
+enterSearchText(*) => 0
+moveMouseToCentreOfScreen(*) => 0
+goToSupercomputer(*) => 0
+clickMachineButton(*) => 0
+selectSupercomputerSearchBox(*) => 0
+findAngle(*) => 0
+clickMachineOkButton(*) => 0
+clickMachineSuccessButton(*) => 0
+closeSuperComputerMenu(*) => 0
+class OCR {
+    static AsyncDeadline := 0
+    static FromRect(*) => 0
+}
+runRegressionTests() {
+    try {
+        if !fruitQueueIsFull("You can only have 20 of this fruit active at once!")
+            throw Error("Screenshot fruit message missed")
+        if rankIsReadyToClaim("Rank 11 - Champion 320/330")
+            throw Error("Claimed incomplete rank")
+        if !rankIsReadyToClaim("Rank 11 - Champion 330/330")
+            throw Error("Full rank not recognized")
+        if rankIsReadyToClaim("Earn 2x Stars! 2,160")
+            throw Error("Pass banner treated as rank")
+        if rankIsReadyToClaim("Champion 44/45")
+            throw Error("Reward count treated as star progress")
+        if !tooltipMatchesItem("Coins Potion IV Legendary", "Coins Potion IV")
+            throw Error("Exact tooltip match failed")
+        if tooltipMatchesItem("Coins Potion VII", "Coins Potion V")
+            throw Error("Roman tier prefix collision")
+        values := itemCandidates("Potion IV", "Coins Potion {tier}|Damage Potion {tier}|Huge Potion IV", "Huge|Cocktail", "IV")
+        if values.Length != 2 || values[1] != "Coins Potion IV"
+            throw Error("Fallback/exclusion expansion failed")
+        if !itemIsExcluded("The Cocktail II", "Huge|Cocktail")
+            throw Error("Excluded item allowed")
+        if !(QUEST_PRIORITY["40"] > QUEST_PRIORITY["38"] && QUEST_PRIORITY["38"] > QUEST_PRIORITY["37"] && QUEST_PRIORITY["9"] == 0)
+            throw Error("Priority ordering incorrect")
+        before := [], after := []
+        Loop 100 {
+            before.Push(0)
+            after.Push(A_Index <= 8 ? 1 : 0)
+        }
+        if !quantityBadgeChanged(before, after) || quantityBadgeChanged(before, before)
+            throw Error("Quantity badge comparison failed")
+        FileAppend "PASS: fruit message, rank gate, banner exclusion, exact tiers, fallbacks/exclusions, priorities." Chr(10), "*"
+        ExitApp
+    } catch as err {
+        FileAppend err.Message " line " err.Line, "*"
+        ExitApp 1
+    }
+}
+

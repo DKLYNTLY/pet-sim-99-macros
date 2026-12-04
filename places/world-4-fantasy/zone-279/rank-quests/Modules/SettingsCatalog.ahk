@@ -2,6 +2,11 @@
 ; Single catalog for the form, defaults, validation, and INI grouping.
 settingsCatalog() {
     return [
+        ["Fallbacks", "PotionFallbacks", "Use-potion backups ({tier} matches quest)", "list", "Coins Potion {tier}|Damage Potion {tier}|Diamonds Potion {tier}|Treasure Hunter Potion {tier}"],
+        ["Fallbacks", "PotionUpgradeFallbacks", "Potion upgrade backups (exact name + tier)", "list", "Coins Potion II|Damage Potion II|Diamonds Potion II|Treasure Hunter Potion II"],
+        ["Fallbacks", "EnchantUpgradeFallbacks", "Enchant upgrade backups (exact name + tier)", "list", "Strong Pets II|Coins II|Diamonds II|Criticals II|Tap Power II"],
+        ["Fallbacks", "PotionExclusions", "Never use/upgrade matching potions", "list", "Huge|Cocktail|Mastery|Instant"],
+        ["Fallbacks", "EnchantExclusions", "Never upgrade matching enchants", "list", "Huge Hunter|Shiny Hunter|Chest Mimic"],
         ["Pets", "PetToConvertToGolden", "Pet name to make gold", "text", "Wisp Griffin"],
         ["Pets", "StandardPetsRequiredForUpgrade", "Normal pets per gold (match game)", "number", "9"],
         ["Pets", "PetToConvertToRainbow", "Pet name to make rainbow", "text", "Wisp Griffin"],

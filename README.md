@@ -33,3 +33,5 @@ Each activity keeps its own dependencies and settings. Logs and backups are excl
 ## Credits and licenses
 
 Customized and maintained by **Dnydd (formerly known as dklyntly)**, based on **waktool's RankQuests and TreeHouse**. See [credits and licensing](CREDITS.md). Original copyright notices and licenses remain in each activity folder.
+
+Latest behavior: conversions/upgrades first, then comets, then jars; passive breakables skipped. Claim All waits for full rank-star progress. Potion/enchant fallbacks and exclusions are editable in local setup. See the Rank Quests guide for verification limits.
