@@ -482,9 +482,9 @@ doQuest(questId, questName, questAmount := 1) {
         Case "9":  ; Quest for breaking diamond breakables.
             breakDiamondBreakables()
         Case "12", "14":  ; Quest for collecting potions.
-            upgradePotions(questAmount)
+            upgradePotions(questAmount, questId == "14")
         Case "13", "15":  ; Quest for collecting enchants.
-            upgradeEnchants(questAmount)
+            upgradeEnchants(questAmount, questId == "15")
         Case "3", "20":  ; Hatch the nearby egg only when enabled.
             hatchNearbyEgg(questId, questAmount)
         Case "1", "21":  ; Quest for breaking breakables in the best area.
@@ -719,7 +719,7 @@ useFruit(amountToUse) {
         pressGameHotkey(getSetting("FruitKey"))
         if fruitQueueIsFull(readFruitStatusText()) {
             dismissFruitLimit()
-            global NEXT_FRUIT_AT := A_TickCount + 3600000
+            global NEXT_FRUIT_AT := A_TickCount + 900000
             global FRUIT_QUEST_BLOCKED_UNTIL := NEXT_FRUIT_AT
             break
         }
@@ -839,8 +839,8 @@ earnDiamonds() {
 ;   - doSupercomputerStuff: A generalized function to handle actions within the supercomputer.
 ; Return: None; modifies game elements via the supercomputer interface.
 ; ----------------------------------------------------------------------------------------
-upgradePotions(amountToMake) {
-    if !upgradeWithFallback("Potion", amountToMake)
+upgradePotions(amountToMake, collectionQuest := false) {
+    if !upgradeWithFallback("Potion", amountToMake, collectionQuest)
         deferQuestIds(["12", "14"])
 }
 
@@ -854,8 +854,8 @@ upgradePotions(amountToMake) {
 ;   - doSupercomputerStuff: A generalized function to handle actions within the supercomputer.
 ; Return: None; modifies game elements via the supercomputer interface.
 ; ----------------------------------------------------------------------------------------
-upgradeEnchants(amountToMake) {
-    if !upgradeWithFallback("Enchant", amountToMake)
+upgradeEnchants(amountToMake, collectionQuest := false) {
+    if !upgradeWithFallback("Enchant", amountToMake, collectionQuest)
         deferQuestIds(["13", "15"])
 }
 
@@ -952,7 +952,14 @@ doSupercomputerStuff(buttonToClick, amountToMake, amountMultiplier, hasMastery :
         Sleep 500  ; Allow time for the text entry to be processed.
     }
 
-    findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore)  ; Calculate necessary adjustments for the operation.
+    if buttonToClick == COORDS["Supercomputer"]["GoldPets"] || buttonToClick == COORDS["Supercomputer"]["RainbowPets"] {
+        try {
+            displayedInputs := readDisplayedRecipeInputs("Pet")
+            if displayedInputs > 0
+                amountMultiplier := displayedInputs
+        }
+    }
+    findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore)
     clickMachineOkButton()  ; Confirm the operation by clicking the OK button.
     ; No automatic movement.
     clickMachineSuccessButton()  ; Acknowledge the successful operation.
@@ -1431,6 +1438,8 @@ closeAutoHatchMenu() {
 ; Return: None; directly interacts with the game's UI to claim gifts.
 ; ----------------------------------------------------------------------------------------
 claimFreeGifts() {
+    if getSetting("AutoClaimFreeGifts") != "true"
+        return
     static nextCheck := 0
     if A_TickCount < nextCheck
         return

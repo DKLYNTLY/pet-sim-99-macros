@@ -51,6 +51,17 @@ class OCR {
 }
 runRegressionTests() {
     try {
+        if wikiUpgradeInputs("Diamonds Potion II") != 3 || wikiUpgradeInputs("Diamonds Potion III") != 4
+            throw Error("Wrong recipe")
+        pool := collectionUpgradeCandidates(["Diamonds Potion II", "Damage Potion II"], "", true)
+        if pool.Length != 4 || pool[2] != "Diamonds Potion III" || pool[3] != "Damage Potion II"
+            throw Error("Wrong fallback order")
+        if collectionUpgradeCandidates(["Diamonds Potion II"], "", false).Length != 1
+            throw Error("Unexpected higher-tier fallback")
+        if !tooltipMatchesItem("Treasure Hunter" Chr(10) "Potion 11", "Treasure Hunter Potion II")
+            throw Error("Wrapped Treasure Hunter title was rejected")
+        if tooltipMatchesItem("Treasure Hunter Potion 111", "Treasure Hunter Potion II")
+            throw Error("Wrong Treasure Hunter tier")
         egg := parseEggTracker(["Hatch 40 of your best eggs", "60/100", "Break 2 comets", "0/2"], "20")
         if egg.remaining != 40 || egg.total != 100
             throw Error("Egg tracker progress was not associated with the hatch quest")

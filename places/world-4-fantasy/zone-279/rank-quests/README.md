@@ -79,7 +79,11 @@ Original copyright notices, GPL license, and third-party notices remain applicab
 
 ## Mastery and conversion settings
 
-In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. In **Items**, enter the number of potions or enchants the machine requires to make one next-tier item. For example, if the recipe takes 3 books, set **Enchants needed for one upgrade** to **3**. The exact item names and exclusions in **Fallbacks** determine which stacks the macro uses.
+In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. The macro reads the machine recipe when visible and otherwise uses standard recipe counts by tier. Tier II to III takes 3 inputs, and Tier III to IV takes 4. If your machine differs, turn off **Use wiki potion and enchant recipes** in **General** and enter your counts in **Items**.
+
+Only collection quests can try one tier higher of the same item before moving to another configured fallback. For example, Diamonds Potion II can fall back to Diamonds Potion III. Exclusions still apply.
+
+Both pet conversion defaults are 10. A readable machine recipe takes precedence, and saved pet counts remain the fallback for mastery discounts.
 
 Fruit mastery increases the queue from 20 to 30 at level 40, 50 at level 60, and 100 at level 90. Level 99 unlocks automatic fruit use in-game and raises the buff cap to 30. The macro stops on the game's queue-full popup.
 

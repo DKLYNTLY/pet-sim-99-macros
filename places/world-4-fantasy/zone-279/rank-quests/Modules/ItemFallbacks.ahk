@@ -25,6 +25,10 @@ normalizeItemName(text) {
 tooltipMatchesItem(itemDetails, name) {
     ; Whole name + tier boundary: Potion V must never match Potion VI/VII/VIII.
     expected := normalizeItemName(name)
+    ; Some tooltip layouts omit "Potion" or wrap this longer name.
+    treasurePotion := RegExMatch(expected, "^treasure hunter potion [ivx]+$")
+    if treasurePotion
+        itemDetails := RegExReplace(itemDetails, "i)treasure\s+hunter\s+(?:potion\s+)?([ivx1l]+)\b", "Treasure Hunter Potion $1")
     ; Windows OCR reads the two strokes in the Coins II tooltip as 11.
     if RegExMatch(expected, "^(.* )([ivx]+)$", &tier)
         expected := tier[1] StrReplace(tier[2], "i", "[i1l]")
@@ -59,7 +63,7 @@ itemCandidates(primary, backups, exclusions, tier := "") {
 findVerifiedItem(points, name, exclusions, inventory := false) {
     WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
     WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
-    deadline := A_TickCount + 4500
+    deadline := A_TickCount + (InStr(name, "Treasure Hunter", false) ? 7500 : 4500)
     oldDeadline := OCR.AsyncDeadline
     OCR.AsyncDeadline := deadline
     try {
@@ -77,7 +81,7 @@ findVerifiedItem(points, name, exclusions, inventory := false) {
                 details := ""
                 for line in card.Lines
                     details .= line.Text Chr(10)
-                if tooltipMatchesItem(details, name) && !itemIsExcluded(details, exclusions)
+                if tooltipMatchesItem(details, name) && !itemIsExcluded(name, exclusions)
                     return point
             }
             x := Max(cx, wx + point[1] - 380)
@@ -100,7 +104,7 @@ findVerifiedItem(points, name, exclusions, inventory := false) {
                     details .= line.Text Chr(10)
             }
             ; Require the full name on a tooltip line, below the search field.
-            if tooltipMatchesItem(details, name) && !itemIsExcluded(details, exclusions)
+            if tooltipMatchesItem(details, name) && !itemIsExcluded(name, exclusions)
                 return point
         }
     } catch as err {
@@ -113,7 +117,7 @@ findVerifiedItem(points, name, exclusions, inventory := false) {
 
 potionResultPoints() {
     points := []
-    Loop 6
+    Loop 11
         points.Push(clientPointToWindow(480 + (A_Index - 1) * 95, 330))
     return points
 }
@@ -332,14 +336,63 @@ consumePotionWithFallback(primary, tier, amount) {
     }
 }
 
-upgradeWithFallback(kind, amount) {
+upgradeRecipeTier(name) {
+    static tiers := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
+    for index, tier in tiers {
+        if RegExMatch(Trim(name), "i)\s" tier "$")
+            return index
+    }
+    return 0
+}
+
+nextUpgradeTierName(name) {
+    static tiers := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
+    tier := upgradeRecipeTier(name)
+    if tier < 1 || tier >= 10
+        return ""
+    return RegExReplace(name, "i)\s[IVX]+$", " " tiers[tier + 1])
+}
+
+collectionUpgradeCandidates(candidates, exclusions, allowHigherTier) {
+    result := [], seen := Map()
+    for name in candidates {
+        nextName := allowHigherTier ? nextUpgradeTierName(name) : ""
+        for candidate in [name, nextName] {
+            key := StrLower(candidate)
+            if candidate != "" && !seen.Has(key) && !itemIsExcluded(candidate, exclusions) {
+                result.Push(candidate)
+                seen[key] := true
+            }
+        }
+    }
+    return result
+}
+
+wikiUpgradeInputs(name) {
+    ; PS99 standard machine recipe by input tier (I through X).
+    static inputs := [3, 3, 4, 5, 5, 5, 5, 5, 7, 10]
+    tier := upgradeRecipeTier(name)
+    return tier >= 1 && tier <= inputs.Length ? inputs[tier] : 0
+}
+
+readDisplayedRecipeInputs(kind) {
+    ; Prefer an explicit recipe quantity, never balances or stack badges.
+    text := readClientRegion([450, 270, 1000, 90]).ocr.Text
+    unit := kind == "Pet" ? "(?:golden\s+)?pets?" : kind "s?"
+    if RegExMatch(text, "i)\b(\d{1,2})\s+" unit "\s*(?:[→➜➡>]\s*|(?:for|to make)\s+)1\b", &recipe)
+        return Integer(recipe[1])
+    return 0
+}
+
+upgradeWithFallback(kind, amount, allowHigherTier := false) {
     potion := kind == "Potion"
     primary := getSetting(potion ? "PotionToUpgrade" : "EnchantToUpgrade")
     backups := getSetting(potion ? "PotionUpgradeFallbacks" : "EnchantUpgradeFallbacks")
     exclusions := getSetting(potion ? "PotionExclusions" : "EnchantExclusions")
     mastery := getSetting(potion ? "PotionMasteryLevel99" : "EnchantMasteryLevel99") == "true"
-    multiplier := getSetting(potion ? "PotionsRequiredForUpgrade" : "EnchantsRequiredForUpgrade")
-    candidates := itemCandidates(primary, backups, exclusions)
+    manualKey := potion ? "PotionsRequiredForUpgrade" : "EnchantsRequiredForUpgrade"
+    useWiki := getSetting("UseWikiUpgradeRecipes") == "true"
+    candidates := collectionUpgradeCandidates(itemCandidates(primary, backups, exclusions), exclusions, allowHigherTier)
     if !candidates.Length
         return false
     goToSupercomputer()
@@ -358,7 +411,15 @@ upgradeWithFallback(kind, amount) {
                 writeToLogFile(kind " upgrade fallback unavailable/unverified: " name)
                 continue
             }
-            writeToLogFile(kind " upgrade selected: " name)
+            multiplier := 0
+            if useWiki {
+                try multiplier := readDisplayedRecipeInputs(kind)
+                if !multiplier
+                    multiplier := wikiUpgradeInputs(name)
+            }
+            if !multiplier
+                multiplier := Integer(getSetting(manualKey))
+            writeToLogFile(kind " upgrade selected: " name " | inputs per upgrade: " multiplier)
             if !findAngle(amount, multiplier, mastery, "", selected) {
                 writeToLogFile(kind " stack insufficient or unreadable: " name " | trying next fallback")
                 continue
