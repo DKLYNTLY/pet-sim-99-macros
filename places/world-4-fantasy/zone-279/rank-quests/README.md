@@ -48,10 +48,10 @@ No hardcoded wiki rank threshold is used; the requirement is read from the curre
 
 ## Fruit
 
-At startup and an hour after each attempt, press the configured fruit key until full.
-The exact message "You can only have 20 of this fruit active at once!" stops pressing, dismisses the popup, and defers fruit quests for an hour.
-The 20-second attempt budget, five-second OCR timeout, and configurable press cap remain.
-Hourly work runs between quests so it does not type into search fields.
+Under **Settings > Fruit**, switch **Automatically refill fruit** on or off. Extra slots are optional. Put Shiny Fruit or other fruit in their own hotbar slots and enter each key under **Extra fruit keys**. The main key defaults to 2 and is also used for Eat Fruits quests.
+
+When enabled, refills run at startup and every 15 minutes at a quest boundary. Each configured key is tried in order, and the macro stops pressing that key when the game reports its queue is full. Each key has its own press and time limits.
+
 
 ## Editing and verification
 

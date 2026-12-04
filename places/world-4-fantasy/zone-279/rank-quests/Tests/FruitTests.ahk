@@ -3,6 +3,8 @@
 global NEXT_FRUIT_AT := 0
 global count := 0
 global lastLog := ""
+global extraKeys := "", attemptedKeys := ""
+global refillEnabled := true
 try {
     for text in ["Max queue!", "Maximum fruit queue reached", "Your queue is full", "Maximum amount of fruits queued", "Your fruit queue is at max!", "You reached the maximum amount in your fruit queue"] {
         if !fruitQueueIsFull(text)
@@ -39,18 +41,34 @@ try {
     eatFruit(failedStatus, pressTest, fruitClock, (*) => 0)
     if !InStr(lastLog, "status could not be read")
         throw Error("OCR failure did not return")
+    NEXT_FRUIT_AT := 0
+    extraKeys := "4|2|7"
+    attemptedKeys := ""
+    eatFruit((*) => "You can only have 20 of this shiny fruit active at once!", pressTest, fruitClock, (*) => 0)
+    if attemptedKeys != "247"
+        throw Error("Fruit slots did not stop and advance in order")
+    refillEnabled := false
+    NEXT_FRUIT_AT := 0
+    eatFruit((*) => "", pressTest, fruitClock, (*) => 0)
+    if attemptedKeys != "247"
+        throw Error("Disabled refills still pressed keys")
     FileAppend "PASS: time limit, OCR failure,  queue recognition, immediate run, full stop, hourly deadline, press cap, empty inventory.", "*"
     ExitApp
 } catch as err {
     FileAppend err.Message, "*"
     ExitApp 1
 }
-pressTest(*) {
-    global count
+pressTest(key) {
+    global count, attemptedKeys
+    attemptedKeys .= key
     count++
 }
 getSetting(key) {
-    return key == "EatFruit" ? "true" : key == "FruitMaxPresses" ? "5" : "2"
+    if key == "EatFruit"
+        return refillEnabled ? "true" : "false"
+    if key == "ExtraFruitKeys"
+        return extraKeys
+    return key == "FruitMaxPresses" ? "5" : "2"
 }
 writeToLogFile(text) {
     global lastLog := text

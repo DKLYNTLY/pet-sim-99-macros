@@ -39,7 +39,7 @@ showSettingsForm() {
     form.SetFont("s10", "Segoe UI")
     form.AddText("x20 y15 w700", "Enter exact item names from your inventory. Answers stay on this PC.")
     form.AddText("x20 y40 w700", "Enter the world and zone where you plan to run the macro.")
-    tabs := form.AddTab3("x20 y70 w720 h480", ["Location", "Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "General", "Mastery", "Legacy"])
+    tabs := form.AddTab3("x20 y70 w720 h480", ["Location", "Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "Fruit", "General", "Mastery", "Legacy"])
     controls := Map()
     rows := Map()
     for field in settingsCatalog() {
@@ -116,6 +116,17 @@ saveSetup(form, controls, state) {
         vk := GetKeyVK(pending[key])
         if usedKeys.Has(vk) {
             MsgBox "Each macro/game key must be different: " key, "Check settings"
+            return
+        }
+        usedKeys[vk] := true
+    }
+    for value in StrSplit(pending["ExtraFruitKeys"], "|") {
+        key := Trim(value)
+        if key == ""
+            continue
+        vk := GetKeyVK(key)
+        if !vk || usedKeys.Has(vk) {
+            MsgBox "Choose a different single key for each extra fruit: " key, "Check settings"
             return
         }
         usedKeys[vk] := true
