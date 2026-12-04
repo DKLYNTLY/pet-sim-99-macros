@@ -389,7 +389,8 @@ upgradeWithFallback(kind, amount, allowHigherTier := false) {
     primary := getSetting(potion ? "PotionToUpgrade" : "EnchantToUpgrade")
     backups := getSetting(potion ? "PotionUpgradeFallbacks" : "EnchantUpgradeFallbacks")
     exclusions := getSetting(potion ? "PotionExclusions" : "EnchantExclusions")
-    mastery := getSetting(potion ? "PotionMasteryLevel99" : "EnchantMasteryLevel99") == "true"
+    level := Integer(getSetting(potion ? "RecipePotionsMastery" : "RecipeEnchantsMastery"))
+    mastery := level > 0 ? level == 99 : getSetting(potion ? "PotionMasteryLevel99" : "EnchantMasteryLevel99") == "true"
     manualKey := potion ? "PotionsRequiredForUpgrade" : "EnchantsRequiredForUpgrade"
     useWiki := getSetting("UseWikiUpgradeRecipes") == "true"
     candidates := collectionUpgradeCandidates(itemCandidates(primary, backups, exclusions), exclusions, allowHigherTier)
@@ -414,8 +415,11 @@ upgradeWithFallback(kind, amount, allowHigherTier := false) {
             multiplier := 0
             if useWiki {
                 try multiplier := readDisplayedRecipeInputs(kind)
-                if !multiplier
-                    multiplier := wikiUpgradeInputs(name)
+                if !multiplier {
+                    baseline := wikiUpgradeInputs(name)
+                    if baseline
+                        multiplier := Max(1, baseline - masteryRecipeDiscount(kind, level))
+                }
             }
             if !multiplier
                 multiplier := Integer(getSetting(manualKey))

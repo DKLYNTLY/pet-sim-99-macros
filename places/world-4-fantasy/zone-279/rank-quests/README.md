@@ -79,6 +79,11 @@ Original copyright notices, GPL license, and third-party notices remain applicab
 
 ## Mastery and conversion settings
 
+Open **Masteries** in Roblox. In the macro, open **Settings → Mastery** and select **Scan Masteries**. Review the detected levels and save. You can also enter levels by hand. A level of **0** means unknown.
+
+When the machine recipe cannot be read, the wiki recipe uses your saved mastery discounts. Keep **Use wiki potion and enchant recipes** enabled for that calculation. Manual recipe settings remain available.
+
+
 In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. The macro reads the machine recipe when visible and otherwise uses standard recipe counts by tier. Tier II to III takes 3 inputs, and Tier III to IV takes 4. If your machine differs, turn off **Use wiki potion and enchant recipes** in **General** and enter your counts in **Items**.
 
 Only collection quests can try one tier higher of the same item before moving to another configured fallback. For example, Diamonds Potion II can fall back to Diamonds Potion III. Exclusions still apply.

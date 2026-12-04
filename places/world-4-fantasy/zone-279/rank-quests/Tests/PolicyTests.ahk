@@ -1,5 +1,7 @@
 ﻿#Requires AutoHotkey v2.0
 #Warn All, StdOut
+#Include "%A_ScriptDir%\..\Modules\MasteryScan.ahk"
+global guiMain
 global lvQuests := 0
 global POTION_IN_PROGRESS := false
 global NEXT_FRUIT_AT := 0, FRUIT_QUEST_BLOCKED_UNTIL := 0, COORDS := Map(), QUEST_RETRY_AFTER := Map()
@@ -51,6 +53,15 @@ class OCR {
 }
 runRegressionTests() {
     try {
+        levels := parseMasteryLevels(["Masteries", "Pets", "Level 99", "Potions Mastery 60", "Enchants Lv. 90"])
+        if levels.Count != 3 || levels["RecipePetsMastery"] != 99 || levels["RecipePotionsMastery"] != 60 || levels["RecipeEnchantsMastery"] != 90
+            throw Error("Wrong mastery levels")
+        if parseMasteryLevels(["Potions 60", "Potions 80"]).Count
+            throw Error("Accepted conflicting levels")
+        if masteryRecipeDiscount("Pet", 60, true) || masteryRecipeDiscount("Pet", 60) != 1 || masteryRecipeDiscount("Pet", 99, true) != 2
+            throw Error("Wrong pet mastery discount")
+        if masteryRecipeDiscount("Potion", 60) != 1 || masteryRecipeDiscount("Enchant", 90) != 2
+            throw Error("Wrong item mastery discount")
         if wikiUpgradeInputs("Diamonds Potion II") != 3 || wikiUpgradeInputs("Diamonds Potion III") != 4
             throw Error("Wrong recipe")
         pool := collectionUpgradeCandidates(["Diamonds Potion II", "Damage Potion II"], "", true)

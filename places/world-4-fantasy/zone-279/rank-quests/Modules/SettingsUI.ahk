@@ -39,7 +39,7 @@ showSettingsForm() {
     form.SetFont("s10", "Segoe UI")
     form.AddText("x20 y15 w700", "Enter exact item names from your inventory. Answers stay on this PC.")
     form.AddText("x20 y40 w700", "Enter the world and zone where you plan to run the macro.")
-    tabs := form.AddTab3("x20 y70 w720 h480", ["Location", "Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "General", "Legacy"])
+    tabs := form.AddTab3("x20 y70 w720 h480", ["Location", "Pets", "Items", "Fallbacks", "Keys", "Quests", "Timing", "General", "Mastery", "Legacy"])
     controls := Map()
     rows := Map()
     for field in settingsCatalog() {
@@ -57,6 +57,11 @@ showSettingsForm() {
         }
         controls[key] := ctrl
     }
+    tabs.UseTab("Mastery")
+    form.AddText("x35 y225 w660", "Open the Masteries panel in Roblox before scanning.")
+    scan := form.AddButton("x35 y260 w175", "Scan Masteries")
+    scanStatus := form.AddText("x35 y305 w660 h44", "Unreadable levels keep their current values.")
+    scan.OnEvent("Click", (*) => scanMasterySettings(form, controls, scanStatus))
     tabs.UseTab()
     form.AddText("x20 y560 w720", "Legacy options are retained for compatibility; disabled travel/hatching stays disabled.")
     save := form.AddButton("x410 y595 w160 Default", "Save and continue")
@@ -82,6 +87,10 @@ saveSetup(form, controls, state) {
     for field in settingsCatalog() {
         key := field[2], kind := field[4]
         value := kind == "bool" ? (controls[key].Value ? "true" : "false") : Trim(controls[key].Value)
+        if (kind == "mastery" && (!IsInteger(value) || value < 0 || value > 99)) {
+            MsgBox "Enter a whole mastery level from 0 to 99.", "Check settings"
+            return
+        }
         if (kind == "number" && (!IsNumber(value) || value <= 0)) {
             MsgBox field[3] " must be a number greater than zero.", "Check settings"
             return

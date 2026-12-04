@@ -94,6 +94,7 @@ global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for d
 #Include "Quests.ahk"               ; Includes a script that handles quest-related data and operations.
 #Include "Fruit.ahk"
 #Include "ScreenRegions.ahk"
+#Include "MasteryScan.ahk"
 #Include "QuestTracker.ahk"
 #Include "EggHatching.ahk"
 #Include "ItemFallbacks.ahk"
@@ -953,11 +954,14 @@ doSupercomputerStuff(buttonToClick, amountToMake, amountMultiplier, hasMastery :
     }
 
     if buttonToClick == COORDS["Supercomputer"]["GoldPets"] || buttonToClick == COORDS["Supercomputer"]["RainbowPets"] {
-        try {
-            displayedInputs := readDisplayedRecipeInputs("Pet")
-            if displayedInputs > 0
-                amountMultiplier := displayedInputs
-        }
+        level := Integer(getSetting("RecipePetsMastery"))
+        if level > 0
+            amountMultiplier := 10 - masteryRecipeDiscount("Pet", level,
+                buttonToClick == COORDS["Supercomputer"]["RainbowPets"])
+        displayedInputs := 0
+        try displayedInputs := readDisplayedRecipeInputs("Pet")
+        if displayedInputs > 0
+            amountMultiplier := displayedInputs
     }
     findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore)
     clickMachineOkButton()  ; Confirm the operation by clicking the OK button.

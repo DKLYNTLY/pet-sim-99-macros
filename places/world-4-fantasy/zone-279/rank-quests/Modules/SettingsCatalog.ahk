@@ -2,6 +2,9 @@
 ; Single catalog for the form, defaults, validation, and INI grouping.
 settingsCatalog() {
     return [
+        ["Mastery", "RecipePetsMastery", "Pets level (0 = unknown)", "mastery", "0"],
+        ["Mastery", "RecipePotionsMastery", "Potions level (0 = unknown)", "mastery", "0"],
+        ["Mastery", "RecipeEnchantsMastery", "Enchants level (0 = unknown)", "mastery", "0"],
         ["Location", "FarmingWorld", "World name", "text", "Fantasy World"],
         ["Location", "FarmingZone", "Zone number", "number", "279"],
         ["Fallbacks", "PotionFallbacks", "Use-potion backups ({tier} matches quest)", "list", "Coins Potion {tier}|Damage Potion {tier}|Diamonds Potion {tier}|Treasure Hunter Potion {tier}"],
