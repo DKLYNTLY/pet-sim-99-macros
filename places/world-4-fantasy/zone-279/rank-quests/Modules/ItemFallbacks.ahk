@@ -125,10 +125,10 @@ capturePotionQuantityBadge(point) {
     dc := DllCall("GetDC", "ptr", 0, "ptr")
     pixels := []
     try {
-        Loop 24 {
-            row := A_Index
-            Loop 60 {
-                color := DllCall("GetPixel", "ptr", dc, "int", wx + point[1] + 8 + A_Index,
+        Loop 12 {
+            row := A_Index * 2
+            Loop 30 {
+                color := DllCall("GetPixel", "ptr", dc, "int", wx + point[1] + 8 + A_Index * 2,
                     "int", wy + point[2] - 48 + row, "uint")
                 if (color == 0xFFFFFFFF)
                     throw Error("Potion badge could not be captured")
@@ -150,16 +150,17 @@ quantityBadgeChanged(before, after) {
             changed++
     }
     ; Require more than minor raster noise, and reject a wholesale menu change.
-    return changed >= 4 && changed < before.Length * 0.75
+    return changed >= 2 && changed < before.Length * 0.75
 }
 
-potionQuestRemaining(text, tier, scannedAmount) {
+potionQuestRemaining(text, tier, scannedAmount, capToScan := true) {
     remaining := Max(0, Floor(scannedAmount))
-    pattern := "i)\bUse\s+(\d+)\s+Tier\s+" StrReplace(tier, "I", "[I1l]") "\s+Potions?\b"
-    offset := 1
-    while RegExMatch(text, pattern, &match, offset) {
-        remaining := Min(remaining, Integer(match[1]))
-        offset := match.Pos + match.Len
+    pattern := "i)\bUse\s+([0-9OIl,]+)\s+Tier\s+" StrReplace(tier, "I", "[I1l]") "\s+Potions?\b"
+    if RegExMatch(text, pattern, &match) {
+        digits := StrReplace(StrReplace(StrReplace(StrReplace(StrUpper(match[1]), ",", ""), "O", "0"), "I", "1"), "L", "1")
+        count := Integer(digits)
+        ; The quest wording already reports remaining. Do not append HUD progress digits.
+        return capToScan ? Min(remaining, count) : count
     }
     return remaining
 }
@@ -184,7 +185,7 @@ clickPotionAmount(point, remaining) {
     setCurrentAction("Reading potion batch menu")
     ; The verifier leaves the cursor on this slot. Open the menu in place.
     SendEvent "{Click Right}"
-    Sleep 450
+    Sleep 260
     WinGetPos &wx, &wy, , , "ahk_exe RobloxPlayerBeta.exe"
     WinGetClientPos &cx, &cy, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
     x := Max(cx, wx + point[1] - 310)
@@ -278,11 +279,12 @@ consumePotionWithFallback(primary, tier, amount) {
             }
             writeToLogFile("Potion stack verified: " name " at " point[1] "," point[2])
             tryBatch := true
+            verified := true
             Loop 12 {
                 if remaining <= 0
                     break
                 ; Recheck name each time because an exhausted stack may be replaced.
-                if A_Index > 1 && !findVerifiedItem([point], name, exclusions, true)
+                if !verified && !findVerifiedItem([point], name, exclusions, true)
                     return true
                 ; The badge sits above the slot and the tooltip opens below it.
                 before := capturePotionQuantityBadge(point)
@@ -307,6 +309,12 @@ consumePotionWithFallback(primary, tier, amount) {
                     return false
                 }
                 remaining -= used
+                ; A changed inventory badge may be a depleted stack, so verify again
+                ; before selecting a potentially different item in the same slot.
+                verified := false
+                if remaining > 0 {
+                    try remaining := potionQuestRemaining(readClientRegion([1530, 380, 388, 317]).ocr.Text, tier, remaining)
+                }
                 writeToLogFile("Used potion batch " used "; quest estimate remaining: " remaining " (" name ")")
             }
             return true
@@ -322,6 +330,14 @@ consumePotionWithFallback(primary, tier, amount) {
     }
 }
 
+upgradeInputTier(name) {
+    for tier, suffix in ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"] {
+        if RegExMatch(Trim(name), "i)\s" suffix "$")
+            return tier
+    }
+    return 0
+}
+
 upgradeWithFallback(kind, amount) {
     potion := kind == "Potion"
     primary := getSetting(potion ? "PotionToUpgrade" : "EnchantToUpgrade")
@@ -330,10 +346,18 @@ upgradeWithFallback(kind, amount) {
     mastery := getSetting(potion ? "PotionMasteryLevel99" : "EnchantMasteryLevel99") == "true"
     multiplier := getSetting(potion ? "PotionsRequiredForUpgrade" : "EnchantsRequiredForUpgrade")
     candidates := itemCandidates(primary, backups, exclusions)
+    minimumTier := Integer(getSetting(potion ? "MinPotionUpgradeTier" : "MinEnchantUpgradeTier"))
+    eligible := []
+    for name in candidates {
+        if upgradeInputTier(name) >= minimumTier
+            eligible.Push(name)
+    }
+    if !eligible.Length
+        return false
     goToSupercomputer()
     clickMachineButton(COORDS["Supercomputer"][potion ? "UpgradePotions" : "UpgradeEnchants"])
     try {
-        for name in candidates {
+        for name in eligible {
             selectSupercomputerSearchBox()
             enterSearchText(name)
             Sleep 500

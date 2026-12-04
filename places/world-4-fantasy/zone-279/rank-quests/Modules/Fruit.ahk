@@ -1,6 +1,6 @@
 ﻿#Requires AutoHotkey v2.0
 ; Runs at startup and safe quest boundaries. Never interrupts a search/menu operation.
-eatFruit(statusReader := readFruitStatusText, keyPresser := pressGameHotkey, clock := fruitClock, dismiss := dismissFruitLimit) {
+eatFruit(statusReader := readFruitStatusText, keyPresser := pressFruitKey, clock := fruitClock, dismiss := dismissFruitLimit) {
     global NEXT_FRUIT_AT
     if (getSetting("EatFruit") != "true" || clock.Call() < NEXT_FRUIT_AT)
         return
@@ -53,17 +53,10 @@ fruitQueueIsFull(text) {
 }
 
 readFruitStatusText() {
-    activateRoblox()
-    ; Screen-relative rectangle matches OCR.FromRect, even if the window moves.
-    WinGetPos &x, &y, &width, &height, "ahk_exe RobloxPlayerBeta.exe"
-    previousDeadline := OCR.AsyncDeadline
-    OCR.AsyncDeadline := A_TickCount + 5000
-    try {
-        return OCR.FromRect(x, y, width, height, , 1).Text
-    } finally {
-        OCR.AsyncDeadline := previousDeadline
-    }
+    return readClientRegion([650, 340, 620, 165]).ocr.Text
 }
+
+pressFruitKey(key) => pressGameHotkey(key, 140)
 
 fruitClock() => A_TickCount
 

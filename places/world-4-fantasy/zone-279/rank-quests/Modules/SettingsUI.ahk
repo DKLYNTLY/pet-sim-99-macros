@@ -45,7 +45,7 @@ showSettingsForm() {
         tabs.UseTab(group)
         row := rows.Has(group) ? rows[group] : 0
         rows[group] := row + 1
-        y := 112 + row * (group == "Fallbacks" ? 75 : 33)
+        y := 112 + row * (group == "Fallbacks" ? 75 : group == "Items" ? 30 : 33)
         form.AddText("x35 y" y " w365 h25", label)
         if (kind == "bool") {
             ctrl := form.AddCheckbox("x410 y" y " w300", "Enabled")

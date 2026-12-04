@@ -385,6 +385,10 @@ refreshQuests(*) {
                 questPriority := 0
             questZone := QUEST_DATA[questId]["Zone"]  ; Get the associated quest ZONE
             questAmount := fixAmount(ocrTextResult, questId)  ; Correct the OCR-extracted amount if necessary.
+            if ((questId == "4" || questId == "40") && questAmount < Integer(getSetting("MinGoldenQuestAmount")))
+                questPriority := 0
+            if ((questId == "5" || questId == "41") && questAmount < Integer(getSetting("MinRainbowQuestAmount")))
+                questPriority := 0
             questStars := A_Index  ; Quest row only; no Double Stars pass check.
             lvQuests.Add(, questStars, questId, questName, questAmount, questPriority, questStatus, questZone, ocrTextResult)  ; Add quest data to the list view.
             writeToLogFile("  OCR Result: " ocrTextResult "   Id: " questId "   Quest: " questName "   Amount: " Round(questAmount, 0) "   Priority: " questPriority)
@@ -1251,8 +1255,9 @@ useUltimate() {
 ; Called only between quests, never by an interrupting timer.
 ; Fruit scheduling and message recognition are in Modules/Fruit.ahk.
 
-pressGameHotkey(key) {
-    activateRoblox()
+pressGameHotkey(key, settleMs := 500) {
+    if !WinActive("ahk_exe RobloxPlayerBeta.exe")
+        activateRoblox()
     if !WinWaitActive("ahk_exe RobloxPlayerBeta.exe", , 2)
         throw Error("Roblox did not become active for keyboard input")
     ; Explicit physical top-row scan codes: 1=sc002 ... 9=sc00A, 0=sc00B.
@@ -1263,7 +1268,7 @@ pressGameHotkey(key) {
     } finally {
         SendEvent "{" keyCode " up}"
     }
-    Sleep 500
+    Sleep settleMs
 }
 
 
@@ -2525,6 +2530,11 @@ checkForMaxRank() {
 ; Returns: The corrected numeric amount. If the OCR result is unusable, returns 1 as a default.
 ; ---------------------------------------------------------------------------------
 fixAmount(ocrTextResult, questId) {
+    if (questId == "34-1" || questId == "34-2" || questId == "34-3") {
+        tier := questId == "34-1" ? "III" : questId == "34-2" ? "IV" : "V"
+        return potionQuestRemaining(ocrTextResult, tier, 0, false)
+    }
+
     ; Apply a specific correction for the "Hatch Rare Pets" quest where OCR may misread text.
     if (questId == "42") ; Check if it's the "Hatch Rare Pets" quest
         ocrTextResult := RegExReplace(ocrTextResult, '".*?"', "")  ; Remove any quoted text that might be OCR artifacts

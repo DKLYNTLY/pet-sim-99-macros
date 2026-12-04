@@ -40,6 +40,12 @@ class OCR {
 }
 runRegressionTests() {
     try {
+        if potionQuestRemaining("Use 120 Tier IV Potions 8/128", "IV", 0, false) != 120
+            throw Error("Potion OCR merged quest and progress counts")
+        if potionQuestRemaining("Use 1ZO Tier IV Potions", "IV", 0, false) != 0
+            throw Error("Unreadable quest amount triggered consumption")
+        if upgradeInputTier("Coins Potion IV") != 4 || upgradeInputTier("Strong Pets IX") != 9
+            throw Error("Upgrade tier filter misread the input tier")
         if potionQuestRemaining("Use 6 Tier IV Potions", "IV", 9) != 6
             throw Error("Live remaining count was ignored")
         for count in [5, 10, 25, 50] {

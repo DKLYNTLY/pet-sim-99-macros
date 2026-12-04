@@ -77,3 +77,5 @@ failedStatus(*) {
 
 clientPointToWindow(*) => [0, 0]
 leftClickMouseAndWait(*) => 0
+
+readClientRegion(*) => {ocr: {Text: ""}}
