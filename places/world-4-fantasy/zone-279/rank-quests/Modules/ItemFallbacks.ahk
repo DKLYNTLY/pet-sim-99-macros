@@ -24,9 +24,13 @@ normalizeItemName(text) {
 
 tooltipMatchesItem(itemDetails, name) {
     ; Whole name + tier boundary: Potion V must never match Potion VI/VII/VIII.
+    expected := normalizeItemName(name)
+    ; Windows OCR reads the two strokes in the Coins II tooltip as 11.
+    if RegExMatch(expected, "^(.* )([ivx]+)$", &tier)
+        expected := tier[1] StrReplace(tier[2], "i", "[i1l]")
     for line in StrSplit(itemDetails, Chr(10)) {
         normalized := normalizeItemName(line)
-        if RegExMatch(normalized, "^" normalizeItemName(name) "(?:$| (?:basic|rare|epic|legendary|mythical|exotic|divine|superior|celestial)\b)")
+        if RegExMatch(normalized, "^" expected "(?:$| (?:basic|rare|epic|legendary|mythical|exotic|divine|superior|celestial)\b)")
             return true
     }
     return false
@@ -76,7 +80,15 @@ findVerifiedItem(points, name, exclusions, inventory := false) {
                 if line.Words.Length && Abs(y + line.Words[1].Y - searchY) > 40
                     details .= line.Text Chr(10)
             }
-            ; Require the full name on a tooltip line, not in the search box.
+            ; The right-side card can be lost among labels in the wider crop.
+            if !tooltipMatchesItem(details, name) && right - (wx + point[1] + 12) >= 80 && bottom - (wy + point[2] + 5) >= 60 {
+                cardX := wx + point[1] + 12
+                cardY := wy + point[2] + 5
+                card := OCR.FromRect(cardX, cardY, Min(390, right - cardX), bottom - cardY, , 2)
+                for line in card.Lines
+                    details .= line.Text Chr(10)
+            }
+            ; Require the full name on a tooltip line, below the search field.
             if tooltipMatchesItem(details, name) && !itemIsExcluded(details, exclusions)
                 return point
         }
