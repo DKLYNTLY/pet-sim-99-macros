@@ -8,9 +8,18 @@ global NEXT_FRUIT_AT := 0, FRUIT_QUEST_BLOCKED_UNTIL := 0, COORDS := Map(), QUES
 #Include "%A_ScriptDir%\..\Modules\RewardsScan.ahk"
 #Include "%A_ScriptDir%\..\Modules\Quests.ahk"
 #Include "%A_ScriptDir%\..\Modules\QuestTracker.ahk"
+#Include "%A_ScriptDir%\..\Modules\EggHatching.ahk"
 runRegressionTests()
 ; Stubs make accidental game interaction fail in this policy-only test.
 getSetting(*) => ""
+getquestId(text) {
+    for id, quest in QUEST_DATA {
+        if RegExMatch(text, quest["Regex"])
+            return id
+    }
+    return "-"
+}
+waitTime(*) => 0
 pressGameHotkey(*) => 0
 leftClickMouseAndWait(*) => 0
 rightClickMouseAndWait(*) => 0
@@ -42,6 +51,12 @@ class OCR {
 }
 runRegressionTests() {
     try {
+        egg := parseEggTracker(["Hatch 40 of your best eggs", "60/100", "Break 2 comets", "0/2"], "20")
+        if egg.remaining != 40 || egg.total != 100
+            throw Error("Egg tracker progress was not associated with the hatch quest")
+        egg := parseEggTracker(["Break 2 comets", "0/2", "Use 5 flags"], "20")
+        if egg.present || egg.remaining >= 0
+            throw Error("Replacement tracker quests were treated as hatch progress")
         counts := trackerQuestCounts(["Break 70 breakables in best area", "1.28k/1.35k",
             "Break 6 comets in best area", "2/8", "Break 2 coin jars", "4/6"])
         if counts.Count != 2 || counts["38"] != 6 || counts["31"] != 2

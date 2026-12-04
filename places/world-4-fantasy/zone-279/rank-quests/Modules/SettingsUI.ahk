@@ -33,7 +33,7 @@ editSettings(*) {
 }
 
 showSettingsForm() {
-    form := Gui("+AlwaysOnTop", "Rank Rewards Macro - Local Setup")
+    form := Gui("+AlwaysOnTop", "Rank Quest - Local Setup")
     form.SetFont("s10", "Segoe UI")
     form.AddText("x20 y15 w700", "Enter exact item names from your inventory. Answers stay on this PC.")
     form.AddText("x20 y40 w700", "Enable Auto Farm / Auto Tap in-game. No passes are scanned. Zone stays 279.")

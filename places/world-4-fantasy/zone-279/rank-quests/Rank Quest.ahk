@@ -39,7 +39,7 @@ SetMouseDelay 10  ; Sets the delay between mouse events to 10 milliseconds, bala
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 ; Titles and versioning for GUI elements.
-global MACRO_TITLE := "Rank Rewards Macro"  ; The title displayed in main GUI elements.
+global MACRO_TITLE := "Rank Quest"  ; The title displayed in main GUI elements.
 global MACRO_VERSION := "0.14"  ; Script version, helpful for user support and debugging.
 global READ_ME := A_ScriptDir "\README.md"  ; Path to the README file, provides additional information to users.
 global LOG_FOLDER := A_ScriptDir "\Logs\"  ; Path to the README file, provides additional information to users.
