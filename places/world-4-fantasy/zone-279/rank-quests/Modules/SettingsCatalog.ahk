@@ -59,6 +59,7 @@ settingsCatalog() {
         ["General", "CameraOverheadView", "Camera Overhead View", "bool", "false"],
         ["General", "UseFlagInBestZone", "Use Flag In Best Zone", "bool", "false"],
         ["General", "FlagToUseInBestZone", "Flag To Use In Best Zone", "text", "Hasty Flag"],
+        ["General", "AutoHatchEggQuests", "Hatch nearby eggs for egg quests (E)", "bool", "false"],
         ["General", "UseSprinklerInBestZone", "Use Sprinkler In Best Zone", "bool", "false"],
         ["Legacy", "EggsAtOnce", "Eggs At Once", "number", "114"],
         ["Legacy", "HatchChargedEggs", "Hatch Charged Eggs", "bool", "false"],

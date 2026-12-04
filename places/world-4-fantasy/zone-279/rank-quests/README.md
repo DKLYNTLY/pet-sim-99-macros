@@ -38,7 +38,7 @@ Unavailable potion/enchant quests are deferred for two minutes so other quests c
 
 Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
 Passive breakables, diamond breakables, mini-chests, and superior mini-chests are skipped.
-Quest batches continue indefinitely. Automatic travel and egg-start remain disabled.
+Quest batches continue indefinitely. Stand beside the egg you want to hatch. Enable **Hatch nearby eggs for egg quests (E)** in **Settings → General** to let the macro open it and select a recognized maximum hatch option. It is off by default. The macro checks quest progress after each batch and only buys again after the remaining count falls. For a best-egg quest, stand beside your best egg.
 
 Every scan reads the current rank level and earned/required stars.
 Claim All is clicked only when stars reach the full requirement: 320/330 waits; 330/330 can claim.

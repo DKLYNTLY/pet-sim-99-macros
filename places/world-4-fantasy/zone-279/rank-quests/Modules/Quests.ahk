@@ -76,7 +76,7 @@ QUEST_DATA.Default := Map("Name", "?", "Regex", "", "Status", "Manual", "Zone", 
 
 QUEST_DATA["1"] := Map("Name", "Break Breakables", "Regex", "i)break(?!.*diamond).*breakable(?!.*best)", "Status", "Auto", "Zone", "-")
 QUEST_DATA["2"] := Map("Name", "Hatch Pets", "Regex", "i)hatch(?!.*rare)(?!.*rainb)(?!.*gold)(?!.*ind)(?!.*fuse).*pet", "Status", "Manual", "Zone", "-")
-QUEST_DATA["3"] := Map("Name", "Hatch Eggs", "Regex", "i)hatch(?!.*best).*egg", "Status", "Manual", "Zone", "Best")
+QUEST_DATA["3"] := Map("Name", "Hatch Eggs", "Regex", "i)hatch(?!.*best)(?!.*your strongest).*egg", "Status", "Manual", "Zone", "Best")
 QUEST_DATA["4"] := Map("Name", "Make Golden Pets", "Regex", "i)golden(?!.*best)", "Status", "Auto", "Zone", "279")
 QUEST_DATA["5"] := Map("Name", "Make Rainbow Pets", "Regex", "i)rainbow(?!.*best)", "Status", "Auto", "Zone", "279")
 QUEST_DATA["6"] := Map("Name", "Unlock Zones", "Regex", "i)unlock", "Status", "Manual", "Zone", "-")
@@ -90,7 +90,7 @@ QUEST_DATA["13"] := Map("Name", "Upgrade Enchants", "Regex", "i)upg.*ench", "Sta
 QUEST_DATA["14"] := Map("Name", "Collect Potions", "Regex", "i)col.*pot", "Status", "Auto", "Zone", "Void")
 QUEST_DATA["15"] := Map("Name", "Collect Enchants", "Regex", "i)col.*ench", "Status", "Auto", "Zone", "Void")
 QUEST_DATA["19"] := Map("Name", "Fuse Pets", "Regex", "i)fuse", "Status", "Manual", "Zone", "Void")
-QUEST_DATA["20"] := Map("Name", "Hatch Best Egg", "Regex", "i)hatch.*your", "Status", "Auto", "Zone", "Void")
+QUEST_DATA["20"] := Map("Name", "Hatch Best Egg", "Regex", "i)hatch.*(?:best|your strongest).*egg", "Status", "Auto", "Zone", "Void")
 QUEST_DATA["21"] := Map("Name", "Break Breakables in Best Area", "Regex", "i)break.*breakable.*best", "Status", "Auto", "Zone", "Best")
 QUEST_DATA["22"] := Map("Name", "Complete the Classic Obby", "Regex", "i)class", "Status", "Manual", "Zone", "5")
 QUEST_DATA["23"] := Map("Name", "Complete the Minefield", "Regex", "i)minefield", "Status", "Manual", "Zone", "11")

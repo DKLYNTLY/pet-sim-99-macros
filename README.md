@@ -79,7 +79,7 @@ Number keys apply to Rank Quests. Assign those items to the same numbered slots 
 
 Keep Roblox open and visible while it runs.
 
-**It does not travel between zones or start egg hatching for you.** Turning on Auto Hatch alone does not start hatching.
+To hatch eggs for quests, stand beside the right egg and turn on **Hatch nearby eggs for egg quests (E)** in **Settings → General**. This option is off by default.
 
 </details>
 

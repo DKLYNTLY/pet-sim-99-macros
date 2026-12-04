@@ -93,6 +93,7 @@ global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for d
 #Include "Fruit.ahk"
 #Include "ScreenRegions.ahk"
 #Include "QuestTracker.ahk"
+#Include "EggHatching.ahk"
 #Include "ItemFallbacks.ahk"
 #Include "RewardsScan.ahk"
 #Include "Zones.ahk"                ; Includes a script that defines different game zones or areas, used in navigation and contextual actions.
@@ -382,7 +383,9 @@ refreshQuests(*) {
             questPriority := (questId == "35" && A_TickCount < FRUIT_QUEST_BLOCKED_UNTIL) ? 0 : QUEST_PRIORITY[questId] ; Determine the priority of the quest.
             if (A_TickCount < QUEST_RETRY_AFTER[questId])
                 questPriority := 0
-            if (questId == "20" || questId == "42")
+            if (questId == "3" || questId == "20")
+                questPriority := getSetting("AutoHatchEggQuests") == "true" && A_TickCount >= QUEST_RETRY_AFTER[questId] ? 20 : 0
+            if (questId == "42")
                 questPriority := 0
             questZone := QUEST_DATA[questId]["Zone"]  ; Get the associated quest ZONE
             questAmount := fixAmount(ocrTextResult, questId)  ; Correct the OCR-extracted amount if necessary.
@@ -406,6 +409,7 @@ refreshQuests(*) {
 
     closeRewardsMenu()  ; Close the rewards menu after completing the quest updates.
     updateCountsFromQuestTracker()
+    clearCompletedEggPurchases()
     setCurrentAction("-")  ; Reset the current action status.
 }
 
@@ -477,8 +481,8 @@ doQuest(questId, questName, questAmount := 1) {
             upgradePotions(questAmount)
         Case "13", "15":  ; Quest for collecting enchants.
             upgradeEnchants(questAmount)
-        Case "20":  ; Quest for hatching the best egg.
-            return
+        Case "3", "20":  ; Hatch the nearby egg only when enabled.
+            hatchNearbyEgg(questId, questAmount)
         Case "1", "21":  ; Quest for breaking breakables in the best area.
             breakBreakables()
         Case "33":  ; Quest for using flags.
@@ -1103,13 +1107,33 @@ findAngle(amountToMake, amountMultiplier, hasMastery, itemToIgnore, selectedItem
     ocrTextResult := (areStackAmountsCorrect) ? "PASS" : "FAIL"
     writeToLogFile("  Full Stack: " fullStackAmount "   Half Stack: " halfStackAmount "   Stack Correct: " areStackAmountsCorrect "   OCR Result: " ocrTextResult)
 
-    ; Upgrade candidates must have enough verified inputs for one recipe.
-    ; Reject depleted or unreadable stacks before the caller clicks OK.
-    if selectedItem && (!areStackAmountsCorrect || fullStackAmount < Integer(amountMultiplier)) {
-        writeToLogFile("Upgrade stack rejected: read " fullStackAmount
-            ", need at least " amountMultiplier " verified inputs")
+    ; A readable selection can satisfy a recipe even when the other probe fails
+    ; or a small stack rounds to the same count in both probes.
+    if selectedItem && !areStackAmountsCorrect {
+        minimum := Integer(amountMultiplier)
+        if Max(fullStackAmount, halfStackAmount) < minimum {
+            writeToLogFile("Upgrade stack has fewer than " minimum " verified inputs")
+            return false
+        }
+        useFull := halfStackAmount < minimum
+        if useFull
+            SendEvent "{Shift down}"
+        try {
+            leftClickMouseAndWait([machineItem[1], machineItem[2] + 52], 300)
+        } finally {
+            if useFull
+                SendEvent "{Shift up}"
+        }
+        confirmed := readStackAmount(ocrStart, Size)
+        if confirmed >= minimum {
+            writeToLogFile("Upgrade selection verified on retry: " confirmed)
+            return true
+        }
+        leftClickMouseAndWait(machineItem, 100)
         return false
     }
+    if selectedItem && fullStackAmount < Integer(amountMultiplier)
+        return false
 
     if (areStackAmountsCorrect) {
         if (amountNeeded >= fullStackAmount) {
