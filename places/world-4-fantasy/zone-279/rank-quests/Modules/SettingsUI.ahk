@@ -27,6 +27,8 @@ initializeSettings() {
 }
 
 editSettings(*) {
+    if POTION_IN_PROGRESS
+        return
     ; This callback keeps the interrupted macro thread suspended until closed.
     if showSettingsForm()
         Reload  ; Reload cached delays, UI options, and hotkeys together.

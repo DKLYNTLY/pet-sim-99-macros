@@ -235,8 +235,8 @@ clickPotionAmount(point, remaining) {
         leftClickMouseAndWait(target, 700)
         return best
     }
-    ; Return to the potion tab before re-verifying the stack.
-    clickInventoryTab(3)
+    ; Dismiss the context menu in the blank left margin without changing tabs or search.
+    leftClickMouseAndWait(clientPointToWindow(430, 755), 250)
     return 0
 }
 
@@ -280,12 +280,12 @@ consumePotionWithFallback(primary, tier, amount) {
             writeToLogFile("Potion stack verified: " name " at " point[1] "," point[2])
             tryBatch := true
             verified := true
-            Loop 12 {
+            Loop remaining {
                 if remaining <= 0
-                    break
+                    return true
                 ; Recheck name each time because an exhausted stack may be replaced.
                 if !verified && !findVerifiedItem([point], name, exclusions, true)
-                    return true
+                    break
                 ; The badge sits above the slot and the tooltip opens below it.
                 before := capturePotionQuantityBadge(point)
                 setCurrentAction("Using " name " | " remaining " left")
@@ -299,27 +299,29 @@ consumePotionWithFallback(primary, tier, amount) {
                     tryBatch := false
                     writeToLogFile("Potion batch unreadable: rechecking stack for single use")
                     if !findVerifiedItem([point], name, exclusions, true)
-                        return false
+                        break
                     leftClickMouseAndWait(point, 700)
                     used := 1
                 }
                 after := capturePotionQuantityBadge(point)
-                if !quantityBadgeChanged(before, after) {
-                    writeToLogFile("Potion click unconfirmed; quantity badge unchanged: " name)
-                    return false
+                ; Prefer a fresh quest count. The badge is a fallback when the HUD is unreadable.
+                live := remaining
+                try live := potionQuestRemaining(readClientRegion([1530, 380, 388, 317]).ocr.Text, tier, remaining)
+                if live < remaining {
+                    remaining := live
+                } else if quantityBadgeChanged(before, after) {
+                    remaining -= used
+                } else {
+                    writeToLogFile("Potion use unconfirmed: " name " | trying next stack")
+                    break
                 }
-                remaining -= used
-                ; A changed inventory badge may be a depleted stack, so verify again
-                ; before selecting a potentially different item in the same slot.
                 verified := false
-                if remaining > 0 {
-                    try remaining := potionQuestRemaining(readClientRegion([1530, 380, 388, 317]).ocr.Text, tier, remaining)
-                }
-                writeToLogFile("Used potion batch " used "; quest estimate remaining: " remaining " (" name ")")
+                writeToLogFile("Potion step confirmed; " remaining " remaining (" name ")")
+                if remaining <= 0
+                    return true
             }
-            return true
         }
-        writeToLogFile("No permitted potion fallback was verified")
+        writeToLogFile("Potion quest unfinished after checking permitted stacks")
         return false
     } catch as err {
         writeToLogFile("Potion use stopped: " err.Message)

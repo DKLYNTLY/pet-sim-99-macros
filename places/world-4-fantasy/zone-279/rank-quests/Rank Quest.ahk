@@ -755,8 +755,10 @@ useFlags(amountToUse) {
 usePotions(questId, amountToUse) {
     tier := questId == "34-1" ? "III" : questId == "34-2" ? "IV" : "V"
     primary := getSetting(tier == "III" ? "Tier3Potion" : tier == "IV" ? "Tier4Potion" : "Tier5Potion")
-    if !consumePotionWithFallback(primary, tier, amountToUse)
-        deferQuestIds([questId])
+    if !consumePotionWithFallback(primary, tier, amountToUse) {
+        setCurrentAction("Potion quest unfinished. Retrying shortly.")
+        Sleep 2500
+    }
 }
 
 ; ----------------------------------------------------------------------------------------
