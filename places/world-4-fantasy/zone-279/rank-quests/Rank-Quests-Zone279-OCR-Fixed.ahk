@@ -233,8 +233,7 @@ openHelpText(*) {
 ; Return: None; toggles the paused state of the macro.
 ; ----------------------------------------------------------------------------------------
 pauseMacro(*) {
-    writeToLogFile("*** PAUSED ***")
-    Send "{F11}"  ; Send the F11 key, which is often used to pause/resume scripts.
+    writeToLogFile(A_IsPaused ? "*** RESUMED ***" : "*** PAUSED ***")
     Pause -1  ; Toggle the pause status of the macro.
 }
 

@@ -229,8 +229,8 @@ clickPotionAmount(point, remaining) {
         leftClickMouseAndWait(target, 700)
         return best
     }
-    ; The inventory title is outside the context menu and dismisses it.
-    leftClickMouseAndWait(clientPointToWindow(460, 240), 250)
+    ; Return to the potion tab before re-verifying the stack.
+    clickInventoryTab(3)
     return 0
 }
 
@@ -264,8 +264,11 @@ consumePotionWithFallback(primary, tier, amount) {
                 before := capturePotionQuantityBadge(point)
                 used := clickPotionAmount(point, remaining)
                 if !used {
-                    writeToLogFile("No recognized potion quantity at or below " remaining)
-                    return false
+                    writeToLogFile("Potion batch unreadable: rechecking stack for single use")
+                    if !findVerifiedItem([point], name, exclusions, true)
+                        return false
+                    leftClickMouseAndWait(point, 700)
+                    used := 1
                 }
                 moveMouseToCentreOfScreen()
                 Sleep 200
