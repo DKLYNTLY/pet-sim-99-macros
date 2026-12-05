@@ -54,7 +54,9 @@ global SOURCE_SANS_PRO_BOLD := A_ScriptDir "\Assets\SourceSansPro-Bold.ttf"  ; P
 ; User settings loaded from an INI file.
 global SETTINGS_INI := A_ScriptDir "\Settings\Settings.ini"  ; Path to settings INI file.
 #Include "%A_ScriptDir%\Modules\SettingsCatalog.ahk"
+#Include "%A_ScriptDir%\Modules\SettingsRead.ahk"
 #Include "%A_ScriptDir%\Modules\SettingsUI.ahk"
+#Include "%A_ScriptDir%\Modules\SearchInput.ahk"
 initializeSettings()  ; Finish setup before cached settings and game interaction.
 global FARMING_WORLD := getSetting("FarmingWorld")
 global BEST_ZONE := Integer(getSetting("FarmingZone"))
@@ -1654,8 +1656,7 @@ clickInventorySearchBox() {
 ; Return: Boolean indicating whether the item was found (demonstrative, depending on pixel search results).
 ; ----------------------------------------------------------------------------------------
 searchInventoryForItem(tabToUse, itemToUse) {
-    Send "^a"
-    enterSearchText(itemToUse)
+    typeInventorySearch(itemToUse)
     waitTime("InventoryAfterSearchCompleted")  ; Wait for search results.
     Switch tabToUse {
         Case 2:  ; Locate first item slot under "Items".
@@ -1664,7 +1665,7 @@ searchInventoryForItem(tabToUse, itemToUse) {
             inventoryTab := COORDS["Inventory"]["Potion1"]
         Default:
     }
-    return !(PixelSearch(&X, &Y, inventoryTab[1], inventoryTab[2], inventoryTab[1], inventoryTab[2], 0xFFFFFF, 5))  ; Optional: Check item's presence.
+    return inventorySlotHasResult(inventoryTab[1], inventoryTab[2])
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -2272,11 +2273,9 @@ leftClickMouse(clickPosition) {
 ; Return: None; affects the UI by executing a click and delay.
 ; ----------------------------------------------------------------------------------------
 leftClickMouseAndWait(clickPosition, timeToWait) {
-    if IsObject(clickPosition)
-        SendEvent "{Click, " clickPosition[1] ", " clickPosition[2] ", 1}"  ; Left-click using array coordinates.
-    else
-        SendEvent "{Click, " COORDS[clickPosition][1] ", " COORDS[clickPosition][2] ", 1}"  ; Left-click using named position coordinates.
-    waitTime(timeToWait)  ; Pause for specified duration.
+    point := IsObject(clickPosition) ? clickPosition : COORDS[clickPosition]
+    clickInventoryPoint(point[1], point[2])
+    waitTime(timeToWait)
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -2290,10 +2289,8 @@ leftClickMouseAndWait(clickPosition, timeToWait) {
 ; Return: None; this function performs a UI action without returning data.
 ; ----------------------------------------------------------------------------------------
 rightClickMouse(clickPosition) {
-    if IsObject(clickPosition)
-        SendEvent "{Click, " clickPosition[1] ", " clickPosition[2] ", 1, Right}"  ; Right-click using direct coordinates.
-    else
-        SendEvent "{Click, " COORDS[clickPosition][1] ", " COORDS[clickPosition][2] ", 1, Right}"  ; Right-click using coordinates from 'COORDS'.
+    point := IsObject(clickPosition) ? clickPosition : COORDS[clickPosition]
+    clickInventoryPoint(point[1], point[2], "Right")
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -2308,11 +2305,8 @@ rightClickMouse(clickPosition) {
 ; Return: None (affects the UI by performing click and wait operations).
 ; ----------------------------------------------------------------------------------------
 rightClickMouseAndWait(clickPosition, timeToWait) {
-    if IsObject(clickPosition)
-        SendEvent "{Click, " clickPosition[1] ", " clickPosition[2] ", 1, Right}"  ; Right-click using array coordinates.
-    else
-        SendEvent "{Click, " COORDS[clickPosition][1] ", " COORDS[clickPosition][2] ", 1, Right}"  ; Right-click using named position coordinates.
-    waitTime(timeToWait)  ; Delay following the click.
+    rightClickMouse(clickPosition)
+    waitTime(timeToWait)
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -2333,21 +2327,6 @@ shiftLeftClickMouse(clickPosition) {
     else
         SendEvent "{Click, " COORDS[clickPosition][1] ", " COORDS[clickPosition][2] ", 1}"  ; Click at named position coordinates.
     SendEvent "{Shift up}"  ; Release shift key.
-}
-
-; ----------------------------------------------------------------------------------------
-; activateMouseHover Function
-; Description: Simulates a mouse hover by briefly moving the cursor. Useful for triggering hover-sensitive UI elements.
-; Operation:
-;   - Pauses for 50 ms, moves the cursor by 1 pixel right and down, pauses again, moves back by 1 pixel, and final pause.
-; Return: None (affects the mouse's position only)
-; ----------------------------------------------------------------------------------------
-activateMouseHover() {
-    Sleep 50  ; Stabilizes mouse context.
-    MouseMove 1, 1,, "R"  ; Move cursor right and down by 1 pixel.
-    Sleep 50  ; Allows UI to react.
-    MouseMove -1, -1,, "R"  ; Return cursor to original position.
-    Sleep 50  ; Ensures UI updates.
 }
 
 ; ----------------------------------------------------------------------------------------

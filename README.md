@@ -17,20 +17,25 @@
 | --- | --- | --- |
 | [Treehouse](macros/treehouse/) · [Guide](docs/treehouse.md) | World 1, Zone 15: Enchanted Forest | Uses Secret Keys and chooses rewards. |
 | [Rank Quest](macros/rank-quests/) · [Guide](docs/rank-quests.md) | Choose your location (default: Fantasy World, Zone 279) | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
+| [Use Item](macros/use-item/) | Wherever the item can be used | Uses a pinned stack in the largest available batch that fits and saves OCR counts. |
 
 ## Getting started
 
 1. Install [AutoHotkey v2](https://www.autohotkey.com/).
 2. **[Download the macros](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip)**, right-click the ZIP, and choose **Extract All**.
 3. Open Pet Simulator 99 and go to the location listed above.
-4. Open the **macros** folder and choose **treehouse** or **rank-quests**.
-5. Double-click **TreeHouse.ahk** or **Rank Quest.ahk**.
+4. Open the **macros** folder and choose **treehouse**, **rank-quests**, or **use-item**.
+5. Double-click **TreeHouse.ahk**, **Rank Quest.ahk**, or **Use Item.ahk**.
 
 Keep the whole activity folder together. Do not move just the .ahk file.
 
 **For Treehouse:** start beside the locked door in Enchanted Forest with a Secret Key. Use **Settings** for timing and reward preferences.
 
 **For Rank Quest:** use **1920 x 1080**, **100% display scaling**, and fullscreen Roblox. Turn on **Auto Farm** and **Auto Tap** in-game.
+
+**For Use Item**, pin the item in Roblox, maximize the game or use fullscreen, then choose it with **Change Item** and click **Start**. The macro verifies the exact item in **Pinned** and uses the largest visible **Open** or **Use** option that fits the remaining count, down to a single item. Open **Settings** to adjust search typing, OCR timeouts, the maximum batch size, or automatic inventory reopening. The dashboard shows the remaining and used counts, and OCR results are saved to **Logs/Use Item.tsv**. Press **F8** to pause or resume and **F5** to exit. If OCR can’t confirm a batch, the macro pauses and checks that same batch when you resume. Keep **Items.txt** with the script and keep **rank-quests** alongside **use-item** for its shared search and OCR code.
+
+The preset list comes from the [BIG Games Index](https://db.biggames.io/database/items) and the matching item collections in the BIG Games API. It covers regular Items inventory entries and omits event and discontinued entries. Roblox decides which items offer an **Open** or **Use** action.
 
 ---
 

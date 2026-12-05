@@ -33,6 +33,9 @@ Delay["InventoryAfterSearchCompleted"] := 300 * DELAY_MODIFIER
 Delay["InventoryAfterItemClicked"] := 100 * DELAY_MODIFIER
 Delay["InventoryBetweenMultipleItemsUsed"] := 250 * DELAY_MODIFIER
 Delay["InventoryAfterClosed"] := 150 * DELAY_MODIFIER
+Delay["InventoryPinnedHover"] := 190 * DELAY_MODIFIER
+Delay["InventoryItemHover"] := 350 * DELAY_MODIFIER
+Delay["InventoryBatchPoll"] := 55 * DELAY_MODIFIER
 
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰

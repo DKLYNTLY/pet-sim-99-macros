@@ -1,20 +1,5 @@
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 ; Local persistence and setup UI. No gamepass detection or game input here.
-localSettingsPath() {
-    return A_ScriptDir "\Settings\Settings.local.ini"
-}
-
-getSetting(keyName) {
-    for field in settingsCatalog() {
-        if (StrLower(field[2]) = StrLower(keyName)) {
-            keyName := field[2]  ; Use the catalog spelling for INI reads.
-            defaultValue := IniRead(SETTINGS_INI, "Settings", keyName, field[5])
-            return IniRead(localSettingsPath(), "Settings", keyName, defaultValue)
-        }
-    }
-    throw Error("Unknown setting: " keyName)
-}
-
 putSetting(keyValue, keyName) {
     IniWrite keyValue, localSettingsPath(), "Settings", keyName
 }
@@ -149,17 +134,4 @@ saveSetup(form, controls, state) {
     }
     state.saved := true
     closeSetup(form, state)
-}
-
-; Clear and enter literal text slowly so Roblox can process every character.
-enterSearchText(value) {
-    SendEvent "^a"
-    Sleep 150
-    SendEvent "{Backspace}"
-    Sleep 150
-    Loop Parse value {
-        SendEvent "{Text}" A_LoopField
-        Sleep Integer(getSetting("SearchCharacterDelayMs"))
-    }
-    Sleep 500
 }

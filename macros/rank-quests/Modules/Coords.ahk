@@ -119,6 +119,11 @@ COORDS["Inventory"]["Item1"] := [504, 413]
 COORDS["Inventory"]["Potion1"] := [514, 365]
 COORDS["Inventory"]["Search"] := [1185, 257]
 COORDS["Inventory"]["X"] := [1502, 265]
+; Inventory client coordinates used by the OCR item picker.
+COORDS["Inventory"]["PanelBackgroundSamples"] := [[1090, 282], [1220, 278], [1400, 284], [1455, 316]]
+COORDS["Inventory"]["CloseButtonSamples"] := [[1480, 229], [1478, 272], [1470, 235], [1502, 235], [1470, 263], [1502, 263]]
+COORDS["Inventory"]["PinnedHeadingRegion"] := [850, 270, 218, 88]
+COORDS["Inventory"]["GridColumns"] := [481, 93, 11]
 
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
