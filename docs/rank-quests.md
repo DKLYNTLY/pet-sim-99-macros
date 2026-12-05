@@ -7,6 +7,8 @@ The existing quest-crop fixes are retained. Choose your world and zone under **S
 
 ## Local setup
 
+On first launch, set your world and zone under **Location**, then configure the exact pet names and the number of pets required for each conversion. For example, if the machine shows **8 Pets to 1 Gold Pet**, enter **8**. Choose your potions, enchants, and hotkeys, review **Fallbacks**, and click **Save and continue**.
+
 The form opens before game input and once again after this update to review new settings.
 Existing saved answers remain populated. Use Settings later to edit; saving restarts the macro.
 Personal answers are in Settings/Settings.local.ini and excluded from Git. Settings/Settings.ini holds grouped defaults.
