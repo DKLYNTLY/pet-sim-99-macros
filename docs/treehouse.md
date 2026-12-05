@@ -9,7 +9,7 @@ Treehouse v2 automates the Area 15 merchant in Pet Simulator 99. Dnydd Studios r
 1. Install [AutoHotkey v2](https://www.autohotkey.com/) and extract the ZIP.
 2. In Roblox, go to **World 1 → Enchanted Forest (Area 15)**. Manually use **one Secret Key** to enter the Treehouse and claim any reward.
 3. Click **Home**. Once you return, leave your character and camera exactly where they are.
-4. Start **TreeHouse.ahk** from that position. The macro opens Roblox in fullscreen and reads all three merchant offers on each run.
+4. Start **TreeHouse.ahk** from that position. On the first launch, click **Yes** to confirm setup and start the macro. Choose **No** to exit and finish setup first. The macro remembers your confirmation for later launches.
 5. Use **Settings** to adjust movement timing, preferred rewards, or hotkeys. By default, **F8** pauses and **F5** stops the macro.
 
 The table shows each offer's rarity, recent average price per item, in-game count, and rank. The macro picks the highest rarity and uses your preferred rewards to break ties. **Refresh data** fetches current item data from the [BIG Games Index](https://db.biggames.io/database).
