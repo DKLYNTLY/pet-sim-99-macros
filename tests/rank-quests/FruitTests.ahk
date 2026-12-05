@@ -1,5 +1,5 @@
 ﻿#Requires AutoHotkey v2.0
-#Include "%A_ScriptDir%\..\Modules\Fruit.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\Fruit.ahk"
 global NEXT_FRUIT_AT := 0
 global count := 0
 global lastLog := ""

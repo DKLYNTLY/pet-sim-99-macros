@@ -1,7 +1,7 @@
-<h1 align="center">PET SIMULATOR 99 MACROS</h1>
+<h1 align="center">Dnydd Studios | Pet Simulator 99 Macros</h1>
 
-<p align="center"><strong>Pick your activity. Set up once. Get started.</strong><br>
-<em>Rank quests and Tree House helpers for Pet Simulator 99 on Windows.</em></p>
+<p align="center"><strong>Treehouse and Rank Quest v2</strong><br>
+<em>Windows macros revived and maintained by Dnydd Studios.</em></p>
 
 <p align="center">
   <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip"><strong>DOWNLOAD</strong></a>
@@ -15,18 +15,20 @@
 
 | Macro | Location | What it does |
 | --- | --- | --- |
-| [Tree House](places/world-1-spawn/zone-015-enchanted-forest/tree-house/) | World 1, Zone 15: Enchanted Forest | Uses Secret Keys and chooses rewards. |
-| [Rank Quest](places/world-4-fantasy/zone-279/rank-quests/) | Choose your location (default: Fantasy World, Zone 279) | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
+| [Treehouse](macros/treehouse/) · [Guide](docs/treehouse.md) | World 1, Zone 15: Enchanted Forest | Uses Secret Keys and chooses rewards. |
+| [Rank Quest](macros/rank-quests/) · [Guide](docs/rank-quests.md) | Choose your location (default: Fantasy World, Zone 279) | Helps with conversions, upgrades, comets, coin jars, potions, and fruit. |
 
 ## Getting started
 
 1. Install [AutoHotkey v2](https://www.autohotkey.com/).
 2. **[Download the macros](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip)**, right-click the ZIP, and choose **Extract All**.
 3. Open Pet Simulator 99 and go to the location listed above.
-4. Open the extracted **places** folder, then your world, zone, and activity folder.
+4. Open the **macros** folder and choose **treehouse** or **rank-quests**.
 5. Double-click **TreeHouse.ahk** or **Rank Quest.ahk**.
 
 Keep the whole activity folder together. Do not move just the .ahk file.
+
+**For Treehouse:** start beside the locked door in Enchanted Forest with a Secret Key. Use **Settings** for timing and reward preferences.
 
 **For Rank Quest:** use **1920 x 1080**, **100% display scaling**, and fullscreen Roblox. Turn on **Auto Farm** and **Auto Tap** in-game.
 
@@ -105,10 +107,10 @@ To hatch eggs for quests, stand beside the right egg and turn on **Hatch nearby 
 <details>
 <summary><strong>Credits and license</strong></summary>
 
-Customized and maintained by **Dnydd (formerly known as dklyntly)**.
+Revived and maintained by **Dnydd Studios**.
 
 Based on **[waktool's RankQuests](https://github.com/waktool/RankQuests)** and **[TreeHouse](https://github.com/waktool/TreeHouse)**.
 
-The original licenses remain included with each macro. See [credits and licensing](CREDITS.md).
+Both v2 macros use the shared [All Rights Reserved license](LICENSE). See [credits and licensing](CREDITS.md).
 
 </details>

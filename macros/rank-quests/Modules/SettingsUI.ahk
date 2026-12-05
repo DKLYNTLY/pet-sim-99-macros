@@ -35,7 +35,7 @@ editSettings(*) {
 }
 
 showSettingsForm() {
-    form := Gui("+AlwaysOnTop", "Rank Quest - Local Setup")
+    form := Gui("+AlwaysOnTop", "Dnydd Studios | Rank Quest Settings")
     form.SetFont("s10", "Segoe UI")
     form.AddText("x20 y15 w700", "Enter exact item names from your inventory. Answers stay on this PC.")
     form.AddText("x20 y40 w700", "Enter the world and zone where you plan to run the macro.")

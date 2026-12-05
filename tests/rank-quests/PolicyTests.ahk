@@ -1,16 +1,16 @@
 ﻿#Requires AutoHotkey v2.0
 #Warn All, StdOut
-#Include "%A_ScriptDir%\..\Modules\MasteryScan.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\MasteryScan.ahk"
 global guiMain
 global lvQuests := 0
 global POTION_IN_PROGRESS := false
 global NEXT_FRUIT_AT := 0, FRUIT_QUEST_BLOCKED_UNTIL := 0, COORDS := Map(), QUEST_RETRY_AFTER := Map()
-#Include "%A_ScriptDir%\..\Modules\Fruit.ahk"
-#Include "%A_ScriptDir%\..\Modules\ItemFallbacks.ahk"
-#Include "%A_ScriptDir%\..\Modules\RewardsScan.ahk"
-#Include "%A_ScriptDir%\..\Modules\Quests.ahk"
-#Include "%A_ScriptDir%\..\Modules\QuestTracker.ahk"
-#Include "%A_ScriptDir%\..\Modules\EggHatching.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\Fruit.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\ItemFallbacks.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\RewardsScan.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\Quests.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\QuestTracker.ahk"
+#Include "%A_ScriptDir%\..\..\macros\rank-quests\Modules\EggHatching.ahk"
 runRegressionTests()
 ; Stubs make accidental game interaction fail in this policy-only test.
 getSetting(*) => ""

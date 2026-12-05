@@ -5,24 +5,12 @@
 ; ----------------------------------------------------------------------------------------
 ; Copyright © waktool
 ; Version: v2
-; This edition is maintained by Dnydd (formerly dklyntly).
+; Copyright © 2026 Dnydd (formerly dklyntly) for original v2 contributions.
+; All Rights Reserved. See the repository-root LICENSE for distribution terms.
+; The v2 edition was revived and is maintained by Dnydd Studios.
 ; Date: 2024-06-02
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-/*
-
-This program is free software: you can redistribute it and/or modify it under the terms
-of the GNU General Public License as published by the Free Software Foundation, either
-version 3 of the License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with this
-program. If not, see <https://www.gnu.org/licenses/>.
-
-*/
 
 
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
@@ -40,10 +28,9 @@ SetMouseDelay 10  ; Sets the delay between mouse events to 10 milliseconds, bala
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 ; Titles and versioning for GUI elements.
-global MACRO_TITLE := "Rank Quest"  ; The title displayed in main GUI elements.
+global MACRO_TITLE := "Dnydd Studios | Rank Quest"  ; The title displayed in main GUI elements.
 global MACRO_VERSION := "2"  ; Script version, helpful for user support and debugging.
-global READ_ME := A_ScriptDir "\README.md"  ; Path to the README file, provides additional information to users.
-global LOG_FOLDER := A_ScriptDir "\Logs\"  ; Path to the README file, provides additional information to users.
+global LOG_FOLDER := A_ScriptDir "\..\..\Logs\rank-quests\"  ; Path to the README file, provides additional information to users.
 global DATE_TODAY := FormatTime(A_Now, "yyyyMMdd")
 
 ; Mathematics and constants.
@@ -83,7 +70,6 @@ global SHOW_OCR_OUTLINE := getSetting("ShowOcrOutline")  ; User preference for d
 ; Third-party Libraries:
 #Include <OCR>        ; Includes an Optical Character Recognition library for extracting text from images.
 #Include <Pin>        ; Includes a library for creating pinned overlays or highlights on the screen, enhancing visual interfaces.
-#Include <JXON>       ; Includes a library for handling JSON data, useful for configuration and data management tasks.
 #Include <DarkMode>   ; Includes a library to support dark mode functionality, improving UI aesthetics and reducing eye strain.
 
 ; Macro Related Libraries:
@@ -180,7 +166,7 @@ displayQuestsGui() {
     btnSettings := guiMain.AddButton("xs", "Settings")
     btnSettings.OnEvent("Click", editSettings)
     btnPause := guiMain.AddButton("xs", "⏸ &Pause")
-    btnHelp := guiMain.AddButton("yp", "❓&Help")
+    btnHelp := guiMain.AddButton("yp", "❓&Guide")
     btnRefresh := guiMain.AddButton("yp", "🔄 &Refresh")
     btnReconnect := guiMain.AddButton("yp", "🔁 &Reconnect")
     btnFont := guiMain.AddButton("yp", "𝔄 &Default Font")
@@ -194,7 +180,7 @@ displayQuestsGui() {
 
     ; Assign events to buttons for respective functionalities.
     btnPause.OnEvent("Click", pauseMacro)
-    btnHelp.OnEvent("Click", openHelpText)
+    btnHelp.OnEvent("Click", openGuide)
     btnRefresh.OnEvent("Click", refreshQuests)
     btnReconnect.OnEvent("Click", reconnectClient)
     btnFont.OnEvent("Click", changeToDefaultFont)
@@ -211,19 +197,8 @@ displayQuestsGui() {
 ; GUI FUNCTIONS
 ; ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-; ----------------------------------------------------------------------------------------
-; openHelpText Function
-; Description: Opens a help text file in Notepad for user assistance.
-; Operation:
-;   - Executes Notepad with a specified file path to display help documentation.
-; Dependencies:
-;   - Run: Function to execute external applications.
-; Parameters:
-;   - None; uses a global variable for the file path.
-; Return: None; opens a text file for user reference.
-; ----------------------------------------------------------------------------------------
-openHelpText(*) {
-    Run "C:\Windows\Notepad.exe " READ_ME  ; Run Notepad with the path to the help file stored in READ_ME.
+openGuide(*) {
+    Run "https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started"
 }
 
 ; ----------------------------------------------------------------------------------------
@@ -2860,7 +2835,7 @@ defineHotKeys() {
 ; Return: None; changes the tray icon appearance.
 ; ----------------------------------------------------------------------------------------
 updateTrayIcon() {
-    iconFile := A_WorkingDir . "\Assets\PS99_Ranks.ico"  ; Set the tray icon file path.
+    iconFile := A_ScriptDir . "\Assets\PS99_Ranks.ico"  ; Set the tray icon file path.
     TraySetIcon iconFile  ; Apply the new tray icon.
 }
 

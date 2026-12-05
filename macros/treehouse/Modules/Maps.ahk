@@ -15,42 +15,52 @@
 ; ----------------------------------------------------------------------------------------
 COLOR_RARITY_MAP := Map(
     "Basic", {
+        rank: 1,
         color: "0xA5A2BB",
         xp: 200
     },
     "Rare", {
+        rank: 2,
         color: "0x71FF3E",
         xp: 495
     },
     "Epic", {
+        rank: 3,
         color: "0x29DFFF",
         xp: 800
     },
     "Legendary", {
+        rank: 4,
         color: "0xFF8B26",
         xp: 1485
     },
     "Mythical", {
+        rank: 5,
         color: "0xFF3E67",
         xp: 1980
     },
     "Exotic", {
+        rank: 6,
         color: "0xFF42FC",
         xp: 3300
     },
     "Divine", {
+        rank: 7,
         color: "0xFFE542",
         xp: 4950
     },
     "Superior", {
+        rank: 8,
         color: "0xC0EDED",
         xp: 7260
     },
     "Celestial", {
+        rank: 9,
         color: "0xFFB4FA",
         xp: 9240
     },
     "Exclusive", {
+        rank: 10,
         color: "0xAD55FF",
         xp: 100000
     }

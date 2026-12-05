@@ -1,18 +1,19 @@
 # Credits and licensing
 
-## v2 maintainer
+## v2 development and maintenance
 
-Dnydd (formerly known as dklyntly) maintains this customized Pet Simulator 99 macro collection, including the World 4 / Zone 279 configuration, hotkey changes, and repository organization.
+**Copyright © 2026 Dnydd. All rights reserved** in Dnydd's original v2 contributions.
 
-## Original projects
+**Dnydd Studios**, led by **Dnydd (formerly dklyntly)**, revived and maintains this edition. The v2 changes include the configurable Rank Quest workflow and the rebuilt Treehouse movement, reward reading and ranking, and live reward table.
 
-- waktool — [RankQuests](https://github.com/waktool/RankQuests)
-- waktool — [TreeHouse](https://github.com/waktool/TreeHouse)
+## Original macro foundations
 
-This repository currently contains modified copies of those projects, not an independent rewrite. Their copyright notices and GPL license files are retained inside each activity directory. Included third-party libraries and assets retain their own applicable terms and notices.
+- **waktool** created the original [RankQuests](https://github.com/waktool/RankQuests) and [TreeHouse](https://github.com/waktool/TreeHouse) macros that this edition builds on.
 
-## Dnydd's separate license
+## v2 distribution license
 
-Dnydd's custom All Rights Reserved license is maintained in [Character Preset Manager](https://github.com/DKLYNTLY/Character-Preset-Manager-CET-/blob/main/LICENSE).
+The Dnydd Studios v2 distributions use Dnydd's custom All Rights Reserved license with separate upstream permission.
 
-That license is not applied to the copied or derived GPL macro code in this repository. Attribution does not replace the permissions and conditions of the original licenses. No relicensing permission from the original rights holders has been supplied.
+[Read the shared license](LICENSE).
+
+Bundled third-party libraries and assets retain their own terms. Earlier releases remain subject to the terms supplied with those releases.
