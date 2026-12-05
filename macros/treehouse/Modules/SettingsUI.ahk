@@ -4,7 +4,7 @@ treehouseTimingFields() {
         ["EntryTaps", "A taps after key confirmation", 6, 0, 30],
         ["TapHoldMs", "A tap duration (ms)", 60, 20, 500],
         ["TapGapMs", "Gap between A taps (ms)", 120, 0, 2000],
-        ["HomeDelaySeconds", "Wait after Home (seconds)", 5, 0, 120]
+        ["HomeDelaySeconds", "Wait after Home (seconds)", 15, 0, 120]
     ]
 }
 

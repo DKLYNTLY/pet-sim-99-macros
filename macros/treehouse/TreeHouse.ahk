@@ -341,7 +341,7 @@ releaseTreehouseKey(*) {
 }
 
 clickBestItem(bestIndex, &everClicked) {
-    ; Clear the hover tooltip before reading the selected column's button.
+    ; Move off the reward icon before searching for the green claim button.
     neutral := treehousePoint(960, 850)
     moveTreehouseCursor(neutral)
     Sleep 250
@@ -369,25 +369,36 @@ clickBestItem(bestIndex, &everClicked) {
     if everClicked && !isMerchantPanelVisible()
         return
     if !everClicked
-        throw Error("OCR could not find the FREE button for reward slot " bestIndex ".")
-    throw Error("The merchant stayed open after clicking the OCR-detected FREE button for slot " bestIndex ".")
+        throw Error("Could not find a visible green claim button for reward slot " bestIndex ".")
+    throw Error("The merchant stayed open after clicking the green claim button for slot " bestIndex ".")
 }
 
 findMerchantFreeButton(index) {
-    x := 600 + (index - 1) * 360
-    button := findTreehouseButton(x - 120, 600, x + 120, 692, "i)^free$")
-    if button
-        return button
+    center := 600 + (index - 1) * 360
 
-    ; The animated shine can obscure the letters, but both sides of the green button remain visible.
-    if treehousePixel(x + 75, 629, 0x8FF817, 32)
-        && treehousePixel(x + 75, 664, 0x72F20E, 32)
-        && (treehousePixel(x - 75, 629, 0x8FF817, 32)
-            || treehousePixel(x - 75, 629, 0xADFA57, 30))
-        && (treehousePixel(x - 75, 664, 0x72F20E, 32)
-            || treehousePixel(x - 75, 664, 0xA4F764, 30))
-        return treehousePoint(x, 646)
+    ; Search the winning card only. A tooltip can hide the label or one side of the button.
+    for y in [665, 622, 645] {
+        for offset in [-75, 75, -88, 88, -50, 50, -25, 25, 0] {
+            x := center + offset
+            if isGreenMerchantButtonPixel(x, y)
+                && isGreenMerchantButtonPixel(x - 8, y)
+                && isGreenMerchantButtonPixel(x + 8, y)
+                && isGreenMerchantButtonPixel(x, y - 4)
+                && isGreenMerchantButtonPixel(x, y + 4)
+                return treehousePoint(x, y)
+        }
+    }
     return false
+}
+
+isGreenMerchantButtonPixel(x, y) {
+    point := treehousePoint(x, y)
+    color := PixelGetColor(point[1], point[2])
+    red := (color >> 16) & 255
+    green := (color >> 8) & 255
+    blue := color & 255
+    return green >= 175 && green > red + 20 && green > blue + 55
+        && red >= 45 && blue < 150
 }
 
 exitTreeHouse(&clickedAt) {
@@ -1102,9 +1113,15 @@ findTreehouseHomeButton() {
 isUseKeyWindowOpen() {
     if isSecretKeyPromptVisible()
         return true
-    start := treehousePoint(645, 355)
-    end := treehousePoint(1275, 480)
+
+    start := treehousePoint(630, 345)
+    end := treehousePoint(1290, 500)
     prompt := getOcrResult(start, [end[1] - start[1], end[2] - start[2]], 2)
+    if RegExMatch(prompt.Text, "i)\bneed\s+(?:a\s+)?secret\s+key\s+to\s+unlock\s+(?:this|the)\s+door\b") {
+        writeToActivityLog("Stopped: Roblox reported that a Secret Key is required.")
+        ExitApp
+    }
+
     return RegExMatch(prompt.Text, "i)\bunlock\s+the\s+door\b")
         && RegExMatch(prompt.Text, "i)\bsecret\s+key\b")
 }

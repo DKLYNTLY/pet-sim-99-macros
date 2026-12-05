@@ -29,7 +29,7 @@
 
 Keep the whole activity folder together. Do not move just the .ahk file.
 
-**For Treehouse:** start beside the locked door in Enchanted Forest with a Secret Key. Use **Settings** for timing and reward preferences.
+**Before starting Treehouse:** manually use one Secret Key in Enchanted Forest (Area 15), claim any reward, and click **Home**. Once you return, keep your character and camera still, then start **TreeHouse.ahk**. See the [Treehouse guide](docs/treehouse.md).
 
 **For Rank Quest:** use **1920 x 1080**, **100% display scaling**, and fullscreen Roblox. Turn on **Auto Farm** and **Auto Tap** in-game.
 
