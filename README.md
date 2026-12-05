@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | **Treehouse** | Spends Secret Keys and picks rewards at the Enchanted Forest merchant. | [Treehouse guide](docs/treehouse.md) | [TreeHouse.ahk](macros/treehouse/TreeHouse.ahk) |
 | **Rank Quest** | Handles supported rank quests and claims rank rewards when the star requirement is met. | [Rank Quest guide](docs/rank-quests.md) | [Rank Quest.ahk](macros/rank-quests/Rank%20Quest.ahk) |
+| **Masteries** | Runs a mastery from a dropdown, including bulk Gold and Rainbow pet conversions. | [Masteries guide](docs/masteries.md) | [Masteries.ahk](macros/rank-quests/Masteries.ahk) |
 | **Use Item** | Opens or uses a pinned inventory item in batches and tracks the remaining quantity. | [Use Item guide](docs/use-item.md) | [Use Item.ahk](macros/use-item/Use%20Item.ahk) |
 
 ## Getting started
