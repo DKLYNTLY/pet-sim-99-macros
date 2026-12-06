@@ -5,7 +5,14 @@
 <p align="center">
   <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip"><strong>DOWNLOAD ZIP</strong></a>
   &middot; <a href="#getting-started"><strong>GETTING STARTED</strong></a>
-  &middot; <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/issues"><strong>REPORT A PROBLEM</strong></a>
+  &middot; <a href="https://discord.com/invite/mUGHmQxHG8"><strong>REPORT A PROBLEM ON DISCORD</strong></a>
+</p>
+
+<p align="center">If you enjoy the macros, you can support my work through Ko-fi or PayPal.</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/A3G129JCLF"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
+  <a href="https://www.paypal.com/ncp/payment/7ZKG8YG6GCERC"><img src="https://img.shields.io/badge/Support%20via-PayPal-0070BA?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="Support via PayPal" height="30"></a>
 </p>
 
 ## Choose your macro
@@ -28,7 +35,9 @@
 - **Rank Quest** — Use fullscreen Roblox at **1920 × 1080** with **100% display scaling**. Enable **Auto Farm** and **Auto Tap**, then set your world and zone in the macro’s **Location** settings.
 - **Use Item** — Pin the item in Roblox. Maximize the Roblox window or switch to fullscreen, select the item with **Change Item**, then click **Start**.
 
-If you run into a problem, include the macro name, what happened, and a screenshot when you [open an issue](https://github.com/DKLYNTLY/pet-sim-99-macros/issues).
+## Report a problem
+
+Report macro issues on the [Dnydd Studios Discord](https://discord.com/invite/mUGHmQxHG8). Include the macro name, the steps that led to the problem, what happened, and a screenshot if it helps.
 
 ## Credits and license
 

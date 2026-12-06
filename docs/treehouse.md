@@ -2,7 +2,7 @@
 
 Treehouse v2 automates the Area 15 merchant in Pet Simulator 99. Dnydd Studios rebuilt the movement and reward loop and added the live reward table.
 
-[Download ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) · [Setup guide](https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started) · [Report an issue](https://github.com/DKLYNTLY/pet-sim-99-macros/issues)
+[Download ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) · [Setup guide](https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started) · [Report an issue on Discord](https://discord.com/invite/mUGHmQxHG8)
 
 ## Getting started
 

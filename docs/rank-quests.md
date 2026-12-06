@@ -1,6 +1,6 @@
 # Dnydd Studios | Rank Quest
 
-[Download ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) · [Setup guide](https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started) · [Report an issue](https://github.com/DKLYNTLY/pet-sim-99-macros/issues)
+[Download ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) · [Setup guide](https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started) · [Report an issue on Discord](https://discord.com/invite/mUGHmQxHG8)
 
 Run **Rank Quest.ahk** with AutoHotkey v2.
 The existing quest-crop fixes are retained. Choose your world and zone under **Settings → Location**, then start there at 1920x1080 and 100% scaling with Auto Farm and Auto Tap enabled. The defaults are Fantasy World and zone 279. The macro uses the location you enter for its display and does not travel there.
