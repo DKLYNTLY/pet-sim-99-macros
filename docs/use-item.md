@@ -7,7 +7,7 @@ Use Item opens or uses a pinned Pet Simulator 99 inventory item in batches. The 
 1. [Download and extract the repository](../README.md#getting-started) and install AutoHotkey v2. Keep `Items.txt` in `macros/use-item` and keep the adjacent `macros/rank-quests` folder for the shared search and OCR code.
 2. In Roblox, pin the item you want to use. Maximize Roblox or switch to fullscreen with a **16:9** window.
 3. Run [Use Item.ahk](../macros/use-item/Use%20Item.ahk). Click **Change Item**, then select the item from the list or enter its exact in-game name.
-4. Click **Start**. The macro verifies the item in **Pinned** and chooses the largest visible **Open**, **Use**, or **Redeem** option within your batch limit. It keeps going until the filtered Pinned result disappears.
+4. Click **Start**. The macro verifies the item in **Pinned**, reads each visible menu row separately, and chooses the largest **Open**, **Use**, or **Redeem** option within your batch limit. It keeps going until the filtered Pinned result disappears.
 
 ## Tickets and vouchers
 
