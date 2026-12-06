@@ -19,7 +19,7 @@ F8 pauses and F5 exits by default. Number actions use top-row keyboard events:
 
 The Fallbacks tab accepts exact names separated by pipes (|) or newlines.
 Primary items are tried first, followed by backups. Generic legacy values like Potion IV expand to explicit backups.
-For potion quests, {tier} expands to III, IV, or V. Exact boundaries prevent V from matching VI/VII/VIII.
+For automatic potion quests, `{tier}` expands to III, IV, or V. The macro displays Tier I and II goals as manual and matches the exact tier for automatic use.
 
 Defaults:
 - Potion use: Coins, Damage, Diamonds, Treasure Hunter at the required quest tier.
@@ -42,13 +42,14 @@ When an item or egg quest attempt fails, the macro waits 30 seconds before retry
 
 Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
 Passive breakables, diamond breakables, mini-chests, and superior mini-chests are skipped.
+Legendary or better hatch goals are displayed as manual. Lucky Block goals recognize both the current “Trigger” wording and the older “Break” wording.
 Quest batches continue indefinitely. Stand beside the egg you want to hatch. Enable **Hatch nearby eggs for egg quests (E)** in **Settings → General** to let the macro open it and select a recognized maximum hatch option. It is off by default. The macro reads the right-side quest tracker after each batch. It only buys again after the remaining count falls and it can still see the egg quest. For a best-egg quest, stand beside your best egg.
 
-Every scan reads the current rank level and earned/required stars.
-Claim All is clicked only when stars reach the full requirement: 320/330 waits; 330/330 can claim.
+The BIG Games Index lists ranks from Noob (Rank 1) through Herald (Rank 40), with two to four active goals depending on the rank. It lists some rank numbers under multiple names, including Hacker and Conqueror at Rank 18. [BIG Games Index rank progression](https://db.biggames.io/wiki/ranks)
+
+Every scan reads the player's rank and earned/required stars from the game. Claim All becomes eligible when the live counter reaches its full requirement.
 Unreadable progress means no claim. Attempts for the same full rank are limited to once per minute.
 The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars banner.
-No hardcoded wiki rank threshold is used; the requirement is read from the current game.
 
 ## Fruit
 
@@ -75,7 +76,7 @@ Potion clicks, tooltip locations, badge comparisons, and upgrade outcomes still 
 Default families and progression were checked against:
 - [Potions — Pet Simulator Wiki](https://pet-simulator.fandom.com/wiki/Potions_%28Pet_Simulator_99%29)
 - [Enchants — Pet Simulator Wiki](https://pet-simulator.fandom.com/wiki/Enchants_%28Pet_Simulator_99%29)
-- [Ranks — Pet Simulator Wiki](https://pet-simulator.fandom.com/wiki/Ranks_%28Pet_Simulator_99%29)
+- [Ranks — BIG Games Index](https://db.biggames.io/wiki/ranks)
 
 Revived and maintained by **Dnydd Studios**. The original RankQuests macro was created by **waktool**.
 The v2 distribution uses Dnydd's custom [All Rights Reserved license](../LICENSE). Bundled third-party material retains its own terms.
