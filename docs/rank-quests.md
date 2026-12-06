@@ -2,18 +2,19 @@
 
 [Download ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) · [Setup guide](https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started) · [Report an issue on Discord](https://discord.com/invite/mUGHmQxHG8)
 
-Run **Rank Quest.ahk** with AutoHotkey v2.
-The existing quest-crop fixes are retained. Choose your world and zone under **Settings → Location**, then start there at 1920x1080 and 100% scaling with Auto Farm and Auto Tap enabled. The defaults are Fantasy World and zone 279. The macro uses the location you enter for its display and does not travel there.
+Run **PS99 Macros.ahk** with AutoHotkey v2 and choose **Rank Quests**. Set your world and zone under **Settings → Shared → Game**, then start there at 1920×1080 and 100% scaling with Auto Farm and Auto Tap enabled. The defaults are Fantasy World and zone 279. The macro uses the location you enter for its display. **Switch Mode** returns to the chooser after the current quest.
 
 ## Local setup
 
-On first launch, set your world and zone under **Location**, then configure the exact pet names and the number of pets required for each conversion. For example, if the machine shows **8 Pets to 1 Gold Pet**, enter **8**. Choose your potions, enchants, and hotkeys, review **Fallbacks**, and click **Save and continue**.
+On first launch, set your world and zone under **Game**, then configure the exact pet names and the number of pets required for each conversion. For example, if the machine shows **8 Pets to 1 Gold Pet**, enter **8**. Choose your potions, enchants, and hotkeys, review **Fallbacks**, and click **Save and continue**.
 
-The form opens before game input and once again after this update to review new settings.
+The form opens before game input on first setup.
 Existing saved answers remain populated. Use Settings later to edit; saving restarts the macro.
-Personal answers are in Settings/Settings.local.ini and excluded from Git. Settings/Settings.ini holds grouped defaults.
+Personal answers are stored in `macros/ps99/Settings.local.ini` alongside the other modes' settings. The file is excluded from Git.
 F8 pauses and F5 exits by default. Number actions use top-row keyboard events:
 1 Supercomputer, 2 fruit, 5 coin jars, 6 comets.
+
+Under **Settings → Hotkeys**, you can also assign hotbar keys for Piñatas, Party Boxes, Lucky Blocks, TNT Crates, quest flags, and farming flags. Put the corresponding item in the matching Roblox slot. Leave an optional key blank to use the inventory.
 
 ## Fallbacks
 
@@ -43,7 +44,7 @@ When an item or egg quest attempt fails, the macro waits 30 seconds before retry
 Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
 Passive breakables, diamond breakables, mini-chests, and superior mini-chests are skipped.
 Legendary or better hatch goals are displayed as manual. Lucky Block goals recognize both the current “Trigger” wording and the older “Break” wording.
-Quest batches continue indefinitely. Stand beside the egg you want to hatch. Enable **Hatch nearby eggs for egg quests (E)** in **Settings → General** to let the macro open it and select a recognized maximum hatch option. It is off by default. The macro reads the right-side quest tracker after each batch. It only buys again after the remaining count falls and it can still see the egg quest. For a best-egg quest, stand beside your best egg.
+Quest batches continue indefinitely. Stand beside the egg you want to hatch. Enable **Hatch nearby eggs for egg quests (E)** in **Settings → Quests** to let the macro open it and select a recognized maximum hatch option. It is off by default. The macro reads the right-side quest tracker after each batch. It only buys again after the remaining count falls and it can still see the egg quest. For a best-egg quest, stand beside your best egg.
 
 The BIG Games Index lists ranks from Noob (Rank 1) through Herald (Rank 40), with two to four active goals depending on the rank. It lists some rank numbers under multiple names, including Hacker and Conqueror at Rank 18. [BIG Games Index rank progression](https://db.biggames.io/wiki/ranks)
 
@@ -53,7 +54,7 @@ The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars 
 
 ## Fruit
 
-Under **Settings > Fruit**, switch **Automatically refill fruit** on or off. Extra slots are optional. Put Shiny Fruit or other fruit in their own hotbar slots and enter each key under **Extra fruit keys**. The main key defaults to 2 and is also used for Eat Fruits quests.
+Under **Settings → Fruit**, switch **Automatically refill fruit** on or off. Put Shiny Fruit or other fruit in their own hotbar slots and enter their bindings under **Settings → Hotkeys → Extra fruit keys**. The main fruit key defaults to 2 and is also used for Eat Fruits quests.
 
 When enabled, refills run at startup and every 15 minutes at a quest boundary. Each configured key is tried in order, and the macro stops pressing that key when the game reports its queue is full. Each key has its own press and time limits.
 
