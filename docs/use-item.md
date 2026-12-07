@@ -9,6 +9,8 @@ Use Item opens or uses a pinned Pet Simulator 99 inventory item in batches. The 
 3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **Use Item**. Double-click the item row, then select the item from the list or enter its exact in-game name.
 4. Click **Start**. The macro pastes the full item name into Roblox Search. It verifies the item in **Pinned**, reads each visible menu row separately, and chooses the largest **Open**, **Use**, or **Redeem** option within your batch limit. It keeps going until the filtered Pinned result disappears.
 
+If the only opening option is **Open**, Use Item left-clicks the pinned item one at a time. Set **Wait between single-item clicks (ms)** under **Settings → Use Item**. The default is `750 ms`, and the range is `250–15000 ms`.
+
 ## Tickets and vouchers
 
 - Pin the Booth Slot, Daycare Slot, Exclusive Daycare Slot, or Arcade Slot Voucher to redeem it from inventory. Use Item clicks one voucher, checks that the confirmation matches it, dismisses the result, and rechecks the stack.
