@@ -33,18 +33,20 @@ Exclusions match part of a name, case-insensitively, and apply to primary items 
 Empty exclusions disable those exclusions. Custom names are supported without a fixed catalog; non-upgradeable special items remain non-upgradeable.
 Set input-per-upgrade amounts and mastery options for your account. The macro does not scan gamepasses.
 
-Potion use verifies the hovered name/tier, clicks the item, and compares its quantity badge before/after.
+Potion use verifies the hovered name and tier, rereads the selected Consume row before a multi-use click, and checks the quest tracker or quantity badge afterward. Tier IV yields after three single clicks or 45 seconds per inventory visit.
 This replaces the old single-white-pixel check. Badge changes indicate an inventory change, not an OCR count or proof of quest completion.
 The next quest scan checks progress. Unreadable names or unchanged badges are logged and deferred.
 Upgrade backups retain the original conversion selection routine after verifying the selected name.
-When an item or egg quest attempt fails, the macro waits 30 seconds before retrying it and can do other quests in the meantime.
+When an item or egg quest attempt fails, the macro normally waits 30 seconds before retrying it. Collect Potions waits five minutes after exhausting its fallback list. Confirmed potion use or quest progress clears that longer cooldown early.
 
 ## Scheduling and rewards
 
 Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
-Passive breakables, diamond breakables, mini-chests, and superior mini-chests are skipped.
-Legendary or better hatch goals are displayed as manual. Lucky Block goals recognize both the current “Trigger” wording and the older “Break” wording.
-Quest batches continue indefinitely. Stand beside the egg you want to hatch. Enable **Hatch nearby eggs for egg quests (E)** in **Settings → Quests** to let the macro open it and select a recognized maximum hatch option. It is off by default. The macro reads the right-side quest tracker after each batch. It only buys again after the remaining count falls and it can still see the egg quest. For a best-egg quest, stand beside your best egg.
+Quest scans run continuously. A blank or unrecognized row gets one OCR retry before the macro continues with the other rows. When no quest is actionable, the macro checks the on-screen tracker every three seconds and performs a full scan after at most 15 seconds. It can use a second comet or coin jar when the tracker confirms progress and the same quest still needs more. Piñata and Party Box attempts also check quest progress between uses and back off for 30 seconds after a confirmed stall.
+
+Under **VIP**, enable **Use VIP for Diamond Breakables** to travel there for that quest. The option is off by default. Enter the exact VIP label shown in the teleport menu and on arrival. Set the return label under **Farming** if it differs from `Zone <number>`. The macro pauses for review if it cannot verify your return.
+
+Under **Egg Hatching**, enable nearby hatching to use **E** and a verified maximum purchase button. For best-egg or rarity quests, enter the exact egg name so the macro can match the open menu. You can also enter the teleport destination and arrival label for each egg type. The macro tries a suitable nearby egg first, then uses the configured route if needed. It applies the charged and golden settings and checks the quest tracker between purchases.
 
 The BIG Games Index lists ranks from Noob (Rank 1) through Herald (Rank 40), with two to four active goals depending on the rank. It lists some rank numbers under multiple names, including Hacker and Conqueror at Rank 18. [BIG Games Index rank progression](https://db.biggames.io/wiki/ranks)
 
@@ -54,7 +56,7 @@ The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars 
 
 ## Fruit
 
-In **Settings → Rank Quests → Fruit**, select **Rainbow Fruit** and any Shiny fruit you want to use. Eat Fruits quests and scheduled refills use the inventory's **Eat Max** option. The macro skips a fruit when it cannot verify the item, its Shiny variant, or the Eat Max row.
+In **Settings → Rank Quests → Fruit**, select **Rainbow Fruit** and any Shiny fruit you want to use. Eat Fruits quests and scheduled refills use the inventory's **Eat Max** option when available. Otherwise they use the highest numbered **Eat** option detected on the menu. The macro skips a fruit when it cannot verify the item, its Shiny variant, or the chosen menu row.
 
 Enable **Automatically refill fruit** to refill at startup and at quest boundaries after the configured interval. The default is 15 minutes.
 
