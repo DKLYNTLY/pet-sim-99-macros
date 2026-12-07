@@ -56,7 +56,7 @@ The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars 
 
 Under **Settings → Fruit**, switch **Automatically refill fruit** on or off. Put Shiny Fruit or other fruit in their own hotbar slots and enter their bindings under **Settings → Hotkeys → Extra fruit keys**. The main fruit key defaults to 2 and is also used for Eat Fruits quests.
 
-When enabled, refills run at startup and every 15 minutes at a quest boundary. Each configured key is tried in order, and the macro stops pressing that key when the game reports its queue is full. Each key has its own press and time limits.
+When enabled, refills run at startup and at quest boundaries after the configured interval. Set **Minutes between fruit refills** under **Settings → Rank Quests → Fruit**. The default is 15 minutes. Each configured key is tried in order, and the macro stops pressing that key when the game reports its queue is full. Each key has its own press and time limits.
 
 
 ## Editing and verification
