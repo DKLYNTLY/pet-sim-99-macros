@@ -33,7 +33,7 @@ The suite stores local settings in `macros/ps99/Settings.local.ini`. The first l
 - **Treehouse** — Go to **World 1 → Enchanted Forest (Area 15)**. Use one Secret Key, claim a reward, click **Home**, then leave your character and camera still before launching the macro.
 - **Rank Quests** — Use fullscreen Roblox at **1920 × 1080** with **100% display scaling**, enable **Auto Farm** and **Auto Tap**, then set your world and zone in **Settings → Shared → Game**.
 - **Use Item** — Pin the item in Roblox. Maximize the Roblox window or switch to fullscreen, select the item with **Change Item**, then click **Start**.
-- **Spinny Wheel** — Open the wheel with tickets available, then choose **Spinny Wheel**. The macro clicks **Spin!**, waits 1.5 seconds by default, clicks **X**, then clicks **OK** when the reward appears. It repeats when the wheel returns. Change **Delay from Spin to X (ms)** under **Settings → Spinny Wheel** before launching. Press **F5** to stop.
+- **Spinny Wheel** — Open the wheel with tickets available, choose **Spinny Wheel**, then click **Start** on the dashboard. The macro clicks **Spin!**, waits 1.5 seconds by default, clicks **X**, then clicks **OK** when the reward appears. It repeats when the wheel returns. Set **Delay from Spin to X (ms)** under **Settings → Spinny Wheel**. Press **F8** to pause or resume and **F5** to stop.
 
 ## Report a problem
 
