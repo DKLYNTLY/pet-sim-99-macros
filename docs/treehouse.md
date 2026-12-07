@@ -14,6 +14,8 @@ Treehouse v2 automates the Area 15 merchant in Pet Simulator 99. Dnydd Studios r
 
 The table shows each offer's rarity, recent average price per item, in-game count, and rank. The macro picks the highest rarity and uses your preferred rewards to break ties. **Refresh data** fetches current item data from the [BIG Games Index](https://db.biggames.io/database).
 
+Treehouse reads its priority list from `macros/ps99/Workers/treehouse/priority.cfg` and writes logs and cached item data to `Logs/` and `Cache/` beside the worker. Preferred rewards set in Settings are saved in the suite's shared `Settings.local.ini`.
+
 ## Credits
 
 Revived and maintained by **Dnydd Studios**. The original Treehouse macro was created by **waktool**. The v2 distribution uses Dnydd's custom [All Rights Reserved license](../LICENSE).
