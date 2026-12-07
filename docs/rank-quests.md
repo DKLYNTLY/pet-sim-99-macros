@@ -12,7 +12,7 @@ The form opens before game input on first setup.
 Existing saved answers remain populated. Use Settings later to edit; saving restarts the macro.
 Personal answers are stored in `macros/ps99/Settings.local.ini` alongside the other modes' settings. The file is excluded from Git.
 F8 pauses and F5 exits by default. Number actions use top-row keyboard events:
-1 Supercomputer, 2 fruit, 5 coin jars, 6 comets.
+Game hotkeys default to blank. Bind keys for optional shortcuts, or open the Supercomputer in Roblox before using it.
 
 Under **Settings → Hotkeys**, you can also assign hotbar keys for Piñatas, Party Boxes, Lucky Blocks, TNT Crates, quest flags, and farming flags. Put the corresponding item in the matching Roblox slot. Leave an optional key blank to use the inventory.
 
@@ -54,7 +54,7 @@ The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars 
 
 ## Fruit
 
-Under **Settings → Fruit**, switch **Automatically refill fruit** on or off. Put Shiny Fruit or other fruit in their own hotbar slots and enter their bindings under **Settings → Hotkeys → Extra fruit keys**. The main fruit key defaults to 2 and is also used for Eat Fruits quests.
+Under **Settings → Fruit**, switch **Automatically refill fruit** on or off. Put Shiny Fruit or other fruit in their own hotbar slots and enter their bindings under **Settings → Hotkeys → Extra fruit keys**. Fruit keys default to blank. Eat Fruits quests use the first configured fruit key.
 
 When enabled, refills run at startup and at quest boundaries after the configured interval. Set **Minutes between fruit refills** under **Settings → Rank Quests → Fruit**. The default is 15 minutes. Each configured key is tried in order, and the macro stops pressing that key when the game reports its queue is full. Each key has its own press and time limits.
 
