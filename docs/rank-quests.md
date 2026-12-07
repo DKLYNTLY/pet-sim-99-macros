@@ -56,7 +56,7 @@ The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars 
 
 ## Fruit
 
-In **Settings → Rank Quests → Fruit**, select **Rainbow Fruit** and any Shiny fruit you want to use. Eat Fruits quests and scheduled refills use the inventory's **Eat Max** option when available. Otherwise they use the highest numbered **Eat** option detected on the menu. The macro skips a fruit when it cannot verify the item, its Shiny variant, or the chosen menu row.
+In **Settings → Rank Quests → Fruit**, select **Rainbow Fruit** and any Shiny fruit you want to use. Eat Fruits quests and scheduled refills use the inventory's **Eat Max** option when available. Otherwise they use the highest numbered **Eat** option detected on the menu. The macro uses the inventory filter and checks each candidate's tooltip before opening its Eat menu. A fruit it cannot verify is eligible for a retry after 15 seconds at the next quest boundary. A verified queue-full message pauses fruit attempts for the configured refill interval.
 
 Enable **Automatically refill fruit** to refill at startup and at quest boundaries after the configured interval. The default is 15 minutes.
 
