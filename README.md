@@ -26,9 +26,9 @@
 1. Install [AutoHotkey v2](https://www.autohotkey.com/) on Windows.
 2. [Download the ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) and choose **Extract All**. Keep the extracted folders together so the scripts can load their settings and shared files.
 3. Open Pet Simulator 99 and follow the setup guide for your macro.
-4. Open **PS99 Macros.ahk** in `macros/ps99` and choose a mode. Each dashboard opens idle. Click **Start** when Roblox is ready. Keep the worker folders, Lib, and Assets together.
+4. Open **PS99 Macros.ahk** in `macros/ps99` and choose a mode. Each dashboard opens idle. Click **Start** when Roblox is ready. Keep Workers, Lib, and Assets together.
 
-The suite stores local settings in `macros/ps99/Settings.local.ini`. The first launch imports older settings it finds, including the selected Use Item item and Treehouse setup confirmation. Older macro folders are kept under `macros/archive`.
+The suite stores local settings in `macros/ps99/Settings.local.ini`. The first launch imports older settings it finds, including the selected Use Item item and Treehouse setup confirmation.
 
 - **Treehouse** — Go to **World 1 → Enchanted Forest (Area 15)**. Use one Secret Key, claim a reward, click **Home**, then leave your character and camera still before launching the macro.
 - **Rank Quests** — Use fullscreen Roblox at **1920 × 1080** with **100% display scaling**, enable **Auto Farm** and **Auto Tap**, then set your world and zone in **Settings → Rank Quests → Farming**.
@@ -37,7 +37,7 @@ The suite stores local settings in `macros/ps99/Settings.local.ini`. The first l
 
 ## Adding a macro
 
-- Register the mode in the shared launcher and add its settings to the existing Settings window. Use the readers and atomic saves in `Lib/SettingsFile.ahk` for values in `Settings.local.ini`.
+- Put the macro in `macros/ps99/Workers`, register it with the shared launcher and add its settings to the existing Settings window. Use the readers and atomic saves in `Lib/SettingsFile.ahk` for values in `Settings.local.ini`.
 - Use `Lib/ScreenRegions.ahk` for Rank Quests OCR. `readClientRegion` reads a rectangle calibrated to the 1919 x 1056 Roblox client, and `readScreenRegion` accepts a screen rectangle with an optional language and timeout.
 - Use `clickInventoryPoint` from `Lib/GameInput.ahk` for ordinary left and right clicks. It uses the caller's current mouse coordinate mode. Keep game-state checks, timing, and input sequences specific to the worker.
 - Place runtime resources in `macros/ps99/Assets` and resolve them with `suiteAssetPath` from `Lib/SuitePaths.ahk`. Use `suiteLauncherCommand` to open the mode picker or shared Settings from a worker.
