@@ -23,7 +23,7 @@
 | **Rank Quests** | Works through rank quests and claims rewards. | [Rank Quests guide](docs/rank-quests.md) |
 | **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Boost Exchange, Fruit, and Eggs. | [Masteries guide](docs/masteries.md) |
 | **Use Item** | Opens, uses, or redeems the inventory item you pin. | [Use Item guide](docs/use-item.md) |
-| **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Open the wheel in Roblox with tickets ready. Choose **Spinny Wheel** and click **Start**. Press **F8** to pause or resume and **F5** to stop. |
+| **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Open the wheel in Roblox with tickets ready. Choose **Spinny Wheel** and click **Start**. Press **F8** to start, pause, or resume and **F5** to close the macro. |
 
 ## Getting started
 
