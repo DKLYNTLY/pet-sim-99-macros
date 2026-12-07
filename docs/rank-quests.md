@@ -2,7 +2,7 @@
 
 [Download ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip) · [Setup guide](https://github.com/DKLYNTLY/pet-sim-99-macros#getting-started) · [Report an issue on Discord](https://discord.com/invite/mUGHmQxHG8)
 
-Run **PS99 Macros.ahk** with AutoHotkey v2 and choose **Rank Quests**. Set your world and zone under **Settings → Rank Quests → Farming**, then start there at 1920×1080 and 100% scaling with Auto Farm and Auto Tap enabled. The defaults are Fantasy World and zone 279. The macro uses the location you enter for its display. **Switch Mode** returns to the chooser after the current quest.
+Run **PS99 Macros.ahk** with AutoHotkey v2 and choose **Rank Quests**. Set your world and zone under **Settings → Rank Quests → Farming**, then start there at 1920×1080 and 100% scaling with Auto Farm and Auto Tap enabled. The defaults are Fantasy World and zone 279. The macro uses the location you enter for its display. **Mode** returns to the chooser after the current quest.
 
 ## Local setup
 
