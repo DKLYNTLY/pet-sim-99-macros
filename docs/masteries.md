@@ -4,7 +4,7 @@ Run **PS99 Macros.ahk** from `macros/ps99` with AutoHotkey v2 and choose **Maste
 
 On first launch, enter your current level (1–99) for each of the seven masteries and click **Save and continue**. Saved levels appear in the dashboard and carry over to future launches. Edit them under **Settings → Mastery**.
 
-Choose a mastery in the dropdown and click **Start**. The dashboard hides during the run so Roblox menus are fully visible. Press **F5** to stop and bring back the dashboard. The stop key follows **Settings → Hotkeys → Exit or Stop Key**. Use **Mode** from the dashboard to return to the chooser.
+Choose a mastery in the dropdown and click **Start**. The dashboard hides during the run so Roblox menus are fully visible. Press **F5** to stop and bring back the dashboard. The stop key follows **Settings → Hotkeys → Exit or Stop Key**. Use **Switch Mode** from the dashboard to return to the chooser.
 
 | Mastery | Setup | What the macro does |
 | --- | --- | --- |
