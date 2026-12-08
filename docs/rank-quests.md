@@ -46,7 +46,9 @@ Quest scans run continuously. A blank or unrecognized row gets one OCR retry bef
 
 Under **VIP**, enable **Use VIP for Diamond Breakables** to travel there for that quest. The option is off by default. Enter the exact VIP label shown in the teleport menu and on arrival. Set the return label under **Farming** if it differs from `Zone <number>`. The macro pauses for review if it cannot verify your return.
 
-Under **Egg Hatching**, enable nearby hatching to use **E** and a verified maximum purchase button. For best-egg or rarity quests, enter the exact egg name so the macro can match the open menu. You can also enter the teleport destination and arrival label for each egg type. The macro tries a suitable nearby egg first, then uses the configured route if needed. It applies the charged and golden settings and checks the quest tracker between purchases.
+Under **Egg Hatching**, enable egg quest automation and enter the exact **Best egg name** shown in Roblox. For **Hatch Best Egg**, start from your farming spot facing the egg. The macro taps **W** 34 times, verifies that **Auto Hatch** is on, presses **E** once, and buys the rightmost option. When the quest completes, it taps **S** 34 times to return. Set Charged Eggs and Golden Eggs in Roblox before running this route.
+
+Regular and rarity egg quests use the nearby egg and verified maximum purchase button. For rarity quests, enter the egg name and optional teleport destination. These quests use the macro's charged and golden settings and check the quest tracker between purchases.
 
 The BIG Games Index lists ranks from Noob (Rank 1) through Herald (Rank 40), with two to four active goals depending on the rank. It lists some rank numbers under multiple names, including Hacker and Conqueror at Rank 18. [BIG Games Index rank progression](https://db.biggames.io/wiki/ranks)
 
