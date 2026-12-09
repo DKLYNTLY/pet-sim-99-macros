@@ -42,6 +42,8 @@ When an item or egg quest attempt fails, the macro normally waits 30 seconds bef
 ## Scheduling and rewards
 
 Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
+When Roblox says something is already in the area, the macro waits 45 seconds by default, then rescans Rewards and retries the same quest if it is still active. If Roblox loses focus while Rewards is opening, the macro retries opening it once by default. Both controls are under **Timing & Retries → Rank Quests → Quest actions**.
+
 During passive farming, the macro watches the on-screen quest tracker. Rewards opens when the tracker indicates a quest completed or changed, a quest cooldown expires, or the passive scan interval elapses. The interval defaults to 45 seconds and has a 30-second minimum. Comets and coin jars are used one at a time, with a full Rewards scan after up to three uses. The macro stops the sequence early if the tracker can't confirm progress. Lucky blocks and piñatas also verify tracker progress between individual uses. After a confirmed stall on any of these quests, the macro retries once and verifies the result in Rewards. If the count stays unchanged, the quest is deferred for two minutes. After a failed deferred retry, every other eligible quest takes precedence until Rewards confirms progress or a replacement.
 
 Under **VIP**, enable **Use VIP for Diamond Breakables** to travel there for that quest. The option is off by default. Enter the exact VIP label shown in the teleport menu and on arrival. Set the return label under **Farming** if it differs from `Zone <number>`. The macro pauses for review if it cannot verify your return.
