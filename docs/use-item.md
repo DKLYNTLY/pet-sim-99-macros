@@ -1,15 +1,15 @@
 # Dnydd Studios | Use Item
 
-Use Item opens or uses a pinned Pet Simulator 99 inventory item in batches. The dashboard shows the last action clicked. Slot vouchers also show confirmed counts.
+Use Item opens or uses a pinned Pet Simulator 99 inventory item. The dashboard shows the last action clicked. Slot vouchers also show confirmed counts.
 
 ## Getting started
 
 1. [Download and extract the repository](../README.md#getting-started) and install AutoHotkey v2. Keep the `macros/ps99` folder together.
 2. In Roblox, pin the item you want to use. Maximize Roblox or switch to fullscreen with a **16:9** window.
 3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **Use Item**. Double-click the item row, then select the item from the list or enter its exact in-game name.
-4. Click **Start**. The macro pastes the full item name into Roblox Search. It verifies the item in **Pinned** and reuses that slot while the item is still there. It chooses the largest visible **Open**, **Use**, or **Redeem** option within your batch limit. The default **100** setting also allows **Max** when offered. The macro keeps going until the filtered Pinned result disappears.
+4. Click **Start**. The macro pastes the full item name into Roblox Search. It verifies the item in **Pinned** and reuses that slot while the item is still there. For bundles, fruit, toys, and full keys, it right-clicks and chooses the largest visible **Open**, **Use**, or **Redeem** option within your batch limit. The default **100** setting also allows **Max** when offered. The macro keeps going until the filtered Pinned result disappears.
 
-If the only opening option is **Open**, Use Item left-clicks the pinned item one at a time. Set **Wait between single-item clicks (ms)** under **Settings → Use Item**. The default is `750 ms`, and the range is `250–15000 ms`.
+Use Item left-clicks other items, including Charm Stones, one at a time. It also left-clicks when a batch item only offers **Open**. Set **Wait between single-item clicks (ms)** under **Settings → Use Item**. The default is `750 ms`, and the range is `250–15000 ms`.
 
 ## Tickets and vouchers
 
