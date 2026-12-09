@@ -46,7 +46,7 @@ Quest scans run continuously. A blank or unrecognized row gets one OCR retry bef
 
 Under **VIP**, enable **Use VIP for Diamond Breakables** to travel there for that quest. The option is off by default. Enter the exact VIP label shown in the teleport menu and on arrival. Set the return label under **Farming** if it differs from `Zone <number>`. The macro pauses for review if it cannot verify your return.
 
-Under **Egg Hatching**, enable egg quest automation and enter the exact **Egg name** shown in Roblox. For **Hatch Best Egg** and **Hatch Legendary or Better Pets**, start from your farming spot facing the egg. The macro taps **W** 30 times, verifies that **Auto Hatch** is on, presses **E** once, and buys the rightmost option. After verifying quest completion, it taps **S** 30 times to return. Set Charged Eggs and Golden Eggs in Roblox before running this route.
+Under **Egg Hatching**, enable egg quest automation and enter the exact **Egg name** shown in Roblox. For **Hatch Best Egg** and **Hatch Legendary or Better Pets**, start from your farming spot facing the egg. Set **W/S taps for the egg route** to match that distance (default **30**). The macro taps **W** that many times, verifies that **Auto Hatch** is on, presses **E** once, and buys the rightmost option. After verifying quest completion, it taps **S** the same number of times to return. Set Charged Eggs and Golden Eggs in Roblox before running this route.
 
 Regular and rarity egg quests use the nearby egg and verified maximum purchase button. For rarity quests, enter the egg name and optional teleport destination. These quests use the macro's charged and golden settings and check the quest tracker between purchases.
 
