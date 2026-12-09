@@ -35,7 +35,7 @@ Set input-per-upgrade amounts and mastery options for your account. The macro do
 
 Potion use verifies the hovered name and tier, rereads the selected Consume row before a multi-use click, and checks the quest tracker or quantity badge afterward. Tier IV yields after three single clicks or 45 seconds per inventory visit.
 This replaces the old single-white-pixel check. Badge changes indicate an inventory change, not an OCR count or proof of quest completion.
-The next quest scan checks progress. Unreadable names or unchanged badges are logged and deferred.
+The next quest scan checks progress. A verified drop in the remaining count clears a quest-action retry delay, including for potion use, egg hatching, and conversions. Unreadable names or unchanged badges are logged and deferred.
 Upgrade backups retain the original conversion selection routine after verifying the selected name.
 When an item or egg quest attempt fails, the macro normally waits 30 seconds before retrying it. Collect Potions waits five minutes after exhausting its fallback list. Confirmed potion use or quest progress clears that longer cooldown early.
 
