@@ -42,7 +42,7 @@ When an item or egg quest attempt fails, the macro normally waits 30 seconds bef
 ## Scheduling and rewards
 
 Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
-Quest scans run continuously. A blank or unrecognized row gets one OCR retry before the macro continues with the other rows. When no quest is actionable, the macro checks the on-screen tracker every three seconds and performs a full scan after at most 15 seconds. It can use a second comet or coin jar when the tracker confirms progress and the same quest still needs more. Piñata and Party Box attempts also check quest progress between uses and back off for 30 seconds after a confirmed stall.
+During passive farming, the macro watches the on-screen quest tracker. Rewards opens when the tracker indicates a quest completed or changed, a quest cooldown expires, or the passive scan interval elapses. The interval defaults to 45 seconds and has a 30-second minimum. Comets and coin jars are used one at a time, with a full Rewards scan after up to three uses. The macro stops the sequence early if the tracker can't confirm progress. Lucky blocks are used individually through the current quest count. The piñata recovery flow checks Rewards after a recovery action to verify whether progress resumed.
 
 Under **VIP**, enable **Use VIP for Diamond Breakables** to travel there for that quest. The option is off by default. Enter the exact VIP label shown in the teleport menu and on arrival. Set the return label under **Farming** if it differs from `Zone <number>`. The macro pauses for review if it cannot verify your return.
 
