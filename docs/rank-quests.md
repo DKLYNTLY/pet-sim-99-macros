@@ -79,7 +79,7 @@ Enable **Automatically refill fruit** to refill at startup and at quest boundari
 
 Policy tests cover rank gating, exact tiers, fallback exclusions, priorities, badge comparisons, and fruit timeouts.
 Offline OCR checks used the supplied fruit-popup and rank screenshots; setup saving was smoke-tested.
-Before changing machine OCR, run `AutoHotkey64.exe /ErrorStdOut "macros/ps99/Tests/MachineFontOcr.ahk"` from the repository root. It checks 12 cropped labels from the updated font using the shared black-and-white preprocessing.
+Before changing machine OCR, run `AutoHotkey64.exe /ErrorStdOut "macros/ps99/Tests/MachineFontOcr.ahk"` from the repository root. It checks 15 cropped labels from the updated font using the shared black-and-white preprocessing.
 Potion clicks, tooltip locations, badge comparisons, and upgrade outcomes still require live game verification.
 
 ## References and credits
