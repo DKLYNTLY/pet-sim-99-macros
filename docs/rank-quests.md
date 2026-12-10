@@ -43,7 +43,9 @@ When an item or egg quest attempt fails, the macro normally waits 30 seconds bef
 
 ## Scheduling and rewards
 
-Uses potions first, then upgrades and rainbow conversions, gold conversions, comets, and coin jars.
+Set each quest's priority from 0 to 100 in **Settings → Rank Quests and Masteries → Quest Priorities**. Higher numbers run first among eligible quests, and the higher-star slot wins ties when selecting a new quest. A priority of 0 skips scheduling that quest. Passive progress in Roblox can continue during other work. Manual quests still require player input.
+
+Under **Shared Macro Settings → Advanced Timing**, **Wait between quest OCR reads** defaults to 500 ms and **Screen OCR timeout** defaults to 12000 ms. **Automatic recovery retries** defaults to 3, and **Wait after a recovery refresh** defaults to 1000 ms. Recovery rechecks the failed step before issuing input again. Operations with a pending result are verified before any further spend.
 If a verified inventory search finds no breakable item, Rank Quests shows **Waiting for supplies** and selects other eligible quests. The inventory recheck starts at five minutes, doubles after confirmed empty results, and caps at 20 minutes by default. A matching hotbar tooltip or a manual **Refresh** can clear the wait early.
 
 When Roblox says something is already in the area, the macro waits 45 seconds by default, then rescans Rewards and retries the same quest if it is still active. If Roblox loses focus while Rewards is opening, the macro retries opening it once by default. Both controls are under **Settings → Rank → Advanced Timing → Quest actions 1**.
