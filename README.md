@@ -32,6 +32,13 @@
 3. Open Pet Simulator 99 and follow the setup for your macro above.
 4. Open [PS99 Macros.ahk](macros/ps99/PS99%20Macros.ahk) in the extracted `macros/ps99` folder. Choose your macro and click **Start** when ready.
 
+## Change appearance
+
+1. Open a macro and click **Settings**.
+2. Under **Shared**, select **Appearance**.
+3. Set **Theme** to **White**, **Pink**, or **Dark**, then click **Save and continue**.
+4. Reopen the macro or launcher if an open window still shows the previous theme.
+
 ## Report a problem
 
 Report macro issues on the [Dnydd Studios Discord](https://discord.com/invite/mUGHmQxHG8). Include the macro name, the steps that led to the problem, what happened, and a screenshot if it helps.
