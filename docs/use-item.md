@@ -7,7 +7,7 @@ Use Item opens or uses a pinned Pet Simulator 99 inventory item. The dashboard s
 1. [Download and extract the repository](../README.md#getting-started) and install AutoHotkey v2. Keep the `macros/ps99` folder together.
 2. In Roblox, pin the item you want to use. Maximize Roblox or switch to fullscreen with a **16:9** window.
 3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **Use Item**. Double-click the item row, then select the item from the list or enter its exact in-game name.
-4. Click **Start**. The macro pastes the full item name into Roblox Search. It verifies the item in **Pinned** and reuses that slot while the item is still there. For bundles, fruit, toys, flags, sprinklers, and key halves, it right-clicks and chooses the largest supported option within your batch limit. The default **100** setting also allows **Max**, **Use All** for toys, **Place Max** for flags and sprinklers, and **Combine All** for key halves when offered. **Combine All** ends the run after one click because unmatched halves can stay in the inventory.
+4. Click **Start**. The macro pastes the full item name into Roblox Search. It verifies the item in **Pinned** once, then uses that slot for left-clicks and right-clicks. It checks the slot's icon between clicks and scans for the item again after an inventory reopen or a manual refresh. For bundles, fruit, toys, flags, sprinklers, and key halves, it right-clicks and chooses the largest supported option within your batch limit. The default **100** setting also allows **Max**, **Use All** for toys, **Place Max** for flags and sprinklers, and **Combine All** for key halves when offered. **Combine All** ends the run after one click because unmatched halves can stay in the inventory.
 
 Use Item left-clicks other inventory items, including Charm Stones, Mini Chests, and tickets that can be used directly from inventory, one at a time. It also left-clicks when a batch item only offers **Open**. Set **Wait between single-item clicks (ms)** under **Settings → Use Item**. The default is `750 ms`, and the range is `250–15000 ms`.
 
@@ -20,7 +20,7 @@ Use Item left-clicks other inventory items, including Charm Stones, Mini Chests,
 
 - **Settings → Use Item** lets you adjust OCR timeouts, the maximum batch size, and whether to reopen the inventory automatically. **Wait after clicking a batch (ms)** defaults to 1,200 ms.
 - Press **F8** to start, pause, or resume and **F5** to close the macro.
-- If another window takes focus, Use Item waits 250 ms by default before bringing Roblox forward. Set the delay under **Settings → Shared → Timing → Wait before refocusing Roblox (ms)**. Returning to Roblox sooner skips the rest of the wait. Use Item clears the old item menu if it is still open, then rechecks the pinned item before continuing.
+- If another window takes focus, Use Item waits 250 ms by default before bringing Roblox forward. Set the delay under **Settings → Shared → Timing → Wait before refocusing Roblox (ms)**. Returning to Roblox sooner skips the rest of the wait. Use Item clears the old item menu if it is still open, then checks the saved slot before continuing.
 - If the macro pauses during voucher redemption, press **F8** to recheck the pending voucher. The log is saved to `macros/ps99/Workers/use-item/Logs/Use Item.tsv`.
 
 The presets cover regular inventory items and ticket entries from the [BIG Games Item Index](https://db.biggames.io/database/items).
