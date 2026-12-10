@@ -34,6 +34,8 @@
 
 The default shortcuts are **F8** to start, pause, or resume and **F5** to close the macro.
 
+If an older macro version changed the in-game fonts, close Roblox and reinstall it through your usual launcher to restore the default fonts.
+
 ## Settings
 
 Open any macro and click **Settings**. **Shared Macro Settings** holds preferences used by multiple macros. Open your macro’s section to adjust how it runs.
