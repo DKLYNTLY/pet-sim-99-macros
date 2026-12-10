@@ -6,7 +6,7 @@ Run **PS99 Macros.ahk** with AutoHotkey v2 and choose **Rank Quests**. Set your 
 
 ## Local setup
 
-On first launch, set your world and zone under **Game**, then configure the exact pet names and the number of pets required for each conversion. For example, if the machine shows **8 Pets to 1 Gold Pet**, enter **8**. Choose your potions, enchants, and hotkeys, review **Fallbacks**, and click **Save and continue**.
+On first launch, set your world and zone, then configure the exact pet names and the conversion slider clock position. Choose your potions, enchants, and hotkeys, review **Fallbacks**, and click **Save and continue**.
 
 The form opens before game input on first setup.
 Existing saved answers remain populated. Use Settings later to edit; saving restarts the macro.
@@ -100,11 +100,11 @@ Enter your levels under **Settings → Rank Quests and Masteries → Mastery Lev
 When the machine recipe cannot be read, the wiki recipe uses your saved mastery discounts. Keep **Use wiki potion and enchant recipes** enabled for that calculation. Manual recipe settings remain available.
 
 
-In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. The macro reads the machine recipe when visible and otherwise uses standard recipe counts by tier. Tier II to III takes 3 inputs, and Tier III to IV takes 4. If your machine differs, turn off **Use wiki potion and enchant recipes** in **General** and enter your counts in **Items**.
+In **Pets**, set the minimum remaining quest amount for gold and rainbow conversions. Potion and enchant upgrades use the visible recipe when it can be read and otherwise use their configured fallback. Tier II to III takes 3 inputs, and Tier III to IV takes 4. If your machine differs, turn off **Use wiki potion and enchant recipes** in **General** and enter your counts in **Items**.
 
 Only collection quests can try one tier higher of the same item before moving to another configured fallback. For example, Diamonds Potion II can fall back to Diamonds Potion III. Exclusions still apply.
 
-Both pet conversion defaults are 10. A readable machine recipe takes precedence, and saved pet counts remain the fallback for mastery discounts.
+Gold and Rainbow pet quests use the configured conversion slider clock position, then press the verified green OK button. The slider position determines the full batch size. The next quest read verifies that the conversion advanced the quest.
 
 Fruit mastery increases the queue from 20 to 30 at level 40, 50 at level 60, and 100 at level 90. Level 99 unlocks automatic fruit use in-game and raises the buff cap to 30. The macro stops on the game's queue-full popup.
 
