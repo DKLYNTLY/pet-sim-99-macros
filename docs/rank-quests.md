@@ -43,7 +43,7 @@ When an item or egg quest attempt fails, the macro normally waits 30 seconds bef
 
 ## Scheduling and rewards
 
-Set each quest's priority from 0 to 100 in **Settings → Rank Quests and Masteries → Quest Priorities**. Higher numbers run first among eligible quests. Each enabled quest type needs a unique priority. A priority of 0 skips scheduling that quest and can be shared by multiple quests. Passive progress in Roblox can continue during other work. Manual quests still require player input.
+Set each documented ranked quest's priority from 0 to 100 in **Settings → Rank Quests and Masteries → Quest Priorities**. Higher numbers run first among eligible quests. Each enabled quest type needs a unique priority. A priority of 0 skips scheduling that quest and can be shared by multiple quests. Passive progress in Roblox can continue during other work. Manual quests still require player input.
 
 Under **Shared Macro Settings → Advanced Timing**, **Wait between quest OCR reads** defaults to 500 ms and **Screen OCR timeout** defaults to 12000 ms. **Automatic recovery retries** defaults to 3, and **Wait after a recovery refresh** defaults to 1000 ms. Recovery rechecks the failed step before issuing input again. Operations with a pending result are verified before any further spend.
 If a verified inventory search finds no breakable item, Rank Quests shows **Waiting for supplies** and selects other eligible quests. The inventory recheck starts at five minutes, doubles after confirmed empty results, and caps at 20 minutes by default. A matching hotbar tooltip or a manual **Refresh** can clear the wait early.
@@ -58,7 +58,7 @@ Under **Egg Hatching**, enable egg quest automation and enter the exact **Egg na
 
 Regular and rarity egg quests use the nearby egg and verified maximum purchase button. For rarity quests, enter the egg name and optional teleport destination. These quests use the macro's charged and golden settings and check the quest tracker between purchases.
 
-The BIG Games Index lists ranks from Noob (Rank 1) through Herald (Rank 40), with two to four active goals depending on the rank. It lists some rank numbers under multiple names, including Hacker and Conqueror at Rank 18. [BIG Games Index rank progression](https://db.biggames.io/wiki/ranks)
+The priority list follows the goal pools in the BIG Games rank database. The December 10, 2026 review covered all 57 listed rank records and five potion tiers. [BIG Games rank goal pools](https://db.biggames.io/wiki/ranks)
 
 **Automatically claim available rank rewards** is off by default under **Settings → Rank Quests and Masteries → Quests**. When enabled, the macro verifies the green Claim All button and can claim available rewards before the rank fills. Claim-related OCR runs only when this setting is enabled.
 
