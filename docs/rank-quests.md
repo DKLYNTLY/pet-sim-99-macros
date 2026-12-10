@@ -92,7 +92,7 @@ The v2 distribution uses Dnydd's custom [All Rights Reserved license](../LICENSE
 
 ## Mastery and conversion settings
 
-Open **Masteries** in Roblox. In the macro, open **Settings → Mastery** and select **Scan Masteries**. Review the detected levels and save. You can also enter levels by hand. A level of **0** means unknown.
+Enter your levels under **Settings → Rank Quests and Masteries → Mastery Levels**. A level of **0** means unknown.
 
 When the machine recipe cannot be read, the wiki recipe uses your saved mastery discounts. Keep **Use wiki potion and enchant recipes** enabled for that calculation. Manual recipe settings remain available.
 
