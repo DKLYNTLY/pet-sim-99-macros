@@ -3,7 +3,7 @@
 <p align="center">Five Pet Simulator 99 macros in one Windows launcher.</p>
 
 <p align="center">
-  <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip"><strong>DOWNLOAD ZIP</strong></a>
+  <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest"><strong>DOWNLOAD ZIP</strong></a>
   &middot; <a href="#getting-started"><strong>GETTING STARTED</strong></a>
   &middot; <a href="https://discord.com/invite/mUGHmQxHG8"><strong>REPORT A PROBLEM ON DISCORD</strong></a>
 </p>
@@ -28,16 +28,19 @@
 ## Getting started
 
 1. Install [AutoHotkey v2](https://www.autohotkey.com/) on Windows.
-2. [Download the ZIP](https://github.com/DKLYNTLY/pet-sim-99-macros/archive/refs/heads/main.zip), choose **Extract All**, and keep the extracted folders together.
-3. Open Pet Simulator 99 and follow the setup for your macro above.
+2. Open the [latest release](https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest) and download the `pet-sim-99-macros` ZIP under **Assets**. Choose **Extract All** and keep the extracted folders together.
+3. Open Pet Simulator 99 in fullscreen and follow the setup for your macro above. Check its guide for any display settings it needs.
 4. Open [PS99 Macros.ahk](macros/ps99/PS99%20Macros.ahk) in the extracted `macros/ps99` folder. Choose your macro and click **Start** when ready.
 
-## Change appearance
+The default shortcuts are **F8** to start, pause, or resume and **F5** to close the macro.
 
-1. Open a macro and click **Settings**.
-2. Under **Shared**, select **Appearance**.
-3. Set **Theme** to **White**, **Pink**, or **Dark**, then click **Save and continue**.
-4. Reopen the macro or launcher if an open window still shows the previous theme.
+## Settings
+
+Open any macro and click **Settings**. **Shared Macro Settings** holds preferences used by multiple macros. Open your macro’s section to adjust how it runs.
+
+### Appearance
+
+Under **Shared Macro Settings**, select **Appearance**. Pick **White**, **Pink**, or **Dark** to change how the macro windows look. You can also choose whether the dashboard stays visible while you play. Click **Save and continue** when you're done. If an open window still shows the old theme, reopen it.
 
 ## Report a problem
 
