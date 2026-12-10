@@ -33,7 +33,7 @@ Exclusions match part of a name, case-insensitively, and apply to primary items 
 Empty exclusions disable those exclusions. Custom names are supported without a fixed catalog; non-upgradeable special items remain non-upgradeable.
 Set input-per-upgrade amounts and mastery options for your account. The macro does not scan gamepasses.
 
-Potion use verifies the hovered name and tier, rereads the selected Consume row before a multi-use click, and checks the quest tracker or quantity badge afterward. Tier IV yields after three single clicks or 45 seconds per inventory visit.
+Potion use verifies the hovered name and tier and picks the largest numbered Consume option within the remaining quest count. For 30 remaining, that is Consume 25 followed by Consume 5. The macro rereads the row before each batch and checks the quantity badge afterward. If it cannot verify a change, it returns to Rewards before using more. Tier IV yields after three single clicks or 45 seconds per inventory visit.
 This replaces the old single-white-pixel check. Badge changes indicate an inventory change, not an OCR count or proof of quest completion.
 The next quest scan checks progress. A verified drop in the remaining count clears a quest-action retry delay, including for potion use, egg hatching, and conversions. Unreadable names or unchanged badges are logged and deferred.
 Upgrade backups retain the original conversion selection routine after verifying the selected name.
