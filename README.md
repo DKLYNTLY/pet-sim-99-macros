@@ -22,6 +22,7 @@
 | **Rank Quests** | Works through rank quests and claims rewards. | [Rank Quests guide](docs/rank-quests.md) |
 | **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Boost Exchange, Fruit, and Eggs. | [Masteries guide](docs/masteries.md) |
 | **Use Item** | Opens, uses, or redeems the inventory item you pin. | [Use Item guide](docs/use-item.md) |
+| **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Pin both items in Roblox, stand in your farming area, set your items and timers under **Settings**, then press **F8**. |
 | **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Open the wheel in Roblox with tickets ready. Choose **Spinny Wheel** and click **Start**. Press **F8** to start, pause, or resume and **F5** to close the macro. |
 
 ## Getting started
