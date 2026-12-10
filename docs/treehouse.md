@@ -10,7 +10,7 @@ Treehouse v2 automates the Area 15 merchant in Pet Simulator 99. Dnydd Studios r
 2. In Roblox, go to **World 1 → Enchanted Forest (Area 15)**. Manually use **one Secret Key** to enter the Treehouse and claim any reward.
 3. Click **Home**. Once you return, leave your character and camera exactly where they are.
 4. Open **PS99 Macros.ahk** in `macros/ps99` and choose **Treehouse**. On the first launch, click **Yes** after completing setup. The macro remembers your confirmation.
-5. Open **Settings → Treehouse** to adjust the A taps for the door and entry, the S taps to the merchant, or preferred rewards. Treehouse uses the keys under **Shared Macro Settings → Hotkeys**. Set the merchant count to **0** to hold S until the merchant opens. **F8** starts, pauses, or resumes the run. **F5** closes the macro. **Mode** returns to the launcher at the next Home boundary.
+5. Open **Settings → Treehouse** to adjust the A taps for the door and entry, the S taps to the merchant, or preferred rewards. Treehouse uses the keys under **Shared Macro Settings → Hotkeys**. Set the merchant count to **0** to hold S until the merchant opens. **F8** starts, pauses, or resumes the run. **Ctrl+F8** refreshes, **Shift+F8** stops the run, and **F5** closes the macro. **Mode** returns to the launcher at the next Home boundary.
 
 The table shows each offer's rarity, recent average price per item, in-game count, and rank. The macro picks the highest RAP per item by default, then uses rarity and preferred rewards to break ties. Clear **Rank rewards by RAP before rarity** under **Settings → Treehouse → General** to rank by rarity first. **Refresh data** fetches current item data from the [BIG Games Index](https://db.biggames.io/database).
 

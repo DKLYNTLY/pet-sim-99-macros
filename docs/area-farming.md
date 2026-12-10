@@ -23,4 +23,4 @@ Enable **Automatically refill fruit in Area Farming** on the same page to use th
 
 The dashboard shows the selected items and the time until their next placement. If it asks you to pin an item, check the selected item and its pin in Roblox. If it cannot verify **Place Max**, it waits for the next scheduled attempt.
 
-The default hotkeys are **F8** to start, pause, or resume and **F5** to close. They can be changed under **Settings > Shared Macro Settings > Hotkeys**. Click **Stop** to end the run while leaving the dashboard open.
+The default hotkeys are **F8** to start, pause, or resume, **Ctrl+F8** to refresh, **Shift+F8** to stop the run, and **F5** to close. They can be changed under **Settings > Shared Macro Settings > Hotkeys**. Click **Stop** to end the run while leaving the dashboard open.

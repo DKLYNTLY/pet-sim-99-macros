@@ -11,7 +11,7 @@ On first launch, set your world and zone under **Game**, then configure the exac
 The form opens before game input on first setup.
 Existing saved answers remain populated. Use Settings later to edit; saving restarts the macro.
 Personal answers are stored in `macros/ps99/Settings.local.ini` alongside the other modes' settings. The file is excluded from Git.
-F8 starts, pauses, or resumes the run. F5 closes the macro. Number actions use top-row keyboard events:
+F8 starts, pauses, or resumes the run. **Ctrl+F8** refreshes the dashboard, **Shift+F8** stops the run, and **F5** closes the macro. Number actions use top-row keyboard events:
 Game hotkeys default to blank. With no Supercomputer key set, the macro opens it with the blue **Super Computer** button on the left side of the Roblox HUD. Bind a key in Settings if you prefer a hotbar shortcut.
 
 Under **Settings → Hotkeys**, you can also assign hotbar keys for Piñatas, Party Boxes, Lucky Blocks, TNT Crates, quest flags, and farming flags. Put the corresponding item in the matching Roblox slot. Leave an optional key blank to use the inventory.

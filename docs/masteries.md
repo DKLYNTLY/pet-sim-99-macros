@@ -4,7 +4,7 @@ Run **PS99 Macros.ahk** from `macros/ps99` with AutoHotkey v2 and choose **Maste
 
 On first launch, enter your current level (1–99) for each of the seven masteries and click **Save and continue**. Saved levels appear in the dashboard and carry over to future launches. Edit them under **Settings → Mastery**.
 
-Choose a mastery in the dropdown and click **Start**. The dashboard hides during the run so Roblox menus are fully visible. Press **F8** to start, pause, or resume. **F5** closes the macro. The dashboard’s **Stop** button ends the run. Use **Mode** from the dashboard to return to the chooser.
+Choose a mastery in the dropdown and click **Start**. The dashboard hides during the run so Roblox menus are fully visible. Press **F8** to start, pause, or resume. **Ctrl+F8** refreshes, **Shift+F8** stops the run, and **F5** closes the macro. The dashboard’s **Stop** button ends the run. Use **Mode** from the dashboard to return to the chooser.
 
 The macro uses the blue **Super Computer** button on the left side of the Roblox HUD by default. Leave **Supercomputer Key** blank in Settings to use the button, or set a key for a hotbar shortcut.
 
