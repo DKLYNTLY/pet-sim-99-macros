@@ -48,7 +48,7 @@ If a verified inventory search finds no breakable item, Rank Quests shows **Wait
 
 When Roblox says something is already in the area, the macro waits 45 seconds by default, then rescans Rewards and retries the same quest if it is still active. If Roblox loses focus while Rewards is opening, the macro retries opening it once by default. Both controls are under **Settings → Rank → Advanced Timing → Quest actions 1**.
 
-During passive farming, Rewards opens on the next scheduled scan. The interval defaults to 45 seconds and has a 30-second minimum, including when a quest cooldown is due. A recognized quest with an unreadable count stays on the dashboard with `?`, and other eligible quests can run while it waits for a readable count. When a Rewards row drops a count or potion tier, the macro also checks the matching quest on the HUD. Comets and coin jars are used one at a time, with a full Rewards scan after up to three uses. The macro stops the sequence early if the tracker can't confirm progress. Lucky blocks and piñatas also verify tracker progress between individual uses. After a confirmed stall on any of these quests, the macro retries once and verifies the result in Rewards. If the count stays unchanged, the quest is deferred for two minutes. After a failed deferred retry, every other eligible quest takes precedence until Rewards confirms progress or a replacement.
+During passive farming, Rewards opens on the next scheduled scan. The interval defaults to 45 seconds and has a 30-second minimum, including when a quest cooldown is due. An unreadable count (`?`), a failed scan, or a deferred quest action queues the same refresh as **Ctrl+F8** at the next safe checkpoint. Automatic refreshes use the minimum Rewards scan interval as a cooldown. If a count stays unreadable, other eligible quests can still run. When a Rewards row drops a count or potion tier, the macro also checks the matching quest on the HUD. Comets and coin jars are used one at a time, with a full Rewards scan after up to three uses. The macro stops the sequence early if the tracker can't confirm progress. Lucky blocks and piñatas also verify tracker progress between individual uses. After a confirmed stall on any of these quests, the macro retries once and verifies the result in Rewards. If the count stays unchanged, the quest is deferred for two minutes. After a failed deferred retry, every other eligible quest takes precedence until Rewards confirms progress or a replacement.
 
 Under **VIP**, enable **Use VIP for Diamond Breakables** to travel there for that quest. The option is off by default. Enter the exact VIP label shown in the teleport menu and on arrival. Set the return label under **Farming** if it differs from `Zone <number>`. The macro pauses for review if it cannot verify your return.
 
@@ -58,9 +58,7 @@ Regular and rarity egg quests use the nearby egg and verified maximum purchase b
 
 The BIG Games Index lists ranks from Noob (Rank 1) through Herald (Rank 40), with two to four active goals depending on the rank. It lists some rank numbers under multiple names, including Hacker and Conqueror at Rank 18. [BIG Games Index rank progression](https://db.biggames.io/wiki/ranks)
 
-Every scan reads the player's rank and earned/required stars from the game. Claim All becomes eligible when the live counter reaches its full requirement.
-Unreadable progress means no claim. Attempts for the same full rank are limited to once per minute.
-The old reward-grid clicking is disabled. OCR regions exclude the Earn 2x Stars banner.
+**Automatically claim available rank rewards** is off by default under **Settings → Rank Quests and Masteries → Quests**. When enabled, the macro verifies the green Claim All button and can claim available rewards before the rank fills. Claim-related OCR runs only when this setting is enabled.
 
 ## Fruit
 
