@@ -12,7 +12,7 @@ Treehouse v2 automates the Area 15 merchant in Pet Simulator 99. Dnydd Studios r
 4. Open **PS99 Macros.ahk** in `macros/ps99` and choose **Treehouse**. On the first launch, click **Yes** after completing setup. The macro remembers your confirmation.
 5. Open **Settings → Treehouse** to adjust the A taps for the door and entry, the S taps to the merchant, or preferred rewards. Treehouse uses the keys under **Shared Macro Settings → Hotkeys**. Set the merchant count to **0** to hold S until the merchant opens. **F8** starts, pauses, or resumes the run. **F5** closes the macro. **Mode** returns to the launcher at the next Home boundary.
 
-The table shows each offer's rarity, recent average price per item, in-game count, and rank. The macro picks the highest rarity and uses your preferred rewards to break ties. **Refresh data** fetches current item data from the [BIG Games Index](https://db.biggames.io/database).
+The table shows each offer's rarity, recent average price per item, in-game count, and rank. The macro picks the highest RAP per item by default, then uses rarity and preferred rewards to break ties. Clear **Rank rewards by RAP before rarity** under **Settings → Treehouse → General** to rank by rarity first. **Refresh data** fetches current item data from the [BIG Games Index](https://db.biggames.io/database).
 
 Treehouse reads its priority list from `macros/ps99/Workers/treehouse/priority.cfg` and writes logs and cached item data to `Logs/` and `Cache/` beside the worker. Preferred rewards set in Settings are saved in the suite's shared `Settings.local.ini`.
 
