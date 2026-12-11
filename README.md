@@ -50,4 +50,4 @@ Report macro issues on the [Dnydd Studios Discord](https://discord.com/invite/mU
 
 ## Credits and license
 
-Revived and maintained by **Dnydd Studios**. See [credits and licensing](CREDITS.md) and the [shared license](LICENSE).
+Revived and maintained by **Dnydd Studios**. See the [license](LICENSE).
