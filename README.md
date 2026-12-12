@@ -8,6 +8,8 @@
   &middot; <a href="https://discord.com/invite/mUGHmQxHG8"><strong>REPORT A PROBLEM ON DISCORD</strong></a>
 </p>
 
+<p align="center"><strong>Download:</strong> the ready-to-run Windows build is in the <a href="download">download folder</a> (<code>PS99 Macros.zip</code>).</p>
+
 <p align="center">If you enjoy the macros, you can support my work through Ko-fi.</p>
 
 <p align="center">
@@ -41,7 +43,7 @@ One key works on one PC at a time. To switch PCs, click **Move to this PC** in t
 
 ### Cancel or manage your subscription
 
-Click **Activate** → **Manage subscription**, or open the [customer portal](https://billing.stripe.com/p/login/test_fZu28ra7o2Ie7da7nSew800) and sign in with the email you paid with.
+Click **Activate** → **Manage subscription**, or open the [customer portal](https://billing.stripe.com/p/login/fZu28ra7o2Ie7da7nSew800) and sign in with the email you paid with.
 
 ### Refunds
 
