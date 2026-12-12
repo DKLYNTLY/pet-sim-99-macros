@@ -9,7 +9,7 @@
   • <a href="https://discord.com/invite/mUGHmQxHG8"><strong>DISCORD</strong></a>
 </p>
 
-<p align="center"><strong>Current version: 2026.12.12</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest">Release notes</a></p>
+<p align="center"><strong>Current version: 2026.12.12.2</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest">Release notes</a></p>
 
 > [!IMPORTANT]
 > Extract the ZIP before running **PS99 Macros.exe**. Don't run it from inside the ZIP.
