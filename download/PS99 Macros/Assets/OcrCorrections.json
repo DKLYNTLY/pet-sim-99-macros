@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "contexts": {
+    "inventory-item": {
+      "bundle 0 flags": "Bundle O' Flags",
+      "bundle 0 flags basic": "Bundle O' Flags Basic"
+    },
+    "potions-tab-header": {
+      "pöeiors d": "Potions",
+      "poeiöns": "Potions",
+      "poti8ns": "Potions"
+    },
+    "context-menu-action": {
+      "eate": "Eat",
+      "eau": "Eat",
+      "eåte": "Eat"
+    }
+  }
+}
