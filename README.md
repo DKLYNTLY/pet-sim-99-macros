@@ -53,7 +53,7 @@ Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming
 
 - **One PC at a time.** A key works on one PC. To use it on a new PC, open **Activate** there, enter the key and click **Move to this PC**. The old PC stops working.
 - **Internet needed.** Premium macros check the key about every 15 minutes. If your internet drops, they keep running for a while and stop after about an hour offline.
-- **Lost your key?** Click **Activate** > **Lost your key?** and enter the email you paid with.
+- **Lost your key?** Message us on [Discord](https://discord.com/invite/mUGHmQxHG8) with the email you paid with, and we'll send it to you.
 - **Cancel or change your card.** Click **Activate** > **Manage subscription**, or open the [customer portal](https://billing.stripe.com/p/login/fZu28ra7o2Ie7da7nSew800) and sign in with the email you paid with. After you cancel, premium keeps working until the end of the month you paid for.
 
 ### Refunds
@@ -65,6 +65,53 @@ All sales are final, so payments are non-refundable. Cancel anytime to stop futu
 - Buyers must be 18 or older, or have a parent or guardian's permission.
 - Dnydd Studios is not affiliated with Roblox or BIG Games.
 - The macros are provided as-is. Use them at your own risk.
+
+## Privacy
+
+Last updated: December 12, 2026. This explains what Dnydd Studios collects when you use the macros or buy a premium license.
+
+**What we collect**
+
+- **When you buy:** Stripe gives us your email address, a Stripe customer ID, your subscription ID and payment IDs. Your card details go only to Stripe; we never see or store them.
+- **Your license key:** stored encrypted, with a one-way hash so the server can check it.
+- **Your PC's ID:** when you activate, the app sends a SHA-256 hash of your Windows machine ID. We can't turn it back into the original ID. It's only used to keep each key on one PC.
+- **Usage records:** when the key was created, activated, last checked and moved, and changes like refunds, disputes or cancellations.
+- **IP addresses:** used only for short-lived rate limits (for example, too many wrong keys). They're deleted when the limit window ends, at most an hour.
+
+**What stays on your PC**
+
+Your settings (`Settings.local.ini`) and your saved license session (`license.dat`, protected by Windows) stay on your PC. The macros don't send screenshots, gameplay or anything you type. Some macros read public game data from BIG Games' websites.
+
+**Why we use it**
+
+To deliver and check your license, stop key sharing and fraud, handle refunds and disputes, and help you when you contact support.
+
+**Who we share it with**
+
+- **Stripe**, which processes payments and subscriptions.
+- **Cloudflare**, which hosts the license server and its database.
+
+We don't sell your data, show ads or use tracking. We only share it with these providers, or if the law requires it.
+
+**How we protect it**
+
+All traffic uses HTTPS. Keys are encrypted, PC IDs are hashed, the payment connection uses a restricted Stripe key, and only the owner of Dnydd Studios can see license records.
+
+**How long we keep it**
+
+While your license is active, and afterwards for as long as needed for refunds, disputes, taxes and fraud prevention.
+
+**Your choices**
+
+To see or delete your data, message us on [Discord](https://discord.com/invite/mUGHmQxHG8). Deleting it turns off any key linked to it.
+
+**Children**
+
+Purchases need a parent or guardian's payment method and permission. We don't knowingly collect more from children than what's needed to run a license.
+
+**Changes**
+
+If this policy changes, we'll update this section and its date.
 
 ## Settings
 
