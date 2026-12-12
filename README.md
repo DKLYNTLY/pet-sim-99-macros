@@ -19,6 +19,8 @@
 PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one launcher.
 Pick a macro, set it up once, and press **F8**.
 
+<a id="choose-your-macro"></a>
+
 | Macro | What it does | Plan | Guide |
 | --- | --- | --- | --- |
 | **Use Item** | Opens, uses, or redeems the inventory item you pin. | Free | [Use Item guide](docs/use-item.md) |
@@ -33,6 +35,8 @@ Pick a macro, set it up once, and press **F8**.
 - Change hotkeys and timings under **Settings**.
 
 ---
+
+<a id="getting-started"></a>
 
 <details>
 <summary><strong>Install and update</strong></summary>
