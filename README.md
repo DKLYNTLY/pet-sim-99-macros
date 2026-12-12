@@ -25,6 +25,36 @@
 | **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Pin both items in Roblox, stand in your farming area, set your items and timers under **Settings**, then press **F8**. [Area Farming guide](docs/area-farming.md) |
 | **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Open the wheel in Roblox with tickets ready. Choose **Spinny Wheel** and click **Start**. Press **F8** to start, pause, or resume and **F5** to close the macro. [Spinny Wheel guide](docs/spinny-wheel.md) |
 
+## Premium license
+
+**Free:** the launcher, Macro Supervisor, **Use Item** and **Spinny Wheel**.
+**Premium:** **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming**.
+
+**Price:** $4.99 a month, paid through Stripe. Cancel anytime.
+
+### Buy and activate
+
+1. Open **PS99 Macros** and click **Buy license**. Pay on the Stripe page; your key appears on the next page.
+2. Click **Activate** in **PS99 Macros**, paste the key and click **Activate**.
+
+One key works on one PC at a time. To switch PCs, click **Move to this PC** in the Activate window. Lost your key? Click **Activate** → **Lost your key?** and enter the email you paid with.
+
+### Cancel or manage your subscription
+
+Click **Activate** → **Manage subscription**, or open the [customer portal](https://billing.stripe.com/p/login/test_fZu28ra7o2Ie7da7nSew800) and sign in with the email you paid with.
+
+### Refunds
+
+All sales are final, so payments are non-refundable. Cancel anytime to stop future charges; you keep premium until the end of the paid month. Exception: if a payment was made without the cardholder's permission (for example, a child using a parent's card), message us on [Discord](https://discord.com/invite/mUGHmQxHG8) and we'll refund it and turn off the key.
+
+### Terms
+
+- Buyers must be 18 or older, or have a parent or guardian's permission.
+- Dnydd Studios is not affiliated with Roblox or BIG Games.
+- The macros are provided as-is. Use them at your own risk.
+
+**Support:** [Dnydd Studios Discord](https://discord.com/invite/mUGHmQxHG8). Payments are handled by Stripe; card details never reach Dnydd Studios.
+
 ## Getting started
 
 1. Install [AutoHotkey v2](https://www.autohotkey.com/) on Windows.
