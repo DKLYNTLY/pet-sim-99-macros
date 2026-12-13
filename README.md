@@ -27,7 +27,7 @@ Pick a macro, set it up once, and press **F8**.
 | **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
 | **Stay AFK** | Jumps every 10 minutes so Roblox doesn't kick you for being idle. | Free | [Stay AFK guide](docs/stay-afk.md) |
 | **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
-| **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Boost Exchange, Fruit, and Eggs. | Premium | [Masteries guide](docs/masteries.md) |
+| **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Masteries guide](docs/masteries.md) |
 | **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
 | **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Area Farming guide](docs/area-farming.md) |
 
