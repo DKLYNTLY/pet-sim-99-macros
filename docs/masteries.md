@@ -10,8 +10,8 @@ The macro uses the blue **Super Computer** button on the left side of the Roblox
 
 | Mastery | Setup | What the macro does |
 | --- | --- | --- |
-| Potions | Have diamonds available. | Searches each regular potion family and Shift-clicks every stack the game can upgrade, then presses **Ok**. It keeps going until no stack in the family can be upgraded, skipping stacks marked **Need**. |
-| Enchants | Have diamonds available. | Upgrades enchant stacks with the same workflow as Potions. |
+| Potions | Have diamonds available. | Starts at tier I. For each tier it searches every potion type separately (Coins Potion I, Damage Potion I, …), Shift-clicks the verified stack and presses **Ok**, then moves up a tier. It stops at the highest tier set under **Settings → Rank Quests and Masteries → Potions** (default VI). |
+| Enchants | Have diamonds available. | Same tier-by-tier workflow as Potions. The highest tier is under **Settings → Rank Quests and Masteries → Enchants** (default VI). |
 | Fuse | Use **Change Fuse name** to enter one exact pet name per line. Under **Settings → Rank Quests and Masteries → Pets**, choose any combination of **Normal**, **Golden**, and **Rainbow**, and optionally enable **Include Shiny** for the checked variants. | Starts with Rainbow only and Shiny excluded. The macro verifies the selected variants before Shift-clicking each stack. Stacks below the game's fusion minimum may remain. |
 | Pets | Select **Pets**, and enter one exact pet name beside the mastery dropdown. | Makes the maximum Gold batches for that name, then makes the maximum Rainbow batches from the eligible Gold pets of the same name. |
 | Fruit | Choose **Rainbow** (default) or **Shiny** beside the mastery dropdown. | Opens **Upgrade Fruits**. Rainbow Shift-clicks every fruit stack, then presses **Ok**. Shiny crafts one fruit variety at a time. |
