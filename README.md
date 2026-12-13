@@ -1,25 +1,95 @@
+<a id="top"></a>
+
 <h1 align="center">PET SIMULATOR 99 MACROS</h1>
 
 <p align="center"><strong>Your grind. On autopilot.</strong><br>
-<em>Six Pet Simulator 99 macros in one Windows app. No AutoHotkey install needed.</em></p>
+<em>Seven Pet Simulator 99 macros in one Windows app. No AutoHotkey install needed.</em></p>
 
 <p align="center">
   <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest/download/PS99-Macros.zip"><strong>DOWNLOAD</strong></a>
+  • <a href="https://www.youtube.com/watch?v=cRBbuuuhZEY"><strong>VIDEO GUIDE</strong></a>
   • <a href="#premium-license"><strong>PREMIUM</strong></a>
   • <a href="https://discord.com/invite/mUGHmQxHG8"><strong>DISCORD</strong></a>
 </p>
 
 <p align="center"><strong>Current version: 2026.12.13.2</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest">Release notes</a></p>
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=cRBbuuuhZEY">
+    <img src="https://img.youtube.com/vi/cRBbuuuhZEY/hqdefault.jpg" alt="Watch the PS99 Macros video on YouTube" width="560">
+  </a>
+  <br>
+  <em>Click to watch the video on YouTube.</em>
+</p>
+
 > [!IMPORTANT]
 > Extract the ZIP before running **PS99 Macros.exe**. Don't run it from inside the ZIP.
 
-## About PS99 Macros
+<p align="center">
+  <strong>Jump to:</strong>
+  <a href="#download">Download</a> ·
+  <a href="#getting-started">Setup</a> ·
+  <a href="#choose-your-macro">Macros</a> ·
+  <a href="#premium-license">Premium</a> ·
+  <a href="#is-it-safe">Is it safe?</a> ·
+  <a href="#help">Help and FAQ</a> ·
+  <a href="#discord">Discord</a> ·
+  <a href="#terms">Terms</a>
+</p>
 
-PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one launcher.
-Pick a macro, set it up once, and press **F8**.
+---
+
+## Download
+
+1. [Download PS99-Macros.zip](https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest/download/PS99-Macros.zip) (always the latest version).
+2. Right-click the ZIP, choose **Extract All**, and keep the extracted folder together.
+3. Open **PS99 Macros.exe**.
+
+Only download from this page. Copies posted anywhere else are not from Dnydd Studios. See [Is it safe?](#is-it-safe) if Windows or your antivirus warns you.
+
+<sub>[Back to top](#top)</sub>
+
+---
+
+<a id="getting-started"></a>
+
+## Setup
+
+### First installation
+
+1. [Download](#download) and extract the ZIP.
+2. Open Pet Simulator 99 in fullscreen and follow the [guide](#choose-your-macro) for your macro.
+3. Open **PS99 Macros.exe**, choose your macro and click **Start**.
+
+### Update an existing installation
+
+1. Close every macro.
+2. Download the latest ZIP and extract it.
+3. Copy **Settings.local.ini** from your old folder into the new one to keep your settings, then delete the old folder.
+
+*Your premium license stays active after updating. You don't need to activate again on the same PC.*
+
+### Hotkeys
+
+- **F8** starts, pauses, or resumes.
+- **F5** closes the macro.
+- Change them under **Settings > Shared Macro Settings > Hotkeys**.
+
+### Settings and themes
+
+Open any macro and click **Settings**. **Shared Macro Settings** holds preferences used by multiple macros. Open your macro's section to adjust how it runs.
+
+Under **Shared Macro Settings > Appearance**, pick **White**, **Pink**, or **Dark**, and choose whether the dashboard stays visible while you play. Click **Save and continue** when you're done. If an open window still shows the old theme, reopen it.
+
+<sub>[Back to top](#top)</sub>
+
+---
 
 <a id="choose-your-macro"></a>
+
+## Macros
+
+PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one launcher. Pick a macro, set it up once, and press **F8**.
 
 | Macro | What it does | Plan | Guide |
 | --- | --- | --- | --- |
@@ -35,46 +105,13 @@ Pick a macro, set it up once, and press **F8**.
 - White, Pink, and Dark themes.
 - Change hotkeys and timings under **Settings**.
 
----
-
-<a id="getting-started"></a>
-
-<details>
-<summary><strong>Install and update</strong></summary>
-
-### First installation
-
-1. [Download PS99-Macros.zip](https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest/download/PS99-Macros.zip) from the latest release.
-2. Right-click the ZIP, choose **Extract All**, and keep the extracted folder together.
-3. Open Pet Simulator 99 in fullscreen and follow the guide for your macro.
-4. Open **PS99 Macros.exe**, choose your macro and click **Start**.
-
----
-
-### Update an existing installation
-
-1. Close every macro.
-2. Download the latest ZIP and extract it.
-3. Copy **Settings.local.ini** from your old folder into the new one to keep your settings, then delete the old folder.
-
-*Your premium license stays active after updating. You don't need to activate again on the same PC.*
-
----
-
-### Hotkeys
-
-- **F8** starts, pauses, or resumes.
-- **F5** closes the macro.
-- Change them under **Settings > Shared Macro Settings > Hotkeys**.
-
-</details>
+<sub>[Back to top](#top)</sub>
 
 ---
 
 <a id="premium-license"></a>
 
-<details>
-<summary><strong>Premium license</strong></summary>
+## Premium
 
 Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming** for **$4.99 a month**. Cancel anytime.
 
@@ -84,15 +121,11 @@ Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming
 2. Pay on the secure Stripe page. Card details go to Stripe and never reach Dnydd Studios.
 3. Your key appears on the page right after payment. It looks like `PS99-XXXXX-XXXXX-XXXXX-XXXXX`. Copy it somewhere safe.
 
----
-
 ### Activate it
 
 1. In **PS99 Macros.exe**, click **Activate**.
 2. Click **Paste** (or paste the key yourself) and click **Activate**.
 3. When it says **License active**, the premium macros open as normal.
-
----
 
 ### Good to know
 
@@ -101,83 +134,105 @@ Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming
 - **Lost your key?** Message us on [Discord](https://discord.com/invite/mUGHmQxHG8) with the email you paid with.
 - **Cancel or change your card.** Click **Activate** > **Manage subscription**, or open the [customer portal](https://billing.stripe.com/p/login/fZu28ra7o2Ie7da7nSew800). After you cancel, premium keeps working until the end of the month you paid for.
 
-</details>
+<sub>[Back to top](#top)</sub>
 
 ---
 
-<details>
-<summary><strong>Settings</strong></summary>
+## Is it safe?
 
-Open any macro and click **Settings**. **Shared Macro Settings** holds preferences used by multiple macros. Open your macro's section to adjust how it runs.
+**PS99 Macros.exe** is built from AutoHotkey v2 scripts, so you don't have to install AutoHotkey yourself. Like any macro tool, it presses keys and clicks the mouse for you, which is why some antivirus programs and Windows warn about it.
 
-### Appearance
+What the app does:
 
-Under **Shared Macro Settings**, select **Appearance**. Pick **White**, **Pink**, or **Dark** to change how the macro windows look. You can also choose whether the dashboard stays visible while you play. Click **Save and continue** when you're done. If an open window still shows the old theme, reopen it.
-
-</details>
-
----
-
-<details>
-<summary><strong>Common issues and bug reports</strong></summary>
+- Looks at the Roblox window and presses keys and clicks, the same way you would.
+- Never asks for your Roblox password or account details.
+- Doesn't send screenshots, gameplay or anything you type. Premium macros only contact the license server to check your key. See the [Privacy Policy](docs/privacy.md).
 
 ### "Windows protected your PC"
 
-The app is new and not yet known to Windows SmartScreen. Click **More info** > **Run anyway**.
-
----
+The app is new, so Windows SmartScreen doesn't know it yet. Click **More info** > **Run anyway**.
 
 ### Antivirus blocks or deletes a file
 
-Macro tools that press keys for you are sometimes flagged by mistake. Restore the file and allow the extracted folder in your antivirus, or ask on Discord if you're unsure.
+Tools that press keys for you are often flagged by mistake (a false positive). Restore the file and allow the extracted folder in your antivirus.
+
+### Want to check for yourself?
+
+- Only download from the [Download](#download) link on this page.
+- Upload the ZIP to [VirusTotal](https://www.virustotal.com) to scan it with many antivirus engines at once. A few warnings that name AutoHotkey or a "generic" detection are normal for macro tools.
+- Still unsure? Ask on [Discord](https://discord.com/invite/mUGHmQxHG8) before running it.
+
+<sub>[Back to top](#top)</sub>
 
 ---
 
-### "Couldn't reach the license server"
+<a id="help"></a>
+
+## Help and FAQ
+
+<details>
+<summary><strong>"Couldn't reach the license server"</strong></summary>
 
 Check your internet, then click **Activate** again. A firewall or VPN can also block the connection.
 
----
+</details>
 
-### "This key is activated on another PC"
+<details>
+<summary><strong>"This key is activated on another PC"</strong></summary>
 
 Click **Move to this PC**.
 
----
+</details>
 
-### A macro clicks in the wrong places
+<details>
+<summary><strong>A macro clicks in the wrong places</strong></summary>
 
-Make sure Roblox is fullscreen and check the display settings in that macro's guide.
+Make sure Roblox is fullscreen and check the display settings in that macro's [guide](#choose-your-macro).
 
----
+</details>
 
-### In-game fonts look different
+<details>
+<summary><strong>In-game fonts look different</strong></summary>
 
 If an older macro version changed the in-game fonts, close Roblox and reinstall it through your usual launcher to restore the default fonts.
 
----
+</details>
+
+<details>
+<summary><strong>Windows or my antivirus warns about the app</strong></summary>
+
+See [Is it safe?](#is-it-safe).
+
+</details>
 
 ### Report a bug
 
 Join [Discord](https://discord.com/invite/mUGHmQxHG8) and explain what happened and how to repeat it. Include the macro name, the steps that led to the problem, and a screenshot if it helps.
 
-</details>
+<sub>[Back to top](#top)</sub>
+
+---
+
+## Discord
+
+Join the [Dnydd Studios Discord](https://discord.com/invite/mUGHmQxHG8) for help, bug reports, update news and lost license keys.
+
+<sub>[Back to top](#top)</sub>
 
 ---
 
 <a id="terms"></a><a id="refunds"></a><a id="privacy"></a>
 
-<details>
-<summary><strong>Terms, refunds, and privacy</strong></summary>
+## Terms, refunds, and privacy
 
 - **Refunds:** all sales are final, so payments are non-refundable. Cancel anytime to stop future charges. If a payment was made without the cardholder's permission, message us on [Discord](https://discord.com/invite/mUGHmQxHG8) and we'll refund it and turn off the key.
 - **Who can buy:** 18 or older, or with a parent or guardian's permission.
 - **Privacy:** we store your email, an encrypted license key and a hashed PC ID to run your license. We don't sell data, show ads or track you.
-- Dnydd Studios is not affiliated with Roblox or BIG Games. The macros are provided as-is.
+- Dnydd Studios is not affiliated with Roblox or BIG Games. The macros are provided as-is and used at your own risk.
 
 Read the full [Terms of Service](docs/terms.md) and [Privacy Policy](docs/privacy.md).
 
-</details>
+<sub>[Back to top](#top)</sub>
 
 ---
 
