@@ -27,15 +27,39 @@
 
 <p align="center">
   <strong>Jump to:</strong>
+  <a href="#choose-your-macro">Macros</a> ·
   <a href="#download">Download</a> ·
   <a href="#getting-started">Setup</a> ·
-  <a href="#choose-your-macro">Macros</a> ·
   <a href="#premium-license">Premium</a> ·
   <a href="#is-it-safe">Is it safe?</a> ·
   <a href="#help">Help and FAQ</a> ·
   <a href="#discord">Discord</a> ·
   <a href="#terms">Terms</a>
 </p>
+
+---
+
+<a id="choose-your-macro"></a>
+
+## Macros
+
+PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one launcher. Pick a macro, set it up once, and press **F8**.
+
+| Macro | What it does | Plan | Guide |
+| --- | --- | --- | --- |
+| **Use Item** | Opens, uses, or redeems the inventory item you pin. | Free | [Use Item guide](docs/use-item.md) |
+| **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
+| **Stay AFK** | Jumps every 10 minutes so Roblox doesn't kick you for being idle. | Free | [Stay AFK guide](docs/stay-afk.md) |
+| **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
+| **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Masteries guide](docs/masteries.md) |
+| **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
+| **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Area Farming guide](docs/area-farming.md) |
+
+- The launcher and **Macro Supervisor** are free.
+- White, Pink, and Dark themes.
+- Change hotkeys and timings under **Settings**.
+
+<sub>[Back to top](#top)</sub>
 
 ---
 
@@ -80,30 +104,6 @@ Only download from this page. Copies posted anywhere else are not from Dnydd Stu
 Open any macro and click **Settings**. **Shared Macro Settings** holds preferences used by multiple macros. Open your macro's section to adjust how it runs.
 
 Under **Shared Macro Settings > Appearance**, pick **White**, **Pink**, or **Dark**, and choose whether the dashboard stays visible while you play. Click **Save and continue** when you're done. If an open window still shows the old theme, reopen it.
-
-<sub>[Back to top](#top)</sub>
-
----
-
-<a id="choose-your-macro"></a>
-
-## Macros
-
-PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one launcher. Pick a macro, set it up once, and press **F8**.
-
-| Macro | What it does | Plan | Guide |
-| --- | --- | --- | --- |
-| **Use Item** | Opens, uses, or redeems the inventory item you pin. | Free | [Use Item guide](docs/use-item.md) |
-| **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
-| **Stay AFK** | Jumps every 10 minutes so Roblox doesn't kick you for being idle. | Free | [Stay AFK guide](docs/stay-afk.md) |
-| **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
-| **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Masteries guide](docs/masteries.md) |
-| **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
-| **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Area Farming guide](docs/area-farming.md) |
-
-- The launcher and **Macro Supervisor** are free.
-- White, Pink, and Dark themes.
-- Change hotkeys and timings under **Settings**.
 
 <sub>[Back to top](#top)</sub>
 
