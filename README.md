@@ -131,6 +131,7 @@ Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming
 
 - **One PC at a time.** To use your key on a new PC, open **Activate** there, enter the key and click **Move to this PC**. The old PC stops working.
 - **Internet needed.** Premium macros check the key about every 15 minutes. If your internet drops, they keep running for a while and stop after about an hour offline.
+- **Premium role on Discord.** Join [Discord](https://discord.com/invite/mUGHmQxHG8), type **/verify** in main-chat and paste your key to get the Premium role.
 - **Lost your key?** Message us on [Discord](https://discord.com/invite/mUGHmQxHG8) with the email you paid with.
 - **Cancel or change your card.** Click **Activate** > **Manage subscription**, or open the [customer portal](https://billing.stripe.com/p/login/fZu28ra7o2Ie7da7nSew800). After you cancel, premium keeps working until the end of the month you paid for.
 
@@ -207,7 +208,7 @@ See [Is it safe?](#is-it-safe).
 
 ### Report a bug
 
-Join [Discord](https://discord.com/invite/mUGHmQxHG8) and explain what happened and how to repeat it. Include the macro name, the steps that led to the problem, and a screenshot if it helps.
+Join [Discord](https://discord.com/invite/mUGHmQxHG8) and make a post in **#ps99-reports** (under **Support Center**). Fill in the template: the macro name, what happened, the steps that led to it, and a screenshot if it helps. Check **#ps99-faq** first; your problem may already have a fix.
 
 <sub>[Back to top](#top)</sub>
 
