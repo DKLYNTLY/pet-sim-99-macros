@@ -49,7 +49,7 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 | --- | --- | --- | --- |
 | **Use Item** | Opens, uses, or redeems the inventory item you pin. | Free | [Use Item guide](docs/use-item.md) |
 | **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
-| **Stay AFK** | Jumps every 10 minutes so Roblox doesn't kick you for being idle. | Free | [Stay AFK guide](docs/stay-afk.md) |
+| **Stay AFK** | Jumps 3 times every 10 minutes so Roblox doesn't kick you for being idle. | Free | [Stay AFK guide](docs/stay-afk.md) |
 | **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
 | **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Masteries guide](docs/masteries.md) |
 | **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
