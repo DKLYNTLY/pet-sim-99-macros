@@ -12,7 +12,7 @@
   • <a href="https://discord.com/invite/mUGHmQxHG8"><strong>DISCORD</strong></a>
 </p>
 
-<p align="center"><strong>Current version: 2026.12.14.2</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest">Release notes</a></p>
+<p align="center"><strong>Current version: 2026.12.16</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest">Release notes</a></p>
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=cRBbuuuhZEY">
@@ -55,7 +55,8 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 | **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
 | **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Area Farming guide](docs/area-farming.md) |
 
-- The launcher and **Macro Supervisor** are free.
+- The launcher is free.
+- If a macro stops because of an error, it waits a few seconds and presses Start again by itself. Turn this off under **Settings > Shared Macro Settings > Auto Restart**.
 - White, Pink, and Dark themes.
 - Change hotkeys and timings under **Settings**.
 
@@ -113,11 +114,11 @@ Under **Shared Macro Settings > Appearance**, pick **White**, **Pink**, or **Dar
 
 ## Premium
 
-Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming** for **$4.99 a month**. Cancel anytime.
+Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
 
 ### Buy a key
 
-1. Open **PS99 Macros.exe** and click **Buy license**, or use the [buy link](https://buy.stripe.com/fZu28ra7o2Ie7da7nSew800).
+1. Open **PS99 Macros.exe** and click **Buy license**, or use the [buy page](https://ps99-license.dnyddstudios.workers.dev/buy) and pick monthly or lifetime.
 2. Pay on the secure Stripe page. Card details go to Stripe and never reach Dnydd Studios.
 3. Your key appears on the page right after payment. It looks like `PS99-XXXXX-XXXXX-XXXXX-XXXXX`. Copy it somewhere safe.
 

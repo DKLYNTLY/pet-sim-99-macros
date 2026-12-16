@@ -1,7 +1,7 @@
 # Terms of Service
 
 **Dnydd Studios | Pet Simulator 99 Macros**
-Last updated: December 12, 2026
+Last updated: December 16, 2026
 
 By downloading PS99 Macros or buying a premium license, you agree to these terms.
 
@@ -12,6 +12,7 @@ You must be 18 or older, or have a parent or guardian's permission and payment m
 ## The premium license
 
 - Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming** for **$4.99 a month**, billed by Stripe until you cancel.
+- Or get a **lifetime license** for **$14.99** once, with no renewal. The same key, one-PC and refund rules apply.
 - One key works on **one PC at a time**. You can move it to another PC with **Move to this PC**. Don't share, resell or publish your key; shared keys can be turned off.
 - Premium macros need an internet connection to check the key.
 - We may change features or prices. Price changes apply from your next billing period, and we'll announce them in advance.
