@@ -4,9 +4,9 @@ Auto Items opens or uses a pinned Pet Simulator 99 inventory item. The dashboard
 
 ## Getting started
 
-1. [Download and extract the repository](../README.md#getting-started) and install AutoHotkey v2. Keep the `macros/ps99` folder together.
+1. [Download and extract PS99-Macros.zip](../README.md#download). Keep the extracted folder together. You don't need to install AutoHotkey.
 2. In Roblox, pin the item you want to use. Maximize Roblox or switch to fullscreen with a **16:9** window.
-3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **Auto Items**. Double-click the item row, then select the item from the list or enter its exact in-game name.
+3. Open **PS99 Macros.exe** and choose **Auto Items**. Double-click the item row, then select the item from the list or enter its exact in-game name.
 4. Click **Start**. The macro pastes the full item name into Roblox Search. It verifies the item in **Pinned** once, then uses that slot for left-clicks and right-clicks. It checks the slot's icon between clicks and scans for the item again after an inventory reopen or a manual refresh. For bundles, fruit, toys, flags, sprinklers, and key halves, it right-clicks and chooses the largest supported option within your batch limit. The default **100** setting also allows **Max**, **Use All** for toys, **Place Max** for flags and sprinklers, and **Combine All** for key halves when offered. **Combine All** ends the run after one click because unmatched halves can stay in the inventory.
 
 Auto Items left-clicks other inventory items, including Charm Stones, Mini Chests, and tickets that can be used directly from inventory, one at a time. It also left-clicks when a batch item only offers **Open**. Set **Wait between single-item clicks (ms)** under **Settings → Auto Items**. The default is `750 ms`, and the range is `250–15000 ms`.

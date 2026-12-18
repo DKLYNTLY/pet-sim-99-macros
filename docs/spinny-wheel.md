@@ -4,9 +4,9 @@ Spinny Wheel uses tickets at an open wheel in Pet Simulator 99 and acknowledges 
 
 ## Getting started
 
-1. Follow the [download and AutoHotkey v2 setup instructions](../README.md#getting-started).
+1. [Download and extract PS99-Macros.zip](../README.md#download). You don't need to install AutoHotkey.
 2. In Roblox, open the Spinny Wheel you want to use and make sure you have tickets for that wheel.
-3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **Spinny Wheel**.
+3. Open **PS99 Macros.exe** and choose **Spinny Wheel**.
 4. Click **Start** or press **F8** with the wheel open. The macro verifies the wheel controls, clicks **Spin**, waits for the configured delay, clicks **X**, then waits for the reward.
 
 ## Settings and controls

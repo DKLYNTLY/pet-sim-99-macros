@@ -1,6 +1,6 @@
 # Mastery
 
-Run **PS99 Macros.ahk** from `macros/ps99` with AutoHotkey v2 and choose **Mastery**. Use Roblox at **1920 × 1080** and **100% display scaling**. Keep Roblox focused during a run and use one macro at a time.
+Open **PS99 Macros.exe** and choose **Mastery**. Use Roblox at **1920 × 1080** and **100% display scaling**. Keep Roblox focused during a run and use one macro at a time.
 
 On first launch, enter your current level (1–99) for each of the six masteries and click **Save and continue**. Saved levels appear in the dashboard and carry over to future launches. Edit them under **Settings → Mastery → Levels**.
 

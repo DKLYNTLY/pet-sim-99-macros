@@ -4,9 +4,9 @@ AFK makes your character jump on a timer so Roblox doesn't disconnect you for be
 
 ## Getting started
 
-1. Follow the [download and AutoHotkey v2 setup instructions](../README.md#getting-started).
+1. [Download and extract PS99-Macros.zip](../README.md#download). You don't need to install AutoHotkey.
 2. Open Pet Simulator 99 in Roblox.
-3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **AFK**.
+3. Open **PS99 Macros.exe** and choose **AFK**.
 4. Click **Start** or press **F8**. The macro brings Roblox to the front (in fullscreen), jumps right away, then jumps again after every wait. Before each jump it checks that Roblox is the active window and refocuses it if needed, so keys never go to another app. Roblox stays focused afterwards.
 
 ## Settings and controls

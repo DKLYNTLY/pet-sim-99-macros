@@ -23,6 +23,7 @@
 </p>
 
 > [!IMPORTANT]
+> **Windows 10 or 11 PC only.** It doesn't work on Mac, Chromebook, phone, tablet or console.
 > Extract the ZIP before running **PS99 Macros.exe**. Don't run it from inside the ZIP.
 
 <p align="center">
@@ -65,6 +66,8 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 ---
 
 ## Download
+
+**Needs:** a Windows 10 or 11 PC with Roblox installed from roblox.com. It doesn't work on Mac, Chromebook, phone, tablet or console, and you don't need to install AutoHotkey.
 
 1. [Download PS99-Macros.zip](https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest/download/PS99-Macros.zip) (always the latest version).
 2. Right-click the ZIP, choose **Extract All**, and keep the extracted folder together.
@@ -171,6 +174,13 @@ Tools that press keys for you are often flagged by mistake (a false positive). R
 <a id="help"></a>
 
 ## Help and FAQ
+
+<details>
+<summary><strong>Does it work on Mac, Chromebook or mobile?</strong></summary>
+
+No. PS99 Macros is a Windows app, so it only runs on a Windows 10 or 11 PC. Don't buy Premium for a Mac, Chromebook, phone or tablet.
+
+</details>
 
 <details>
 <summary><strong>"Couldn't reach the license server"</strong></summary>

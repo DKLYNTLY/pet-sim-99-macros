@@ -4,9 +4,9 @@ Zone Farming places pinned flags and sprinklers on separate timers in the area w
 
 ## Getting started
 
-1. Follow the [download and AutoHotkey v2 setup instructions](../README.md#getting-started).
+1. [Download and extract PS99-Macros.zip](../README.md#download). You don't need to install AutoHotkey.
 2. In Pet Simulator 99, go to the area you want to farm. Pin the flag and sprinkler you plan to use in the Roblox **Items** tab.
-3. Run [PS99 Macros.ahk](../macros/ps99/PS99%20Macros.ahk) and choose **Zone Farming**.
+3. Open **PS99 Macros.exe** and choose **Zone Farming**.
 4. Open **Settings > Zone Farming > General**. Select the same flag and sprinkler you pinned, set their intervals, then select **Save and continue**.
 5. Click **Start** or press **F8**. The macro checks each pinned item for **Place Max** when its timer is due.
 
