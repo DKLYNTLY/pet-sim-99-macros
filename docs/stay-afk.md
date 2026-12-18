@@ -13,7 +13,7 @@ Stay AFK makes your character jump on a timer so Roblox doesn't disconnect you f
 
 - **Settings > Stay AFK > General > Time between jumps (ms)** defaults to **600,000 ms** (10 minutes). Roblox disconnects idle players after about 20 minutes, so keep it below **1,200,000 ms**.
 - **Settings > Stay AFK > General > Switch Roblox to fullscreen** is on by default. Untick it to keep Roblox windowed or minimized: before each round of jumps the macro restores and focuses Roblox for a moment, jumps, minimizes it again if it was minimized, and switches back to the window you were using.
-- **Settings > Stay AFK > General > Also jump in macros that stand still** is on by default. Egg hatching in Rank Quests and Rank Quests (Simple), and Area Farming, then jump on the same timer while they wait in place, so you don't need to run Stay AFK beside them. Masteries **Eggs** always jumps.
+- Macros that stand still jump on their own, so you don't need Stay AFK beside them. Each has its own settings: **Settings > Rank Quests and Masteries > Idle Jumps** (egg hatching and Masteries **Eggs**) and **Settings > Area Farming > Idle Jumps**. Changing Stay AFK doesn't change them.
 - **Settings > Stay AFK > General > Jumps each time** defaults to **3**. The wait between those jumps is under **Advanced Timing > Stay AFK > Jump**.
 - The dashboard shows the countdown to the next jump and the time of the last one. To see how many jumps it has made, enable **Settings > Shared Macro Settings > Appearance > Show macro dashboard stats**.
 - While it runs, **Refresh** does a round of jumps straight away and restarts the countdown. Pausing holds the countdown until you resume.

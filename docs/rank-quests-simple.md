@@ -39,7 +39,7 @@ These are existing timings under **Settings → Rank Quests → Advanced Timing*
 | Rewards was read many times (853 scans for 92 quests on Dec 11) | One scan per batch. Coin jars, comets, piñatas and lucky blocks are used back to back, with no HUD reads or Rewards scans between items. |
 | Quest items running out | Inventory finds nothing → "Out of X" cooldown on that quest only. There is no separate supply tracker. |
 | Golden and Rainbow pets stuck | No reading before the conversion and no pending file. The macro opens the machine, searches the pet, sets the slider and presses OK, then closes the machine. The next scan checks progress. |
-| Egg hatching stopping for review | The egg name check is tried first. If it fails, any Auto Hatch dialog with a green third Buy button is accepted. While Auto Hatch runs, the macro jumps on the Stay AFK timer so Roblox does not disconnect you. The macro **always walks the S taps back**, even after a failure, and pauses only if Auto Hatch is still running after it returns. |
+| Egg hatching stopping for review | The egg name check is tried first. If it fails, any Auto Hatch dialog with a green third Buy button is accepted. While Auto Hatch runs, the macro jumps on the timer under **Settings > Rank Quests and Masteries > Idle Jumps** so Roblox does not disconnect you. The macro **always walks the S taps back**, even after a failure, and pauses only if Auto Hatch is still running after it returns. |
 | Overlapping retry systems | Seven mechanisms are replaced by the one cooldown table. |
 
 ## Quest coverage

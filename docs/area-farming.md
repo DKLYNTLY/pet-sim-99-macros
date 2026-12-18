@@ -21,7 +21,7 @@ Area Farming places pinned flags and sprinklers on separate timers in the area w
 
 Enable **Automatically refill fruit in Area Farming** on the same page to use the fruit selections and refill interval under **Rank Quests and Masteries > Fruit**.
 
-While it waits between placements, Area Farming jumps on the Stay AFK timer so Roblox doesn't disconnect you for being idle. Change the timer or turn it off under **Settings > Stay AFK > General**.
+While it waits between placements, Area Farming jumps so Roblox doesn't disconnect you for being idle (3 jumps every 10 minutes by default). Change the wait and count, or turn it off, under **Settings > Area Farming > Idle Jumps**.
 
 The dashboard shows the selected items and the time until their next placement. If it asks you to pin an item, check the selected item and its pin in Roblox. If it cannot verify **Place Max**, it waits for the next scheduled attempt.
 
