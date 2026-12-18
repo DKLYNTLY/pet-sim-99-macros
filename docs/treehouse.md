@@ -14,7 +14,7 @@ Treehouse v2 automates the Area 15 merchant in Pet Simulator 99. Dnydd Studios r
 
 The table shows each offer's rarity, recent average price per item, in-game count, and rank. Reward RAP comes from the official BIG Games API. Treehouse uses a saved official price snapshot when the API is unavailable. A reward without an official price shows a dash and contributes nothing to the RAP total. The macro checks **Preferred rewards** first, starting at priority 1. Edit the numbers to reorder rewards. New lines without numbers go last. Under **Settings → Treehouse → General → After preferred rewards**, choose **RAP first** or **Rarity first**. The other measure breaks ties. **Refresh data** fetches current item data from the [BIG Games Index](https://db.biggames.io/database).
 
-Treehouse reads its priority list from `macros/ps99/Workers/treehouse/priority.cfg` and writes logs and cached item data to `Logs/` and `Cache/` beside the worker. Preferred rewards set in Settings are saved in the suite's shared `Settings.local.ini`.
+Treehouse reads its priority list from `macros/ps99/Workers/Premium/treehouse/priority.cfg` and keeps cached item data in `Cache/` beside it. Its logs are in `Logs/treehouse`. Preferred rewards set in Settings are saved in the suite's shared `Settings.local.ini`.
 
 ## Credits
 

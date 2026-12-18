@@ -47,13 +47,13 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 
 | Macro | What it does | Plan | Guide |
 | --- | --- | --- | --- |
-| **Use Item** | Opens, uses, or redeems the inventory item you pin. | Free | [Use Item guide](docs/use-item.md) |
+| **AFK** | Jumps 3 times every 10 minutes so Roblox doesn't kick you for being idle. | Free | [AFK guide](docs/afk.md) |
+| **Auto Items** | Opens, uses, or redeems the inventory item you pin. | Free | [Auto Items guide](docs/auto-items.md) |
 | **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
-| **Stay AFK** | Jumps 3 times every 10 minutes so Roblox doesn't kick you for being idle. | Free | [Stay AFK guide](docs/stay-afk.md) |
 | **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
-| **Masteries** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Masteries guide](docs/masteries.md) |
+| **Mastery** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Mastery guide](docs/mastery.md) |
 | **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
-| **Area Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Area Farming guide](docs/area-farming.md) |
+| **Zone Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Zone Farming guide](docs/zone-farming.md) |
 
 - The launcher is free.
 - If a macro stops because of an error, it waits a few seconds and presses Start again by itself. Turn this off under **Settings > Shared Macro Settings > Auto Restart**.
@@ -114,7 +114,7 @@ Under **Shared Macro Settings > Appearance**, pick **White**, **Pink**, or **Dar
 
 ## Premium
 
-Premium unlocks **Rank Quests**, **Masteries**, **Treehouse** and **Area Farming** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
+Premium unlocks **Rank Quests**, **Mastery**, **Treehouse** and **Zone Farming** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
 
 ### Buy a key
 
