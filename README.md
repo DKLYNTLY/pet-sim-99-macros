@@ -161,6 +161,20 @@ The app is new, so Windows SmartScreen doesn't know it yet. Click **More info** 
 
 Tools that press keys for you are often flagged by mistake (a false positive). Restore the file and allow the extracted folder in your antivirus.
 
+### Windows Defender says "Trojan:Win32/Wacatac.H!ml"
+
+This is a known false positive. The `!ml` at the end means Defender's machine-learning model made a guess. It wasn't matched to real malware. It often flags new programs that aren't code-signed, and compiled AutoHotkey apps like this one are a common target.
+
+The current release was checked: every .exe runs on the unmodified, official AutoHotkey v2 runtime, and the only things added are the macro script, the icon and version details. The macros don't download or run anything else, don't touch the registry or startup, and only save files in their own folder and in `%LOCALAPPDATA%\Dnydd Studios\PS99 Macros`.
+
+To get the file back:
+
+1. Open **Windows Security** > **Virus & threat protection** > **Protection history**.
+2. Click the **Wacatac** entry, then **Actions** > **Restore** (or **Allow on device**).
+3. To stop it happening again, go to **Virus & threat protection settings** > **Manage settings** > **Exclusions** > **Add or remove exclusions** > **Add an exclusion** > **Folder**, and pick your extracted **PS99 Macros** folder.
+
+Only do this for a copy you downloaded from the [Download](#download) link on this page.
+
 ### Want to check for yourself?
 
 - Only download from the [Download](#download) link on this page.
