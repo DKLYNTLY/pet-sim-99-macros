@@ -50,14 +50,14 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 | --- | --- | --- | --- |
 | **AFK** | Jumps 3 times every 10 minutes so Roblox doesn't kick you for being idle. | Free | [AFK guide](docs/afk.md) |
 | **Auto Items** | Opens, uses, or redeems the inventory item you pin. | Free | [Auto Items guide](docs/auto-items.md) |
-| **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
-| **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
 | **Mastery** | Helps level Potions, Enchants, Fuse, Pets, Fruit, and Eggs. | Premium | [Mastery guide](docs/mastery.md) |
+| **Rank Quests** | Works through rank quests and claims rewards. | Premium | [Rank Quests guide](docs/rank-quests.md) |
+| **Spinny Wheel** | Uses your wheel tickets and collects rewards. | Free | [Spinny Wheel guide](docs/spinny-wheel.md) |
 | **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
-| **Zone Farming** | Places the maximum flags and sprinklers on separate timers. | Premium | [Zone Farming guide](docs/zone-farming.md) |
+| **Zone Farming** | Places the maximum flags and sprinklers on separate timers. | Free | [Zone Farming guide](docs/zone-farming.md) |
 
 - The launcher is free.
-- If a macro stops because of an error, it waits a few seconds and presses Start again by itself. Turn this off under **Settings > Shared Macro Settings > Auto Restart**.
+- If a macro stops because of an error, it waits a few seconds and presses Start again by itself. Change Auto Restart under **Settings > Macro Settings > Debug**. Pause suspends retries and Stop cancels them.
 - White, Pink, and Dark themes.
 - Change hotkeys and timings under **Settings**.
 
@@ -101,13 +101,13 @@ Only download from this page. Copies posted anywhere else are not from Dnydd Stu
 
 - **F8** starts, pauses, or resumes.
 - **F5** closes the macro.
-- Change them under **Settings > Shared Macro Settings > Hotkeys**.
+- Change them under **Settings > Macro Settings > Hotkeys & Keybinds**.
 
 ### Settings and themes
 
-Open any macro and click **Settings**. **Shared Macro Settings** holds preferences used by multiple macros. Open your macro's section to adjust how it runs.
+Open any macro and click **Settings**. Open **Macro Settings > Welcome** for help with all seven macros. Each macro has its own **Advanced Timing** page. The update copies existing fruit, pet and upgrade choices to the macros that use them. You can then change them independently.
 
-Under **Shared Macro Settings > Appearance**, pick **White**, **Pink**, or **Dark**, and choose whether the dashboard stays visible while you play. Click **Save and continue** when you're done. If an open window still shows the old theme, reopen it.
+Under **Macro Settings > Appearance**, pick **White**, **Pink**, or **Dark**, and choose whether the dashboard stays visible while you play. Click **Save and continue** when you're done. If an open window still shows the old theme, reopen it.
 
 <sub>[Back to top](#top)</sub>
 
@@ -117,7 +117,7 @@ Under **Shared Macro Settings > Appearance**, pick **White**, **Pink**, or **Dar
 
 ## Premium
 
-Premium unlocks **Rank Quests**, **Mastery**, **Treehouse** and **Zone Farming** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
+Premium unlocks **Mastery**, **Rank Quests** and **Treehouse** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
 
 ### Buy a key
 
