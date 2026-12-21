@@ -23,8 +23,8 @@
 </p>
 
 > [!IMPORTANT]
-> **Windows 10 or 11 PC only.** It doesn't work on Mac, Chromebook, phone, tablet or console.
-> Extract the ZIP before running **PS99 Macros.exe**. Don't run it from inside the ZIP.
+> **Windows Defender may say "Trojan:Win32/Wacatac.H!ml". This is a false positive.** The `!ml` means Defender's machine-learning model guessed. It wasn't matched to real malware, and it often flags new, unsigned AutoHotkey apps like this one.
+> If you downloaded the ZIP from this page, it's safe. [See how to restore the file and stop the warning](#defender).
 
 <p align="center">
   <strong>Jump to:</strong>
@@ -160,6 +160,8 @@ The app is new, so Windows SmartScreen doesn't know it yet. Click **More info** 
 ### Antivirus blocks or deletes a file
 
 Tools that press keys for you are often flagged by mistake (a false positive). Restore the file and allow the extracted folder in your antivirus.
+
+<a id="defender"></a>
 
 ### Windows Defender says "Trojan:Win32/Wacatac.H!ml"
 
