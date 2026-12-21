@@ -56,7 +56,7 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 | **Treehouse** | Uses Secret Keys to collect Treehouse rewards. | Premium | [Treehouse guide](docs/treehouse.md) |
 | **Zone Farming** | Places the maximum flags and sprinklers on separate timers. | Free | [Zone Farming guide](docs/zone-farming.md) |
 
-- The launcher is free.
+- [Download the build with free Zone Farming](https://raw.githubusercontent.com/DKLYNTLY/pet-sim-99-macros/main/download/PS99%20Macros.zip). No license is required for Zone Farming.
 - If a macro stops because of an error, it waits a few seconds and presses Start again by itself. Change Auto Restart under **Settings > Macro Settings > Debug**. Pause suspends retries and Stop cancels them.
 - White, Pink, and Dark themes.
 - Change hotkeys and timings under **Settings**.

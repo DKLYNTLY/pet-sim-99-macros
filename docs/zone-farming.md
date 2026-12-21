@@ -4,7 +4,7 @@ Zone Farming is free. It places pinned flags and sprinklers on separate timers i
 
 ## Getting started
 
-1. [Download and extract PS99-Macros.zip](../README.md#download). You don't need to install AutoHotkey.
+1. [Download the free Zone Farming build](https://raw.githubusercontent.com/DKLYNTLY/pet-sim-99-macros/main/download/PS99%20Macros.zip) and extract the ZIP. You don't need to install AutoHotkey.
 2. In Pet Simulator 99, go to the area you want to farm. Pin the flag and sprinkler you plan to use in the Roblox **Items** tab.
 3. Open **PS99 Macros.exe** and choose **Zone Farming**.
 4. Open **Settings > Zone Farming > Items**. Select the same flag and sprinkler you pinned, set their intervals under **Timing**, then select **Save and continue**.
