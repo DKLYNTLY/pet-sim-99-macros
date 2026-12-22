@@ -117,7 +117,7 @@ Under **Macro Settings > Appearance**, pick **White**, **Pink**, or **Dark**, an
 
 ## Premium
 
-Premium unlocks **Mastery**, **Rank Quests** and **Treehouse** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
+Premium unlocks **Mastery**, **Rank Quests** and **Treehouse** for **$2.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
 
 ### Buy a key
 
