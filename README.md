@@ -12,7 +12,7 @@
   • <a href="https://discord.com/invite/mUGHmQxHG8"><strong>DISCORD</strong></a>
 </p>
 
-<p align="center"><strong>Current version: 2026.12.20.2</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/tag/v2026.12.20.2">Release notes</a></p>
+<p align="center"><strong>Current version: 2026.12.22</strong> · <a href="https://github.com/DKLYNTLY/pet-sim-99-macros/releases/tag/v2026.12.22">Release notes</a></p>
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=cRBbuuuhZEY">
