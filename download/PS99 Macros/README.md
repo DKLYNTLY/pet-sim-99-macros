@@ -67,7 +67,7 @@ PS99 Macros by **Dnydd Studios** runs Pet Simulator 99 tasks for you from one la
 
 ## Download
 
-**Needs:** a Windows 10 or 11 PC with Roblox installed from roblox.com. It doesn't work on Mac, Chromebook, phone, tablet or console, and you don't need to install AutoHotkey.
+**Needs:** a Windows 10 or 11 PC with Roblox installed from roblox.com, played fullscreen on a 16:9 screen (1920×1080, 2560×1440, 4K and similar). It doesn't work on Mac, Chromebook, phone, tablet or console, and you don't need to install AutoHotkey.
 
 1. [Download PS99-Macros.zip](https://github.com/DKLYNTLY/pet-sim-99-macros/releases/latest/download/PS99-Macros.zip) (always the latest version).
 2. Right-click the ZIP, choose **Extract All**, and keep the extracted folder together.
@@ -117,7 +117,7 @@ Under **Macro Settings > Appearance**, pick **White**, **Pink**, or **Dark**, an
 
 ## Premium
 
-Premium unlocks **Mastery**, **Rank Quests** and **Treehouse** for **$4.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
+Premium unlocks **Mastery**, **Rank Quests** and **Treehouse** for **$2.99 a month** (cancel anytime) or **$14.99** once for a lifetime license.
 
 ### Buy a key
 
@@ -215,7 +215,7 @@ Click **Move to this PC**.
 <details>
 <summary><strong>A macro clicks in the wrong places</strong></summary>
 
-Make sure Roblox is fullscreen and check the display settings in that macro's [guide](#choose-your-macro).
+Make sure Roblox is fullscreen on a 16:9 screen, such as 1920×1080, 2560×1440 or 4K. Ultrawide and 16:10 screens aren't supported yet. Then check that macro's [guide](#choose-your-macro).
 
 </details>
 
